@@ -4,7 +4,7 @@
 所有參數都走環境變數（--env 會用 repr 安全地寫進 os.environ），不拼接 shell 字串。
 
 BIONICS_OP:
-  extract   解開 /content/bionics/bundle.tgz 到 /content/bionics/code（先清掉舊程式碼）
+  extract   解開 /content/bionics_bundle.tgz 到 /content/bionics/code（先清掉舊程式碼）
   run       前台跑：輸出逐行串流回本機，同時寫 runs/<id>/run.log，結束碼回傳給 colab exec
   start     背景跑（start_new_session），立即返回；用 tail / ps 查看
   child     （內部）start 啟動的子行程：真正跑腳本並記錄結束碼
@@ -80,7 +80,7 @@ def _prepare(rid, script, args):
 
 
 def op_extract():
-    tgz = os.path.join(ROOT, "bundle.tgz")
+    tgz = E.get("BIONICS_BUNDLE") or os.path.join(os.path.dirname(ROOT), "bionics_bundle.tgz")
     if os.path.isdir(CODE):
         shutil.rmtree(CODE)
     os.makedirs(CODE)

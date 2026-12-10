@@ -80,9 +80,11 @@ cmd_sync() {
   # 只送程式碼：*.py 與 requirements；結果、npz、runs/ 都不送
   (cd "$BIONICS" && COPYFILE_DISABLE=1 tar -czf "$tmp/bundle.tgz" \
       $(cd "$BIONICS" && ls sim/*.py colab/*.py colab/tests/*.py colab/requirements-colab.txt 2>/dev/null))
-  "${COLAB[@]}" upload -s "$SESSION" "$tmp/bundle.tgz" "$REMOTE_DIR/bundle.tgz" >/dev/null
+  # Jupyter contents API 不會自動建父目錄，新 VM 上還沒有 $REMOTE_DIR，所以先放到它的上一層（/content 一定存在）
+  local bundle; bundle="$(dirname "$REMOTE_DIR")/bionics_bundle.tgz"
+  "${COLAB[@]}" upload -s "$SESSION" "$tmp/bundle.tgz" "$bundle" >/dev/null
   rm -rf "$tmp"
-  remote extract
+  remote extract "BIONICS_BUNDLE=$bundle"
   if [ -s "$HERE/requirements-colab.txt" ] && grep -qvE '^[[:space:]]*(#|$)' "$HERE/requirements-colab.txt"; then
     "${COLAB[@]}" install -s "$SESSION" -r "$HERE/requirements-colab.txt"
   fi

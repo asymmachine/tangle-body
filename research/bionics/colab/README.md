@@ -53,6 +53,19 @@ colab_sim.sh down    ── colab stop ─────────▶ 釋放（�
    會開一台 T4、同步程式碼、跑 `smoke.py`（環境資訊 + 10/100/1,000 條肌肉吞吐 + 10 代 ES 學習與剪斷恢復），
    結果在 `research/bionics/colab/runs/<id>/smoke_result.json`。`env.device_kind` 應該是 `Tesla T4`。
 
+### 2026-12-10 首次實測（免費 T4）
+
+`smoke` 全程 29.3 s，`device_kind = Tesla T4`，JAX 0.11.1。
+
+| 肌肉 × batch | muscle-steps/s | 即時倍率（總 / 每個身體） |
+| --- | --- | --- |
+| 10 × 16 | 4.3e6 | 42.6× / 2.66× |
+| 100 × 16 | 3.8e7 | 38.2× / 2.39× |
+| 1000 × 1 | 2.4e7 | 2.36× |
+| 1000 × 16 | 2.5e8 | 24.6× / 1.54× |
+
+ES 學習（100 條肌肉、93 個共享參數）：56.0 → 39.8 mm，剪斷 23 條後 44.4 mm，恢復到 31.7 mm。
+
 ## 日常用法
 
 ```bash

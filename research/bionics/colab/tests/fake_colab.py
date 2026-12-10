@@ -44,7 +44,10 @@ def main(argv):
         s.pop(opt(rest, "-s"), None); save(s)
     elif cmd == "upload":
         pos = [a for a in rest if not a.startswith("-") and a != opt(rest, "-s")]
-        os.makedirs(os.path.dirname(pos[1]), exist_ok=True); shutil.copy(pos[0], pos[1])
+        # 和真的 Jupyter contents API 一樣：父目錄不存在就失敗（不會自動建立）
+        if not os.path.isdir(os.path.dirname(pos[1])):
+            print("[colab] HTTP 500 Internal Server Error for PUT %s" % pos[1], file=sys.stderr); return 1
+        shutil.copy(pos[0], pos[1])
     elif cmd == "download":
         pos = [a for a in rest if not a.startswith("-") and a != opt(rest, "-s")]
         shutil.copy(pos[0], pos[1])

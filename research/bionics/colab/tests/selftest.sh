@@ -9,6 +9,7 @@ trap 'rm -rf "$T"' EXIT
 printf '#!/bin/sh\nexec "%s" "%s" "$@"\n' "$PY" "$HERE/tests/fake_colab.py" > "$T/colab"; chmod +x "$T/colab"
 export COLAB_BIN="$T/colab" FAKE_COLAB_STATE="$T/state.json" BIONICS_REMOTE_DIR="$T/content/bionics" COLAB_SESSION=selftest
 S="$HERE/colab_sim.sh"
+mkdir -p "$T/content"   # 模擬新 VM：只有 /content，沒有 /content/bionics
 rm -f "$HERE/.last_run"
 
 "$S" up
