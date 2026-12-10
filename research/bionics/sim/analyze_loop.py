@@ -20,6 +20,21 @@ def track_series(ep):
     return np.linalg.norm(tip - tg[k], axis=-1)
 
 
+def polyline_pts(W, k=40):
+    W = np.asarray(W, float)
+    if len(W) == 1:
+        return W
+    return np.concatenate([W[i] + np.linspace(0, 1, k, endpoint=False)[:, None] * (W[i + 1] - W[i]) for i in range(len(W) - 1)] + [W[-1:]])
+
+
+def chamfer(ep, task_wp, skip=10):
+    """形狀誤差（比路點分數嚴格）：末端軌跡（第 1 s 之後）到理想折線的平均距離 + 理想折線到軌跡的平均距離，再除以 2。
+    多走、亂走、漏走都會被罰；只在每個路點附近「擦過」不夠。"""
+    P = np.asarray(ep["tip"])[skip:]; Q = polyline_pts(task_wp)
+    D = np.linalg.norm(P[:, None] - Q[None], axis=-1)
+    return float(0.5 * (D.min(1).mean() + D.min(0).mean()))
+
+
 def llm_behaviour(ep, task_wp):
     """閉環 LLM：它給的目標偏離任務航點多少（= 主動補償的幅度），以及是否宣告完成。"""
     tg = [n["target"] for n in ep["llm"] if "target" in n]
@@ -29,7 +44,9 @@ def llm_behaviour(ep, task_wp):
     dev = np.min(np.linalg.norm(T[:, None] - W[None], axis=-1), 1)
     return dict(turns=len(tg), mean_dev_from_waypoints_mm=round(float(dev.mean()), 2),
                 frac_off_waypoint=round(float(np.mean(dev > 0.5)), 3),
-                declared_done=any(n.get("done") for n in ep["llm"]))
+                declared_done=any(n.get("done") for n in ep["llm"]),
+                distinct_targets=len({tuple(t) for t in tg}),
+                template_parroting=round(float(np.mean([n.get("note", "") == "<=12 words" for n in ep["llm"] if "target" in n])), 3))
 
 
 def summarise_main(res, label):
@@ -46,7 +63,11 @@ def summarise_main(res, label):
                 E = [e for e in eps if e["n"] == n and e["mode"] == md and e["damaged"] == dmg]
                 if not E:
                     continue
+                ch = [chamfer(e, tasks.get((n, e["task"]), [[0, 0, 0]])) for e in E]
+                sc = [e["scale_mm"] for e in E]
                 row = dict(n=n, mode=md, damaged=dmg, rel=round(float(np.mean([e["rel"] for e in E])), 3),
+                           shape_mm=round(float(np.mean(ch)), 2), shape_rel=round(float(np.mean(np.array(ch) / np.array(sc))), 3),
+                           shape_per_task={e["task"]: round(c / s_, 3) for e, c, s_ in zip(E, ch, sc)},
                            score_mm=round(float(np.mean([e["score_mm"] for e in E])), 2),
                            per_task={e["task"]: e["rel"] for e in E})
                 tr = np.stack([track_series(e) for e in E])
@@ -61,7 +82,8 @@ def summarise_main(res, label):
                     if beh:
                         row["llm"] = dict(mean_dev_from_waypoints_mm=round(float(np.mean([b["mean_dev_from_waypoints_mm"] for b in beh])), 2),
                                           frac_off_waypoint=round(float(np.mean([b["frac_off_waypoint"] for b in beh])), 3),
-                                          declared_done=round(float(np.mean([b["declared_done"] for b in beh])), 2))
+                                          declared_done=round(float(np.mean([b["declared_done"] for b in beh])), 2),
+                                          template_parroting=round(float(np.mean([b["template_parroting"] for b in beh])), 3))
                 table.append(row)
     bodies = []
     for b in res["bodies"]:
@@ -95,7 +117,9 @@ def main(run, out):
                 E = [e for e in r["episodes"] if e["mode"] == "oracle" and e["damaged"] == dmg and e["n"] == n]
                 if E:
                     tr = np.stack([track_series(e) for e in E])
-                    abl.append(dict(n=n, regions=R, damaged=dmg, forward_err_mm=body["forward_err_mm"],
+                    tk = {t["id"]: t["waypoints"] for t in body.get("tasks", [])}
+                    shp = float(np.mean([chamfer(e, tk[e["task"]]) / e["scale_mm"] for e in E]))
+                    abl.append(dict(n=n, regions=R, damaged=dmg, forward_err_mm=body["forward_err_mm"], shape_rel=round(shp, 3),
                                     forward_spread_mm=body["forward_spread_mm"],
                                     rel=round(float(np.mean([e["rel"] for e in E])), 3),
                                     track_last_3s_mm=round(float(tr[:, -30:].mean()), 2)))
@@ -113,8 +137,8 @@ def main(run, out):
         L += [f"| {x['n']:,} | {x['batch']} | {x['wall_per_100ms']} s | {x['realtime_x']}× | {x['muscle_steps_per_s']:.3g} |" for x in S["bench"]]
         L.append("")
     if "regions_ablation" in S:
-        L += ["## 分區數消融（oracle 指令，1,000 條肌肉）", "", "| 肌肉 | 區數 R | 身體 | 前向模型誤差 / 位移幅度 mm | 相對誤差 | 最後 3 s 跟隨誤差 mm |", "|---|---|---|---|---|---|"]
-        L += [f"| {a['n']:,} | {a['regions']} | {'剪斷' if a['damaged'] else '完好'} | {a['forward_err_mm']} / {a['forward_spread_mm']} | {a['rel']} | {a['track_last_3s_mm']} |" for a in S["regions_ablation"]]
+        L += ["## 分區數消融（oracle 指令，1,000 條肌肉）", "", "| 肌肉 | 區數 R | 身體 | 前向模型誤差 / 位移幅度 mm | 路點相對誤差 | 形狀相對誤差 | 最後 3 s 跟隨誤差 mm |", "|---|---|---|---|---|---|---|"]
+        L += [f"| {a['n']:,} | {a['regions']} | {'剪斷' if a['damaged'] else '完好'} | {a['forward_err_mm']} / {a['forward_spread_mm']} | {a['rel']} | {a['shape_rel']} | {a['track_last_3s_mm']} |" for a in S["regions_ablation"]]
         L.append("")
     for k in [k for k in S if k.startswith("main_")]:
         M = S[k]
@@ -123,10 +147,10 @@ def main(run, out):
         for b in M["bodies"]:
             ws = " / ".join(f"{lo}…{hi}" for lo, hi in b["workspace_mm"])
             L.append(f"| {b['n']:,} | {b['regions']} | {b['forward_err_mm']} / {b['forward_spread_mm']} | {ws} | {b['batch']} | {b['sim_s']} | {b['llm_s']} | {b['loop_realtime_x']}× | {b['parse_ok']} |")
-        L += ["", "| 肌肉 | 指令來源 | 身體 | 相對誤差 | 分數 mm | 剪斷前 1 s 跟隨 | 剪斷後 1 s | 最後 3 s | LLM 偏離航點 mm |", "|---|---|---|---|---|---|---|---|---|"]
+        L += ["", "| 肌肉 | 指令來源 | 身體 | 路點相對誤差 | 形狀相對誤差 | 剪斷前 1 s 跟隨 | 剪斷後 1 s | 最後 3 s | LLM 偏離航點 mm | LLM 照抄模板 |", "|---|---|---|---|---|---|---|---|---|---|"]
         for r in M["table"]:
-            L.append(f"| {r['n']:,} | {r['mode']} | {'剪斷' if r['damaged'] else '完好'} | {r['rel']} | {r['score_mm']} | {r['track_before_cut_mm']} | "
-                     f"{r['track_after_cut_1s_mm']} | {r['track_last_3s_mm']} | {r.get('llm', {}).get('mean_dev_from_waypoints_mm', '')} |")
+            L.append(f"| {r['n']:,} | {r['mode']} | {'剪斷' if r['damaged'] else '完好'} | {r['rel']} | {r['shape_rel']} | {r['track_before_cut_mm']} | "
+                     f"{r['track_after_cut_1s_mm']} | {r['track_last_3s_mm']} | {r.get('llm', {}).get('mean_dev_from_waypoints_mm', '')} | {r.get('llm', {}).get('template_parroting', '')} |")
         L.append("")
     open(out + ".md", "w").write("\n".join(L))
     print("\n".join(L))

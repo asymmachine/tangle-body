@@ -73,7 +73,7 @@
 <li><b>closed</b>：語言模型每秒收到一次觀測，決定下一個目標（閉環，本章主角）。</li>
 <li><b>none</b>：一直停在原位（下限）。</li>
 </ul>
-<p>每個條件跑兩次：完好身體，以及在第 {{CUT_AT}} 秒<strong>隨機剪斷 {{CUT_PCT}}% 肌肉</strong>。分數 = 依序經過每個任務航點時的最近距離（mm），再除以航點平均間距得到相對誤差（0 = 完美，1 ≈ 跟沒動差不多）。</p>
+<p>每個條件跑兩次：完好身體，以及在第 {{CUT_AT}} 秒<strong>隨機剪斷 {{CUT_PCT}}% 肌肉</strong>。主要指標是<b>形狀誤差</b>：末端軌跡和理想折線之間的雙向平均距離，除以航點平均間距（0 = 完美，約 1–2 = 跟沒動差不多）。另外也記錄較寬鬆的路點分數（依序經過每個航點時的最近距離）。</p>
 
 <h2 id="results">結果</h2>
 {{RESULTS}}
@@ -92,7 +92,7 @@
 {{NEXT}}
 
 <h2 id="reproduce">復現</h2>
-<p>所有程式碼都在 <a href="https://github.com/expceo/tangle-body">github.com/expceo/tangle-body</a> 的 <code>code/</code> 目錄。只需要 JAX、NumPy、SciPy，以及（閉環實驗）PyTorch + transformers。原始數據（每段回合的逐 100 ms 末端軌跡、語言模型每一輪輸出）在 <a href="data/results.json"><code>data/results.json</code></a>。</p>
+<p>所有程式碼都在 <a href="https://github.com/expceo/tangle-body">github.com/expceo/tangle-body</a> 的 <code>code/</code> 目錄。只需要 JAX、NumPy、SciPy，以及（閉環實驗）PyTorch + transformers。原始數據（每段回合的逐 100 ms 末端軌跡、語言模型每一輪輸出）在 <a href="data/summary.json"><code>data/summary.json</code></a> 和 <code>data/raw/</code>。</p>
 <pre>pip install "jax[cuda12]" scipy torch transformers
 python code/tangle_loop.py run --model Qwen/Qwen2.5-3B-Instruct --sizes 1000,4000,10000 \
     --modes oracle,open,closed,none --regions 24 --seconds 15 --cut-at 7

@@ -60,7 +60,7 @@ export async function mountViewer(root, opts = {}) {
     build(meta);
     $('.tv-load').style.display = 'none';
     [...$('.tv-pick').children].forEach((b, j) => b.setAttribute('aria-pressed', j === i));
-    $('.tv-desc').textContent = (info.label ? info.label + ' — ' : '') + meta.desc;
+    $('.tv-desc').textContent = (info.label ? T(info.label, info.label_en || info.label) + ' · ' + T(info.sub, info.sub_en || info.sub) + ' — ' : '') + meta.desc;
     $('.tv-scrub').max = F - 1; frame = 0;
   }
 
@@ -205,8 +205,8 @@ export async function mountViewer(root, opts = {}) {
   $('.tv-reg').onclick = () => { showReg = !showReg; $('.tv-reg').setAttribute('aria-pressed', showReg); update(); };
   idx.scenes.forEach((s, i) => {
     const b = document.createElement('button'); b.type = 'button';
-    b.innerHTML = `<b></b><span></span>`; b.querySelector('b').textContent = s.label || s.name;
-    b.querySelector('span').textContent = s.sub || ''; b.onclick = () => load(i); $('.tv-pick').appendChild(b);
+    b.innerHTML = `<b></b><span></span>`; b.querySelector('b').textContent = T(s.label, s.label_en || s.label) || s.name;
+    b.querySelector('span').textContent = T(s.sub, s.sub_en || s.sub) || ''; b.onclick = () => load(i); $('.tv-pick').appendChild(b);
   });
 
   let last = performance.now(), acc = 0;
