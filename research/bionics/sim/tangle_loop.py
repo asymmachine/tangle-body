@@ -28,6 +28,7 @@
 """
 from __future__ import annotations
 import argparse, base64, json, math, os, re, time
+os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")   # 與 PyTorch（LLM）共用同一張 T4
 import numpy as np
 import jax, jax.numpy as jnp
 from tangle_sim2 import Rates, build_body, phys_step, edge_forces
@@ -439,7 +440,7 @@ def record_episode(bodyinfo, goals_seq, dmg, cut_at, cut_frac, seed):
     return np.concatenate(X), np.concatenate(A), np.asarray(cutmask)
 
 
-def write_scene(outdir, name, desc, body, xs, acts, alive_after, cut_frame, tip_mm, tgt_mm, notes, frame_step=1):
+def write_scene(outdir, name, desc, body, xs, acts, alive_after, cut_frame, tip_mm, tgt_mm, notes, frame_step=1, waypoints=None):
     """全身回放存成兩個檔：<name>.json（拓撲 + 末端軌跡 + LLM 紀錄）和 <name>.bin（int16 座標 0.1 mm + uint8 激活）。"""
     os.makedirs(outdir, exist_ok=True)
     home = np.asarray(body["home"])
@@ -453,7 +454,7 @@ def write_scene(outdir, name, desc, body, xs, acts, alive_after, cut_frame, tip_
                 pi=np.asarray(body["pi"]).tolist(), pj=np.asarray(body["pj"]).tolist(),
                 region=np.asarray(body["region"]).tolist(), anchored=np.asarray(body["anchored"]).astype(int).tolist(),
                 end=np.asarray(body["end"]).astype(int).tolist(), alive_after=np.asarray(alive_after).astype(int).tolist(),
-                cut_frame=cut_frame, tip=tip_mm, target=tgt_mm, notes=notes)
+                cut_frame=cut_frame, tip=tip_mm, target=tgt_mm, notes=notes, waypoints=waypoints)
     json.dump(meta, open(os.path.join(outdir, name + ".json"), "w"))
     return dict(name=name, frames=meta["frames"], bytes=int(q.nbytes + a8.nbytes))
 
@@ -480,7 +481,7 @@ def main():
     ap.add_argument("--cut-at", type=int, default=5)
     ap.add_argument("--cut", type=float, default=0.3)
     ap.add_argument("--modes", default="oracle,open,closed")
-    ap.add_argument("--record", default="rectangle,beacons")
+    ap.add_argument("--record", default="rectangle,beacons", help="逗號分隔；> 2,000 肌肉時只錄最後一個")
     ap.add_argument("--out", default="loop_result.json")
     ap.add_argument("--seed", type=int, default=0)
     a = ap.parse_args()
@@ -533,12 +534,12 @@ def main():
             log(f"  n={n} {t['id']:9s} {md:7s} {'cut' if dmg else 'ok ':3s} {json.dumps(mt)}")
         # 3D 回放：每個規模挑幾段
         for i, (t, md, dmg) in enumerate(eps):
-            if t["id"] in rec_tasks and md in ("closed",) and (n == sizes[-1] or dmg):
+            if md == "closed" and t["id"] in rec_tasks and (n <= 2000 or t["id"] == rec_tasks[-1]):
                 xs, acts, cm = record_episode(bi, [g for g in tgts[i]], dmg, a.cut_at, a.cut, a.seed)
-                fs = 1 if n <= 2000 else (2 if n <= 5000 else 5)
+                fs = 2 if n <= 2000 else (4 if n <= 5000 else 6)
                 out["scenes"].append(write_scene("scenes", f"{t['id']}-{n}-{md}-{'cut' if dmg else 'ok'}", t["text"], bi[0], xs, acts,
                                                  cm if dmg else np.ones(n), (a.cut_at * 100) // fs if dmg else -1,
-                                                 traj[i], tgts[i], notes[i], frame_step=fs))
+                                                 traj[i], tgts[i], notes[i], frame_step=fs, waypoints=t["waypoints"]))
                 log(f"  recorded scene {json.dumps(out['scenes'][-1])}")
         json.dump(out, open(a.out, "w"))          # 每個規模結束就存檔
     out["wall_s"] = round(time.time() - t_start, 1)
