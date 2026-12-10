@@ -5,6 +5,7 @@ import html, json, os, shutil, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE, OUT = sys.argv[1], sys.argv[2]
+LVL = sys.argv[3] if len(sys.argv) > 3 else None     # 重整化結果目錄（renorm.json + 壓縮後的 scene_L*.json）
 URL = "https://expceo.github.io/tangle-body/"
 DATE = "2026-12-10"
 R = json.load(open(os.path.join(OUT, "dog_result.json")))
@@ -38,7 +39,41 @@ for line, sc in PICK:
     res_e = f"{e['dist_m'] * 100:.0f} cm in 8 s" + (", fell" if e["fell"] else "")
     scenes.append(dict(file=fn, label=f"{lz} · {sz}", label_en=f"{le} · {se}", line_zh=lz, line_en=le,
                        sub=f"{lz}（k = {e['line_k']:.0f} N/m），{sz}。結果：{res_z}。", sub_en=f"{le} (k = {e['line_k']:.0f} N/m), {se}. Result: {res_e}."))
+RN = None
+if LVL:
+    RN = json.load(open(os.path.join(LVL, "renorm.json")))
+    for fn, lz, le, sz, se in [
+        ("scene_L1_x10_intact.json", "第 1 層 ×10 · 完好", "level 1 ×10 · intact", "81 個小骨、160 根纖維，重新演化的步態。", "81 small bones, 160 fibres, gait re-evolved at this level."),
+        ("scene_L1_x10_cut_30pct.json", "第 1 層 ×10 · 剪 30% 纖維", "level 1 ×10 · 30% fibres cut", "第 2 秒隨機剪斷 30% 纖維（紅色）。", "30% of fibres cut at random at 2 s (red)."),
+        ("scene_L2_x100_het0_intact.json", "第 2 層 ×100 · 無離散", "level 2 ×100 · uniform", "801 個小骨、1,600 根纖維（畫出 1/10），每個小部件參數相同，沿用第 1 層參數。", "801 small bones, 1,600 fibres (1 in 10 drawn), identical sub-parts, level-1 parameters reused."),
+        ("scene_L2_x100_intact.json", "第 2 層 ×100 · ±15% 離散", "level 2 ×100 · ±15% spread", "同上，但每個小部件的質量、剛度、拉力各自隨機 ±15%。", "Same, but each sub-part has its own mass, stiffness and pull, randomly ±15%."),
+        ("scene_L2_x100_cut_30pct.json", "第 2 層 ×100 · 剪 30% 纖維", "level 2 ×100 · 30% fibres cut", "±15% 離散，第 2 秒隨機剪斷 30% 纖維。", "±15% spread, 30% of fibres cut at random at 2 s.")]:
+        shutil.copy(os.path.join(LVL, fn), os.path.join(dd, fn))
+        scenes.append(dict(file=fn, label=lz, label_en=le, line_zh="尼龍纖維束", line_en="nylon fibre bundle", sub=sz, sub_en=se))
+    shutil.copy(os.path.join(LVL, "renorm.json"), os.path.join(dd, "renorm.json"))
+    shutil.copy(os.path.join(HERE, "../sim/dog_fine.py"), os.path.join(SITE, "code/dog_fine.py"))
 json.dump(dict(scenes=scenes), open(os.path.join(dd, "index.json"), "w"), ensure_ascii=False, indent=1)
+
+
+def renorm_table(lang):
+    zh = lang == "zh"
+    cols = ["intact", "cut_FL_hip_ext", "cut_RR_knee", "cut_30pct", "push_20N", "rough"]
+    head = (["尺度", "剛體 / 纖維", "完好", "剪 1 根線", "剪 2 根線", "剪 30% 纖維", "側推 20 N", "崎嶇地面"] if zh else
+            ["Scale", "bodies / fibres", "intact", "1 line cut", "2 lines cut", "30% fibres cut", "push 20 N", "rough ground"])
+    rows = []
+    for row in RN["rows"]:
+        cells = [row["label_zh" if zh else "label_en"], row["size"]]
+        for c in cols:
+            e = row["runs"].get(c)
+            if e is None:
+                cells.append("–"); continue
+            v = f"{e['speed_m_s'] * 100:.1f}"
+            cells.append(f'<span class="bad">{v} ✕{e["t_fall_s"]:.1f}s</span>' if e["fell"] else v)
+        rows.append(cells)
+    th = "".join(f"<th>{h}</th>" for h in head)
+    tb = "".join("<tr>" + "".join(f"<td>{c}</td>" for c in r) + "</tr>" for r in rows)
+    return f'<div class="tw"><table><thead><tr>{th}</tr></thead><tbody>{tb}</tbody></table></div>'
+
 shutil.copy(os.path.join(OUT, "dog_result.json"), os.path.join(dd, "dog_result.json"))
 os.makedirs(os.path.join(SITE, "code"), exist_ok=True)
 shutil.copy(os.path.join(HERE, "../sim/dog.py"), os.path.join(SITE, "code/dog.py"))
@@ -82,8 +117,8 @@ def page(lang):
          "contentUrl": URL + "media/dog.mp4", "duration": T["video_iso"]},
         {"@type": "Dataset", "name": "Tendon-driven robot dog simulation results", "url": URL + "data/dog/dog_result.json",
          "license": "https://creativecommons.org/licenses/by/4.0/"}]}, ensure_ascii=False)
-    nav = (f'<nav><a href="#results">結果</a><a href="#design">設計</a><a href="#limits">限制</a><a href="{pre}">纏繞體（第 14 章）</a><a href="{pre}en/dog/">English</a></nav>' if zh else
-           f'<nav><a href="#results">Results</a><a href="#design">Design</a><a href="#limits">Limits</a><a href="{pre}en/">Tangle body (ch. 14)</a><a href="{pre}dog/">繁體中文</a></nav>')
+    nav = (f'<nav><a href="#results">結果</a><a href="#renorm">重整化</a><a href="#design">設計</a><a href="#limits">限制</a><a href="{pre}">纏繞體（第 14 章）</a><a href="{pre}en/dog/">English</a></nav>' if zh else
+           f'<nav><a href="#results">Results</a><a href="#renorm">Renormalisation</a><a href="#design">Design</a><a href="#limits">Limits</a><a href="{pre}en/">Tangle body (ch. 14)</a><a href="{pre}dog/">繁體中文</a></nav>')
     return f"""<!DOCTYPE html>
 <html lang="{'zh-Hant' if zh else 'en'}">
 <head>
@@ -128,6 +163,7 @@ def page(lang):
 <h2 id="results">{'結果' if zh else 'Results'}</h2>
 {table(lang)}
 {T['body_results']}
+{('<h2 id="renorm">' + ('重整化：每個部件換成 10 個更小的部件，再換一次' if zh else 'Renormalisation: replace every part with ten smaller parts, twice') + '</h2>' + T['renorm_intro'] + renorm_table(lang) + '<p class="meta">' + T['renorm_caption'] + '</p>' + T['renorm_findings']) if RN else ''}
 <h2 id="video">{'影片' if zh else 'Video'}</h2>
 <figure><video controls preload="metadata" playsinline poster="{pre}media/dog-poster.jpg" src="{pre}media/dog.mp4"></video>
 <figcaption>{T['video_caption']}</figcaption></figure>
