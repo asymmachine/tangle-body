@@ -272,7 +272,10 @@ open(os.path.join(SITE, "sitemap.xml"), "w").write(
     '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n'
     + "".join(f'<url><loc>{URL}{p}</loc><lastmod>{DATE}</lastmod>'
               f'<xhtml:link rel="alternate" hreflang="zh-Hant" href="{URL}"/><xhtml:link rel="alternate" hreflang="en" href="{URL}en/"/></url>\n' for p in ("", "en/"))
-    + f'<url><loc>{URL}viewer.html</loc><lastmod>{DATE}</lastmod></url>\n</urlset>\n')
+    + f'<url><loc>{URL}viewer.html</loc><lastmod>{DATE}</lastmod></url>\n'
+    + "".join(f'<url><loc>{URL}{p}</loc><lastmod>{DATE}</lastmod>'
+              f'<xhtml:link rel="alternate" hreflang="zh-Hant" href="{URL}dog/"/><xhtml:link rel="alternate" hreflang="en" href="{URL}en/dog/"/></url>\n' for p in ("dog/", "en/dog/"))
+    + '</urlset>\n')
 open(os.path.join(SITE, "favicon.svg"), "w").write(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b0e13"/>'
     '<path d="M14 12 L30 34 L22 50 M50 12 L34 30 L44 50 M14 12 L50 12 M30 34 L34 30 M22 50 L44 50" stroke="#ff7a59" stroke-width="4" fill="none" stroke-linecap="round"/>'
