@@ -140,6 +140,8 @@ def phi(d, fp):
 def babble(body, n_samples=256, hold=4, seed=0, batch=64):
     """隨機區驅動，保持 hold×100 ms，記錄末端相對靜息的位移（mm）。回傳 D (N,R), Y (N,3)。"""
     R = body["R"]; m = body["mi"].shape[0]
+    if body.get("fiber"):   # 纖維接觸的鄰近表是 N×N，批次太大會撐爆 T4 記憶體
+        batch = min(batch, max(1, int(4e8 // (4 * body["pos0"].shape[0] ** 2))))
     alive = jnp.ones((m,))
     rng = np.random.default_rng(seed)
     # 稀疏 + 稠密混合：一半樣本只開幾個區，一半全區隨機
