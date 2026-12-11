@@ -83,6 +83,15 @@
 <h2 id="transcript">What the model was thinking</h2>
 {{TRANSCRIPT}}
 
+<h2 id="thinking">A model that reasons: watching it think</h2>
+<p>We swapped in Qwen3-4B in thinking mode. Each round it first writes its reasoning (&lt;think&gt;…&lt;/think&gt;), then a JSON target, and every token is logged with its time. The first six replay scenes are this run; the panel under the 3D view streams the observation, reasoning and output in sync. Same setup as above: 1,000 muscles, closed loop, 15 s, 30% cut at 7 s.</p>
+<ul>
+<li><b>It thinks for a long time.</b> On average 621 reasoning tokens and 55 s per round: almost a minute of thinking per simulated second (the physics takes 0.5 s). On a real machine that is one move per minute.</li>
+<li><b>58% of rounds never finished thinking.</b> In 83 of 143 rounds the model spent the whole 700-token budget on reasoning and produced no answer, so the previous target was kept. The reasoning was re-deriving coordinates and second-guessing the cerebellum, not deciding.</li>
+<li><b>When it does finish, it is more precise.</b> Intact shape error: hold 0.01, zigzag 0.03, triangle 0.05, better than the non-reasoning 3B model. The rectangle (0.40) still fails.</li>
+<li><b>It declared success at the moment of injury.</b> In “hold”, at 7 s it received “only 70% of muscles still work” just as the error was exactly zero. It reasoned and answered done=true (“target reached and stabilized”), then stopped correcting, so the post-cut drift went unmanaged and the error rose to 1.08. Faced with the warning, it concluded “task complete” rather than “drift is coming, watch closely”.</li>
+</ul>
+
 <h2 id="limits">Honest limits</h2>
 {{LIMITS}}
 

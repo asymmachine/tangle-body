@@ -170,7 +170,7 @@ export async function mountViewer(root, opts = {}) {
       const s = `t=${last.t}s  → [${last.target.map(v => v.toFixed(1)).join(', ')}]${last.note ? '  “' + last.note + '”' : ''}${last.done ? '  ✓ done' : ''}`;
       if (box.textContent !== s) box.textContent = s;
     } else if (last && last.raw) box.textContent = T('開環計畫：', 'open-loop plan: ') + last.raw.slice(0, 120);
-    drawMind(last, t - sec);
+    drawMind(last, last ? t - last.t : 0);
   }
 
   // 推理與輸出 token：每一輪的觀測、推理段（灰）、輸出段（金），在這一秒內按真實生成順序逐 token 出現
