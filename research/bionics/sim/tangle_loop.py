@@ -32,6 +32,8 @@ os.environ.setdefault("XLA_PYTHON_CLIENT_PREALLOCATE", "false")   # 與 PyTorch�
 import numpy as np
 import jax, jax.numpy as jnp
 from tangle_sim2 import Rates, build_body, phys_step, edge_forces
+import tangle_fiber as TF
+FIBER_K = int(os.environ.get("FIBER_K", 0))      # >0：肌肉用 K 節有質量、會碰撞的纖維（第 14.6 節）
 
 RATES = Rates()
 N_PHYS = RATES.n_phys            # 10  物理子步 / 反射步
@@ -56,21 +58,30 @@ def kmeans(X, k, iters=30, seed=0):
 
 
 def make_body(n, R, seed=0, settle_T=1.5):
-    body = build_body(n, seed)
+    body = TF.build_fiber_body(n, FIBER_K, seed) if FIBER_K > 0 else build_body(n, seed)
     m = body["mi"].shape[0]
     # 靜息：肌肉全放鬆，重力下垂
     alive = jnp.ones((m,)); act = jnp.zeros((m,))
-    st = jax.jit(lambda c: jax.lax.scan(lambda c, _: (phys_step(c, act, alive, body, RATES.dt_phys), None), c, None,
-                                        length=int(settle_T / RATES.dt_phys))[0])
+    st = jax.jit(lambda c: jax.lax.scan(lambda c, _: (step_k(c, act, alive, body), None), c, None,
+                                        length=int(settle_T / RATES.dt_reflex))[0])
     x, _ = st((body["pos0"], jnp.zeros_like(body["pos0"])))
     body = dict(body); body["pos0"] = x
-    _, l, _ = edge_forces(x, body["mi"], body["mj"], body["ml0"], 0.0)
+    l = TF.muscle_len(x, body)
     body["strain0"] = l / body["ml0"] - 1
     mid = np.asarray(0.5 * (x[body["mi"]] + x[body["mj"]]))
     body["region"] = jnp.asarray(kmeans(mid, R, seed=seed))
     body["R"] = R
     body["home"] = x[body["end"]].mean(0)
     return body
+
+
+def step_k(c, act, alive, body):
+    """一個反射步長（1 ms）的純物理推進（靜息/沉降用）。"""
+    nbr = TF.neighbors(c[0], body) if body.get("fiber") else None
+    def ph(c, _):
+        return ((TF.phys_step_fiber(c, act, alive, body, RATES.dt_phys, nbr) if body.get("fiber")
+                 else phys_step(c, act, alive, body, RATES.dt_phys)), None)
+    return jax.lax.scan(ph, c, None, length=N_PHYS)[0]
 
 
 def tip(x, body):
@@ -85,13 +96,16 @@ def run_drive(body, state, d, alive, record=False):
 
     def reflex(c, _):
         x, v, act = c
-        _, l, _ = edge_forces(x, body["mi"], body["mj"], body["ml0"], 0.0)
+        l = TF.muscle_len(x, body)
         u = jnp.clip(dm + K_STRETCH * (l / body["ml0"] - 1 - body["strain0"]), 0.0, 1.0) * alive
+
+        nbr = TF.neighbors(x, body) if body.get("fiber") else None   # 纖維接觸鄰近表：每 1 ms 更新
 
         def phys(c2, _):
             x, v, act = c2
             act = act + act_decay * (u - act)
-            x, v = phys_step((x, v), act, alive, body, RATES.dt_phys)
+            x, v = (TF.phys_step_fiber((x, v), act, alive, body, RATES.dt_phys, nbr) if body.get("fiber")
+                    else phys_step((x, v), act, alive, body, RATES.dt_phys))
             return (x, v, act), None
         (x, v, act), _ = jax.lax.scan(phys, (x, v, act), None, length=N_PHYS)
         return (x, v, act), ((x, act) if record else None)
@@ -485,15 +499,20 @@ def write_scene(outdir, name, desc, body, xs, acts, alive_after, cut_frame, tip_
     os.makedirs(outdir, exist_ok=True)
     home = np.asarray(body["home"])
     xs = xs[::frame_step]; acts = acts[::frame_step]
+    mi_, mj_, reg_, alive_ = np.asarray(body["mi"]), np.asarray(body["mj"]), np.asarray(body["region"]), np.asarray(alive_after)
+    if body.get("fiber"):   # 纖維：回放裡每一節都是一段線，激活/分區/存活沿用所屬肌肉
+        sm = np.asarray(body["seg_m"])
+        acts = np.asarray(acts)[:, sm]; mi_, mj_ = np.asarray(body["seg_i"]), np.asarray(body["seg_j"])
+        reg_, alive_ = reg_[sm], alive_[sm]
     q = np.round((xs - home) * 1000 * 10).clip(-32767, 32767).astype("<i2")
     a8 = np.round(acts * 255).clip(0, 255).astype("u1")
     with open(os.path.join(outdir, name + ".bin"), "wb") as f:
         f.write(q.tobytes()); f.write(a8.tobytes())
-    meta = dict(name=name, desc=desc, n_nodes=int(xs.shape[1]), n_muscles=int(body["mi"].shape[0]),
-                frames=int(xs.shape[0]), dt_ms=10.0 * frame_step, mi=np.asarray(body["mi"]).tolist(), mj=np.asarray(body["mj"]).tolist(),
+    meta = dict(name=name, desc=desc, n_nodes=int(xs.shape[1]), n_muscles=int(len(mi_)),
+                frames=int(xs.shape[0]), dt_ms=10.0 * frame_step, mi=mi_.tolist(), mj=mj_.tolist(), fiber_K=int(body.get("K", 0) or 0),
                 pi=np.asarray(body["pi"]).tolist(), pj=np.asarray(body["pj"]).tolist(),
-                region=np.asarray(body["region"]).tolist(), anchored=np.asarray(body["anchored"]).astype(int).tolist(),
-                end=np.asarray(body["end"]).astype(int).tolist(), alive_after=np.asarray(alive_after).astype(int).tolist(),
+                region=reg_.tolist(), anchored=np.asarray(body["anchored"]).astype(int).tolist(),
+                end=np.asarray(body["end"]).astype(int).tolist(), alive_after=alive_.astype(int).tolist(),
                 cut_frame=cut_frame, tip=tip_mm, target=tgt_mm, notes=notes, waypoints=waypoints)
     json.dump(meta, open(os.path.join(outdir, name + ".json"), "w"))
     return dict(name=name, frames=meta["frames"], bytes=int(q.nbytes + a8.nbytes))
