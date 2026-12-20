@@ -8,7 +8,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 S = json.load(open(os.path.join(SITE, "data/summary.json")))
 M = S["main_3b"]; M15 = S.get("main_1.5b")
 DATE = "2026-12-10"
-URL = "https://expceo.github.io/tangle-body/"
+URL = "https://asymmachine.github.io/tangle-body/"
 COL = dict(oracle="#c9d1db", closed="#ffd166", open="#38d6e8", none="#5b6675")
 
 

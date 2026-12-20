@@ -6,24 +6,24 @@
 <title>纏繞體：讓語言模型即時指揮上萬條人工肌肉 · Tangle Body</title>
 <meta name="description" content="{{DESC_ZH}}">
 <meta name="keywords" content="纏繞體,人工肌肉,軟體機器人,大型語言模型,LLM 機器人控制,小腦,內部模型,運動牙牙學語,演化機器,tangle body,artificial muscles,soft robotics,LLM in the loop,cerebellum,motor babbling,JAX,Colab T4">
-<link rel="canonical" href="https://expceo.github.io/tangle-body/">
-<link rel="alternate" hreflang="zh-Hant" href="https://expceo.github.io/tangle-body/">
-<link rel="alternate" hreflang="en" href="https://expceo.github.io/tangle-body/en/">
-<link rel="alternate" hreflang="x-default" href="https://expceo.github.io/tangle-body/en/">
+<link rel="canonical" href="https://asymmachine.github.io/tangle-body/">
+<link rel="alternate" hreflang="zh-Hant" href="https://asymmachine.github.io/tangle-body/">
+<link rel="alternate" hreflang="en" href="https://asymmachine.github.io/tangle-body/en/">
+<link rel="alternate" hreflang="x-default" href="https://asymmachine.github.io/tangle-body/en/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Tangle Body · expCEO">
 <meta property="og:title" content="纏繞體：讓語言模型即時指揮上萬條人工肌肉">
 <meta property="og:description" content="{{DESC_ZH}}">
-<meta property="og:url" content="https://expceo.github.io/tangle-body/">
-<meta property="og:image" content="https://expceo.github.io/tangle-body/og.png">
+<meta property="og:url" content="https://asymmachine.github.io/tangle-body/">
+<meta property="og:image" content="https://asymmachine.github.io/tangle-body/og.png">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:video" content="https://expceo.github.io/tangle-body/media/tangle-body.mp4">
+<meta property="og:video" content="https://asymmachine.github.io/tangle-body/media/tangle-body.mp4">
 <meta property="og:locale" content="zh_TW"><meta property="og:locale:alternate" content="en_US">
 <meta property="article:published_time" content="{{DATE}}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="纏繞體 Tangle Body：LLM 即時指揮上萬條人工肌肉">
 <meta name="twitter:description" content="{{DESC_ZH}}">
-<meta name="twitter:image" content="https://expceo.github.io/tangle-body/og.png">
+<meta name="twitter:image" content="https://asymmachine.github.io/tangle-body/og.png">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/site.css">
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/":"./vendor/"}}</script>
@@ -101,7 +101,7 @@
 {{NEXT}}
 
 <h2 id="reproduce">復現</h2>
-<p>所有程式碼都在 <a href="https://github.com/expceo/tangle-body">github.com/expceo/tangle-body</a> 的 <code>code/</code> 目錄。只需要 JAX、NumPy、SciPy，以及（閉環實驗）PyTorch + transformers。原始數據（每段回合的逐 100 ms 末端軌跡、語言模型每一輪輸出）在 <a href="data/summary.json"><code>data/summary.json</code></a> 和 <code>data/raw/</code>。</p>
+<p>所有程式碼都在 <a href="https://github.com/asymmachine/tangle-body">github.com/asymmachine/tangle-body</a> 的 <code>code/</code> 目錄。只需要 JAX、NumPy、SciPy，以及（閉環實驗）PyTorch + transformers。原始數據（每段回合的逐 100 ms 末端軌跡、語言模型每一輪輸出）在 <a href="data/summary.json"><code>data/summary.json</code></a> 和 <code>data/raw/</code>。</p>
 <pre>pip install "jax[cuda12]" scipy torch transformers
 python code/tangle_loop.py run --model Qwen/Qwen2.5-3B-Instruct --sizes 1000,4000,10000 \
     --modes oracle,open,closed,none --regions 24 --seconds 15 --cut-at 7
@@ -109,7 +109,7 @@ python code/tangle_loop.py run --model Qwen/Qwen2.5-3B-Instruct --sizes 1000,400
 </article>
 </main>
 <footer>
-<p>纏繞體 Tangle Body · 新時代仿生學開放研究筆記 · <a href="https://github.com/expceo/tangle-body">GitHub</a> · <a href="en/">English</a></p>
+<p>纏繞體 Tangle Body · 新時代仿生學開放研究筆記 · <a href="https://github.com/asymmachine/tangle-body">GitHub</a> · <a href="en/">English</a></p>
 <p>模擬、數據與文字以 CC BY 4.0 釋出，程式碼以 MIT 釋出。three.js 以 MIT 授權隨附。</p>
 </footer>
 <script type="module">

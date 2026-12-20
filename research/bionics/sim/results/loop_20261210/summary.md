@@ -81,6 +81,6 @@
 
 ## 說明
 
-- Colab 免費 T4，run id `20261210-141439-45dd`，總 GPU 時間約 22 分鐘；完整原始數據與 3D 回放檔在公開倉庫 expceo/tangle-body（`data/`），網站 https://expceo.github.io/tangle-body/ 。
+- Colab 免費 T4，run id `20261210-141439-45dd`，總 GPU 時間約 22 分鐘；完整原始數據與 3D 回放檔在公開倉庫 asymmachine/tangle-body（`data/`），網站 https://asymmachine.github.io/tangle-body/ 。
 - 「形狀相對誤差」= 末端軌跡（第 1 s 後）與理想折線的雙向平均距離 ÷ 航點平均間距；比「路點相對誤差」嚴格（後者會獎勵重複繞圈）。正文結論以形狀誤差為準。
 - 10,000 條肌肉的身體在 1.5 s 靜置後仍在晃（末端殘餘速度約 69 mm/s），該規模的數字不能拿來評價控制。

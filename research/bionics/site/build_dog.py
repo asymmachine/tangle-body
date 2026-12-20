@@ -6,7 +6,7 @@ import html, json, os, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE, OUT = sys.argv[1], sys.argv[2]
 LVL = sys.argv[3] if len(sys.argv) > 3 else None     # 重整化結果目錄（renorm.json + 壓縮後的 scene_L*.json）
-URL = "https://expceo.github.io/tangle-body/"
+URL = "https://asymmachine.github.io/tangle-body/"
 DATE = "2026-12-10"
 R = json.load(open(os.path.join(OUT, "dog_result.json")))
 TXT = json.load(open(os.path.join(HERE, "dog_text.json")))     # 依結果寫的段落（中/英），與數字分開
@@ -177,7 +177,7 @@ python code/dog.py all --gens 80 --pop 32 --workers 4 --T 8 --out dog_out</pre>
 </article>
 </main>
 <footer>
-<p>纏繞體 Tangle Body · {'新時代仿生學開放研究筆記' if zh else 'New-era Bionics open research notes'} · <a href="https://github.com/expceo/tangle-body">GitHub</a></p>
+<p>纏繞體 Tangle Body · {'新時代仿生學開放研究筆記' if zh else 'New-era Bionics open research notes'} · <a href="https://github.com/asymmachine/tangle-body">GitHub</a></p>
 <p>{'模擬、數據與文字以 CC BY 4.0 釋出，程式碼以 MIT 釋出。物理引擎：MuJoCo（Apache 2.0）。three.js 以 MIT 授權隨附。' if zh else 'Simulation, data and text under CC BY 4.0; code under MIT. Physics: MuJoCo (Apache 2.0). three.js bundled under MIT.'}</p>
 </footer>
 <script type="module">
