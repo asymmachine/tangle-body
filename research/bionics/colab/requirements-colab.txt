@@ -1,0 +1,3 @@
+# Colab 映像已內建 jax（CUDA 版）、numpy、torch、transformers，平常不必再裝。
+# 這裡列出「Colab 沒有、但模擬需要」的套件，colab_sim.sh sync 會用 `colab install -r` 裝上。
+# 只有註解時會跳過安裝。
