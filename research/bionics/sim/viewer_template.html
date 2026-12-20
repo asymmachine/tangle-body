@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>缠绕体 3D 仿真</title>
+<meta name="claude:search" content="随机缠绕的质点、弹簧与人工肌肉网络的三维仿真回放。可拖动旋转、缩放，切换未训练、进化后、剪断 30% 肌肉、恢复后以及迁移到 1,000 条肌肉五个场景，肌肉按激活强度着色，旁边是末端到目标距离随时间变化的曲线。类似软体机器人或神经肌肉仿真的 3D 查看器。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a lab instrument for a research report, calm and exact
+   IDEA the dark recording bay of a physiology lab, where a living preparation hangs from pins and glows where it contracts
+   PICTURE the tangle body in 3D, muscles lit from dim copper to hot coral by activation, cut fibres as faint red dashes, target as a cyan ring
+   COLOUR fixed night palette: ground #0d1015, ink #e9edf2, copper→coral muscle ramp, cyan #38d6e8 for target and end-effector, crimson #e0435a for cuts
+   TYPE Noto Sans SC 900 for the title, 400/700 for text
+   LAYOUT laptop: title row, then 2/3 canvas + 1/3 panel (scenes, readout, distance chart); phone: title, canvas, controls, panel */
+:root{color-scheme:dark;--bg:#0d1015;--panel:#151a21;--line:#262e39;--ink:#e9edf2;--mute:#9aa6b4;--cyan:#38d6e8;--red:#e0435a;--hot:#ff7a59}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
+header{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;padding-bottom:4px!important;max-width:1400px}
+.wrap.band{padding-top:12px}
+h1{font-weight:900;font-size:clamp(28px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0;text-wrap:balance}
+header p{margin:0;color:var(--mute);max-width:62ch}
+.wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:20px;max-width:1400px}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+.stage{display:flex;flex-direction:column;background:radial-gradient(ellipse at 50% 35%,#1a212b 0%,#0d1015 70%);border:1px solid var(--line);border-radius:10px;overflow:hidden;display:flex;flex-direction:column}
+.fig{position:relative;flex:1;min-height:min(64vh,640px);touch-action:none;cursor:grab}
+.fig:active{cursor:grabbing}
+.fig canvas{position:absolute;inset:0;width:100%;height:100%}
+.hud{position:absolute;left:14px;top:12px;pointer-events:none;font-size:14px;color:var(--mute)}
+.hud b{display:block;color:var(--ink);font-size:clamp(26px,3.4vw,40px);font-weight:900;line-height:1.1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.hint{position:absolute;right:14px;bottom:10px;font-size:13px;color:var(--mute);pointer-events:none}
+.ctl{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);background:var(--panel)}
+button{font:inherit;font-size:15px;color:var(--ink);background:#1d242e;border:1px solid var(--line);border-radius:8px;min-height:44px;padding:0 14px;cursor:pointer}
+button:hover{border-color:#3b4656}
+button:focus-visible,input:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+button[aria-pressed=true]{background:#2a1f1c;border-color:var(--hot);color:#ffd9cc}
+#play{min-width:88px}
+input[type=range]{flex:1 1 160px;accent-color:var(--hot);height:44px}
+.t{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute);font-size:14px;min-width:7.5em;text-align:right}
+aside{display:flex;flex-direction:column;gap:16px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.card h2{font-size:17px;margin:0 0 8px;font-weight:700}
+.scenes{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.scenes button{text-align:left;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.scenes button span{font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--mute);font-size:14px}
+.scenes button[aria-pressed=true] span{color:#ffd9cc}
+#desc{color:var(--mute);margin:10px 0 0;font-size:15px}
+.chart{position:relative;height:200px}
+.chart svg{position:absolute;inset:0;width:100%;height:100%}
+svg text{font-size:13px;fill:var(--mute);paint-order:stroke;stroke:var(--panel);stroke-width:4px}
+.legend{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 10px;align-items:center;font-size:14px;color:var(--mute);margin:0}
+.sw{width:28px;height:4px;border-radius:2px}
+.note{font-size:13px;color:var(--mute);margin:0}
+@media(max-width:600px){.fig{min-height:56vh}.hint{display:none}}
+@media(prefers-reduced-motion:reduce){#play{outline:1px dashed var(--line)}}
+</style>
+</head>
+<body>
+<header class="band">
+  <h1>缠绕体 3D 仿真回放</h1>
+  <p>同一套 93 个参数的共享局部规则，驱动一团随机缠绕的人工肌肉，让底部末端到达并停在青色目标处。</p>
+</header>
+<div class="band wrap">
+  <section class="stage">
+    <div class="fig" id="fig"><canvas id="cv"></canvas>
+      <div class="hud">末端到目标<b id="dist">–</b><span id="tlab"></span></div>
+      <div class="hint">拖动旋转 · 滚轮或双指缩放</div>
+    </div>
+    <div class="ctl">
+      <button id="play" type="button">暂停</button>
+      <input id="scrub" type="range" min="0" max="149" value="0" aria-label="时间">
+      <span class="t" id="time">0.00 s</span>
+      <button id="speed" type="button" title="播放速度">慢放 4×</button>
+      <button id="tend" type="button" aria-pressed="true">被动弹性绳</button>
+      <button id="cm" type="button" title="切换肌肉着色">着色：收缩量</button>
+      <button id="reset" type="button">复位视角</button>
+    </div>
+  </section>
+  <aside>
+    <div class="card">
+      <h2>场景</h2>
+      <div class="scenes" id="scenes"></div>
+      <p id="desc"></p>
+    </div>
+    <div class="card">
+      <h2 id="ctitle">末端到目标的距离</h2>
+      <div class="chart" id="chart"><svg id="svg"></svg></div>
+      <p class="note">粗线为当前场景，细线为其他场景；虚线是起始距离。评分取最后 1/3 时间的平均值（“到达并保持”）。</p>
+      <p class="note">“着色：激活”下几乎全部肌肉都接近满激活：进化出来的策略是先让整团肌肉一起绷紧、再由少数肌肉的长度差把末端推过去，类似生物的共收缩，所以默认按收缩量着色。</p>
+    </div>
+    <div class="card">
+      <h2>图例</h2>
+      <div class="legend">
+        <div class="sw" style="background:linear-gradient(90deg,#5a3a2a,#ff7a59,#fff1c9)"></div><span id="lg1">人工肌肉比初始长度缩短得越多越亮（缩短 35% 及以上为暖白）</span>
+        <div class="sw" style="background:#6ea0e6"></div><span>被拉长的肌肉</span>
+        <div class="sw" style="background:#4a5566"></div><span>被动弹性绳（近邻连接）</span>
+        <div class="sw" style="background:repeating-linear-gradient(90deg,#e0435a 0 5px,transparent 5px 9px)"></div><span>被剪断的肌肉</span>
+        <div class="sw" style="background:#f2f4f7;width:10px;height:10px;border-radius:1px"></div><span>固定在桩上的节点（顶部 10%）</span>
+        <div class="sw" style="background:#38d6e8;width:10px;height:10px;border-radius:50%"></div><span>末端（底部 5% 节点的重心）与轨迹</span>
+        <div class="sw" style="border:2px solid #38d6e8;width:12px;height:12px;border-radius:50%;background:none"></div><span>目标点</span>
+      </div>
+    </div>
+    <p class="note">物理 10 kHz、反射层 1 kHz、意图层 10 Hz 的多速率仿真，每 10 ms 录一帧，共 1.5 s。数据由 research/bionics/sim/tangle_viz.py 生成。</p>
+  </aside>
+</div>
+<script>
+{
+const DATA=/*__DATA__*/null;
+const $=id=>document.getElementById(id);
+const cv=$('cv'),fig=$('fig'),ctx=cv.getContext('2d');
+const dec=(b,T)=>{const s=atob(b),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);return new T(u.buffer)};
+const scenes=DATA.scenes.map(s=>{
+  const x=dec(s.x,Int16Array),a=dec(s.act,Uint8Array);
+  const n=s.n_nodes;let lo=[1e9,1e9,1e9],hi=[-1e9,-1e9,-1e9];
+  for(let j=0;j<x.length;j+=3)for(let k=0;k<3;k++){const v=x[j+k]/10;if(v<lo[k])lo[k]=v;if(v>hi[k])hi[k]=v}
+  const t=s.target;for(let k=0;k<3;k++){lo[k]=Math.min(lo[k],t[k]);hi[k]=Math.max(hi[k],t[k])}
+  const c=[0,1,2].map(k=>(lo[k]+hi[k])/2);
+  const r=Math.hypot(hi[0]-lo[0],hi[1]-lo[1],hi[2]-lo[2])*0.5;
+  const as=Array.from(a).filter((_,m)=>s.alive[m%s.n_muscles]).sort((p,q)=>p-q);
+  const aLo=as[Math.floor(as.length*.05)]||0,aHi=Math.max(aLo+1,as[Math.floor(as.length*.95)]||255);
+  const endIdx=[];s.end.forEach((e,i)=>{if(e)endIdx.push(i)});
+  const ends=[];for(let f=0;f<s.frames;f++){let p=[0,0,0];for(const i of endIdx)for(let k=0;k<3;k++)p[k]+=x[(f*n+i)*3+k]/10/endIdx.length;ends.push(p)}
+  const L0=new Float32Array(s.n_muscles);for(let m=0;m<s.n_muscles;m++){const i=s.mi[m],j=s.mj[m];L0[m]=Math.hypot(x[i*3]-x[j*3],x[i*3+1]-x[j*3+1],x[i*3+2]-x[j*3+2])||1}
+  const lastThird=s.dist_mm.slice(-Math.floor(s.frames/3));
+  return Object.assign(s,{X:x,A:a,L0,center:c,radius:r,ends,score:lastThird.reduce((p,q)=>p+q,0)/lastThird.length})});
+let cmode='strain',si=1,frame=0,playing=!matchMedia('(prefers-reduced-motion:reduce)').matches,speed=0.25,showT=true;
+let yaw=-0.7,pitch=0.35,zoom=1;
+const S=()=>scenes[si];
+$('scenes').innerHTML=scenes.map((s,i)=>`<button type="button" data-i="${i}"><b></b><span></span></button>`).join('');
+[...$('scenes').children].forEach((b,i)=>{b.querySelector('b').textContent=scenes[i].name;b.querySelector('span').textContent=scenes[i].score.toFixed(1)+' mm';b.onclick=()=>pick(i)});
+function pick(i){si=i;frame=Math.min(frame,S().frames-1);$('scrub').max=S().frames-1;
+  [...$('scenes').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  $('desc').textContent=S().desc+(S().n_muscles!==100?'':'')+`（${S().n_muscles.toLocaleString()} 条肌肉，${S().alive.reduce((p,q)=>p+q,0).toLocaleString()} 条完好）`;
+  chart();draw()}
+function proj(p,W,H,s){
+  const x=p[0]-s.center[0],y=p[1]-s.center[1],z=p[2]-s.center[2];
+  const cy=Math.cos(yaw),sy=Math.sin(yaw),cp=Math.cos(pitch),sp=Math.sin(pitch);
+  const x1=cy*x-sy*y,y1=sy*x+cy*y;            // 绕竖直轴
+  const d=y1*cp+z*sp,zz=-y1*sp+z*cp;           // 俯仰：d 为深度（远为正）
+  const f=Math.min(W,H)*0.5*zoom/s.radius,cam=s.radius*3.2;
+  const k=cam/(cam+d);
+  return [W/2+x1*f*k,H*0.5-zz*f*k,k,d]}
+function ramp(t){ // 铜色 -> 珊瑚 -> 暖白
+  const c=t<.5?[[90,58,42],[255,122,89]]:[[255,122,89],[255,241,201]];const u=t<.5?t*2:(t-.5)*2;
+  return `rgb(${c[0].map((v,i)=>Math.round(v+(c[1][i]-v)*u)).join(',')})`}
+function draw(){
+  const W=fig.clientWidth,H=fig.clientHeight,dpr=Math.min(2,devicePixelRatio||1);
+  if(cv.width!==Math.round(W*dpr)||cv.height!==Math.round(H*dpr)){cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr)}
+  ctx.setTransform(dpr,0,0,dpr,0,0);ctx.clearRect(0,0,W,H);
+  const s=S(),n=s.n_nodes,X=s.X,off=frame*n*3,P=new Array(n);
+  for(let i=0;i<n;i++)P[i]=proj([X[off+i*3]/10,X[off+i*3+1]/10,X[off+i*3+2]/10],W,H,s);
+  const big=n>300,lw=big?0.6:1;
+  // 地面网格（锚点上方的桩板）
+  ctx.lineCap='round';
+  if(showT){ctx.strokeStyle=big?'rgba(110,125,145,.16)':'rgba(110,125,145,.38)';ctx.lineWidth=lw*0.8;ctx.beginPath();
+    for(let e=0;e<s.pi.length;e++){const a=P[s.pi[e]],b=P[s.pj[e]];ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1])}ctx.stroke()}
+  // 剪断的肌肉
+  ctx.setLineDash([4,4]);ctx.strokeStyle='rgba(224,67,90,.45)';ctx.lineWidth=lw;ctx.beginPath();
+  for(let m=0;m<s.n_muscles;m++){if(s.alive[m])continue;const a=P[s.mi[m]],b=P[s.mj[m]];ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1])}
+  ctx.stroke();ctx.setLineDash([]);
+  // 活着的肌肉：按深度从远到近
+  const order=[];for(let m=0;m<s.n_muscles;m++)if(s.alive[m])order.push(m);
+  order.sort((p,q)=>(P[s.mi[q]][3]+P[s.mj[q]][3])-(P[s.mi[p]][3]+P[s.mj[p]][3]));
+  const ao=frame*s.n_muscles;
+  for(const m of order){const a=P[s.mi[m]],b=P[s.mj[m]],k=(a[2]+b[2])/2;
+    let t;if(cmode==='act')t=s.A[ao+m]/255;else{const i=s.mi[m],j=s.mj[m];const L=Math.hypot(X[off+i*3]-X[off+j*3],X[off+i*3+1]-X[off+j*3+1],X[off+i*3+2]-X[off+j*3+2]);const st=L/s.L0[m]-1;
+      if(st>0){ctx.strokeStyle=`rgba(110,160,230,${Math.min(1,.35+st*6)})`;ctx.globalAlpha=Math.min(1,k*1.1);ctx.lineWidth=(big?0.7:1.3)*k;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();continue}
+      t=Math.min(1,-st/0.35)}
+    ctx.strokeStyle=ramp(t);ctx.globalAlpha=Math.min(1,0.35+0.65*t)*Math.min(1,k*1.1);
+    ctx.lineWidth=(big?0.8:1.6)+(big?1.6:3.4)*t*k;ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke()}
+  ctx.globalAlpha=1;
+  // 节点：固定点为白色方块
+  for(let i=0;i<n;i++){const p=P[i];if(s.anchored[i]){ctx.fillStyle='#f2f4f7';const r=(big?2:3.5)*p[2];ctx.fillRect(p[0]-r,p[1]-r,2*r,2*r)}
+    else if(!big){ctx.fillStyle='rgba(200,210,222,.55)';ctx.beginPath();ctx.arc(p[0],p[1],1.6*p[2],0,7);ctx.fill()}}
+  // 目标与末端轨迹
+  const T=proj(s.target,W,H,s);ctx.strokeStyle='#38d6e8';ctx.lineWidth=2;ctx.beginPath();ctx.arc(T[0],T[1],9*T[2],0,7);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(T[0]-14,T[1]);ctx.lineTo(T[0]-5,T[1]);ctx.moveTo(T[0]+5,T[1]);ctx.lineTo(T[0]+14,T[1]);ctx.moveTo(T[0],T[1]-14);ctx.lineTo(T[0],T[1]-5);ctx.moveTo(T[0],T[1]+5);ctx.lineTo(T[0],T[1]+14);ctx.stroke();
+  ctx.strokeStyle='rgba(56,214,232,.55)';ctx.lineWidth=1.5;ctx.beginPath();
+  for(let f=0;f<=frame;f++){const p=proj(s.ends[f],W,H,s);f?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1])}ctx.stroke();
+  const E=proj(s.ends[frame],W,H,s);ctx.fillStyle='#38d6e8';ctx.beginPath();ctx.arc(E[0],E[1],5,0,7);ctx.fill();
+  $('dist').textContent=s.dist_mm[frame].toFixed(1)+' mm';
+  const ts=((frame+1)*s.dt_ms/1000).toFixed(2)+' s';$('time').textContent=ts+' / '+(s.frames*s.dt_ms/1000).toFixed(2)+' s';
+  $('tlab').textContent='场景：'+s.name;$('scrub').value=frame;
+  const cur=document.getElementById('cur');if(cur){const W2=$('chart').clientWidth;cur.setAttribute('x1',xs(frame,W2));cur.setAttribute('x2',xs(frame,W2))}}
+const M={l:44,r:12,t:12,b:28};
+const ymax=()=>Math.max(...scenes.flatMap(s=>s.dist_mm))*1.05;
+const xs=(f,W)=>M.l+(W-M.l-M.r)*f/(S().frames-1);
+function chart(){
+  const svg=$('svg'),W=$('chart').clientWidth,H=$('chart').clientHeight,Y=ymax();
+  const ys=v=>M.t+(H-M.t-M.b)*(1-v/Y);
+  const step=Y>150?50:Y>60?20:10;let g='';
+  for(let v=0;v<=Y;v+=step)g+=`<line x1="${M.l}" x2="${W-M.r}" y1="${ys(v)}" y2="${ys(v)}" stroke="#262e39"/><text x="${M.l-6}" y="${ys(v)+4}" text-anchor="end" style="stroke:none">${v}</text>`;
+  g+=`<text x="${M.l}" y="${H-6}" style="stroke:none">0 s</text><text x="${W-M.r}" y="${H-6}" text-anchor="end" style="stroke:none">1.5 s</text><text x="${W-M.r}" y="${M.t+12}" text-anchor="end">mm</text>`;
+  const path=s=>s.dist_mm.map((v,f)=>(f?'L':'M')+(M.l+(W-M.l-M.r)*f/(s.frames-1)).toFixed(1)+','+ys(v).toFixed(1)).join('');
+  scenes.forEach((s,i)=>{if(i!==si)g+=`<path d="${path(s)}" fill="none" stroke="#5b6675" stroke-width="1"/>`});
+  const st=S().dist_mm[0];g+=`<line x1="${M.l}" x2="${W-M.r}" y1="${ys(st)}" y2="${ys(st)}" stroke="#9aa6b4" stroke-dasharray="3 4"/>`;
+  const th=Math.floor(S().frames*2/3);g+=`<rect x="${xs(th,W)}" y="${M.t}" width="${W-M.r-xs(th,W)}" height="${H-M.t-M.b}" fill="rgba(56,214,232,.07)"/>`;
+  g+=`<path d="${path(S())}" fill="none" stroke="#ff7a59" stroke-width="2.5"/>`;
+  g+=`<line id="cur" x1="${xs(frame,W)}" x2="${xs(frame,W)}" y1="${M.t}" y2="${H-M.b}" stroke="#38d6e8"/>`;
+  svg.innerHTML=g}
+const roC=new ResizeObserver(()=>chart());roC.observe($('chart'));
+const roF=new ResizeObserver(()=>draw());roF.observe(fig);
+// 交互
+let drag=null;const pts=new Map();
+fig.addEventListener('pointerdown',e=>{fig.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);drag=[e.clientX,e.clientY,yaw,pitch]});
+fig.addEventListener('pointermove',e=>{if(!pts.has(e.pointerId))return;const prev=pts.get(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===2){const [a,b]=[...pts.values()];const o=[...pts.entries()].find(([k])=>k!==e.pointerId)[1];
+    const d0=Math.hypot(prev[0]-o[0],prev[1]-o[1]),d1=Math.hypot(a[0]-b[0],a[1]-b[1]);if(d0>0)zoom=Math.min(6,Math.max(.4,zoom*d1/d0))}
+  else if(drag){yaw=drag[2]+(e.clientX-drag[0])*0.01;pitch=Math.max(-1.45,Math.min(1.45,drag[3]+(e.clientY-drag[1])*0.01))}
+  if(!playing)draw()});
+const up=e=>{pts.delete(e.pointerId);drag=null};fig.addEventListener('pointerup',up);fig.addEventListener('pointercancel',up);
+fig.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.min(6,Math.max(.4,zoom*Math.exp(-e.deltaY*0.0015)));if(!playing)draw()},{passive:false});
+$('play').onclick=()=>{playing=!playing;$('play').textContent=playing?'暂停':'播放';last=performance.now()};
+$('play').textContent=playing?'暂停':'播放';
+$('scrub').oninput=e=>{frame=+e.target.value;acc=0;draw()};
+const speeds=[[0.25,'慢放 4×'],[0.1,'慢放 10×'],[1,'实时']];let spi=0;
+$('speed').onclick=()=>{spi=(spi+1)%speeds.length;speed=speeds[spi][0];$('speed').textContent=speeds[spi][1]};
+$('tend').onclick=()=>{showT=!showT;$('tend').setAttribute('aria-pressed',showT);draw()};
+$('cm').onclick=()=>{cmode=cmode==='act'?'strain':'act';$('cm').textContent=cmode==='act'?'着色：激活':'着色：收缩量';$('lg1').textContent=cmode==='act'?'人工肌肉的激活（0 暗铜色 → 1 暖白）':'人工肌肉比初始长度缩短得越多越亮（缩短 35% 及以上为暖白）';draw()};
+$('reset').onclick=()=>{yaw=-0.7;pitch=0.35;zoom=1;draw()};
+addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key===' '){e.preventDefault();$('play').click()}
+  if(e.key==='ArrowRight'){frame=Math.min(S().frames-1,frame+1);draw()}if(e.key==='ArrowLeft'){frame=Math.max(0,frame-1);draw()}});
+let last=performance.now(),acc=0;
+function tick(now){const dt=Math.min(100,now-last);last=now;
+  if(playing){acc+=dt*speed;const fd=S().dt_ms;while(acc>=fd){acc-=fd;frame++;if(frame>=S().frames){frame=0;acc=-600*speed}}draw()}
+  requestAnimationFrame(tick)}
+pick(1);requestAnimationFrame(tick);
+}
+</script>
+</body>
+</html>
