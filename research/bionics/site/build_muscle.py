@@ -10,6 +10,7 @@ J = lambda n: json.load(open(os.path.join(SIM, "results", n + ".json")))
 PUSH, ENERGY, DELAY, ABL, INJ, DROP, MAP, FEM, SCRIPT, STRAIN, ADAPT = (J(n) for n in ("push", "energy", "delay", "delay_ablation", "injury", "drop", "map", "fem_walk", "script_muscle_hybrid_motor", "strain", "adapt"))
 DEPOT = J("depot_motor") + J("depot_hybrid") + J("depot_muscle")
 AGAIN = {(x["name"], x["adapt"]): x for x in J("depot_again")}
+WHY = J("depot_why"); ENDURE = J("endure")
 LIVE = {k: json.load(open(os.path.join(SIM, f"runs/live_{k}/run.json"))) for k in ("hybrid", "muscle", "motor")}
 KIND = dict(muscle=("全肌肉", "all muscle"), hybrid=("混合", "hybrid"), motor=("全電機", "all motor"))
 COL = dict(muscle="#ff7a59", hybrid="#ffd166", motor="#38d6e8"); up = lambda x: x["fell"] is None and (x.get("vx") is None or x["speed"] >= .7 * x["vx"])   # 沒倒，而且有指令速度的七成（趴著不動不算）
@@ -128,7 +129,16 @@ def parts(z):
             r.append(" · ".join(f"{e['learned'].get(e['muscle'], 1):.0%}" for e in x) + T(f"（真值 {1 - q:.0%}）", f" (true {1 - q:.0%})")); rows.append(r)
     P["adapt"] = table(T(["受傷的肌肉", "不學：站住", "最大傾斜", "會學：站住", "最大傾斜", "學到的剩餘力量"], ["injured muscle", "no learning: upright", "peak tilt", "learning: upright", "peak tilt", "learned remaining force"]), rows, T("0.35 m/s 走之字路 14 秒，4 秒時受傷，6 秒時側推 20 N。左前腿和左後腿各一次。", "Zigzag at 0.35 m/s for 14 s, injury at 4 s, 20 N side push at 6 s. One run on the left-front leg and one on the left-hind leg."))
     sr = [v[0] for x in STRAIN if x["kind"] == "muscle" for v in x["muscles"].values()]; P["strain_rng"] = f"{100 * min(sr):.0f}–{100 * max(sr):.0f}%"
-    P["adapt_text"] = open(os.path.join(HERE, f"muscle_adapt.{T('zh', 'en')}.html")).read()
+    P["hy_ad"] = frac(dp("hybrid", adapt=True)); P["mu_ad"] = frac(dp("muscle", adapt=True))
+    wy = lambda i, f: [x["done"] == "success" for x in WHY if x["injury"] == i and x["fatigue"] == f]
+    P["why"] = table(["", T("會疲勞", "with fatigue"), T("不會疲勞", "no fatigue")], [[T("中途受傷", "injured on the way"), frac(wy(True, True) or dp("muscle", adapt=False)), frac(wy(True, False))], [T("沒有受傷", "not injured"), frac(wy(False, True)), frac(wy(False, False))]],
+                     T("全肌肉身體走完六個站再對接的次數。左上格取自前面的測試，由規則解題器帶路；另外三格直接給答案。", "All-muscle runs that visited six stations and docked. The top-left cell comes from the earlier test, guided by the rule solver; the other three were given the answer."))
+    rows = []
+    for e in ENDURE:
+        L = e["log"]; q = L[-1][3]; w = min(range(len(q)), key=q.__getitem__) if q else None; sp = lambda t: next((f"{x[1]:.2f}" for x in L if abs(x[0] - t) < .3), "–")
+        rows.append([N(e["kind"]) + ("" if e["fatigue"] else T("，不會疲勞", ", no fatigue")), f'<span class="good">{T("走滿 180 秒", "full 180 s")}</span>' if e["fell"] is None else f'<span class="bad">{e["fell"]:.0f} s</span>', sp(20.), sp(60.), sp(180.), f"{e['muscles'][w]} {q[w]:.0%}" if q and e["fatigue"] else "–"])
+    P["endure"] = table(T(["身體", "撐了多久", "20 秒時速度", "60 秒時速度", "180 秒時速度", "最累的肌肉還剩"], ["body", "lasted", "speed at 20 s", "speed at 60 s", "speed at 180 s", "most tired muscle, force left"]), rows, T("指令 0.35 m/s 加緩慢轉彎，每種一次。速度單位 m/s。", "0.35 m/s command with a slow turn, one run each. Speeds in m/s."))
+    P["adapt_text"] = re.sub(r"\{\{(\w+)\}\}", lambda m: P[m.group(1)], open(os.path.join(HERE, f"muscle_adapt.{T('zh', 'en')}.html")).read())
     P["strain"] = table([T("肌肉", "muscle")] + list(STRAIN[0]["muscles"]), [[T("肌束應變幅度", "fascicle strain range")] + [f"{100 * v[0]:.0f}%" for v in STRAIN[0]["muscles"].values()], [T("尖峰力 / 最大等長力", "peak force / max isometric")] + [f"{100 * v[1]:.0f}%" for v in STRAIN[0]["muscles"].values()]], T("全肌肉身體以 0.35 m/s 小跑，四條腿取最大。", "All-muscle body trotting at 0.35 m/s, largest of the four legs."))
     return P
 
@@ -138,8 +148,8 @@ def page(z):
     body = re.sub(r"\{\{(\w+)\}\}", lambda m: P[m.group(1)], body); e = html.escape; canon = URL + ("muscle/" if zh else "en/muscle/"); og = URL + "media/muscle-og.jpg"
     ld = json.dumps({"@context": "https://schema.org", "@graph": [{"@type": "ScholarlyArticle", "headline": M["title"], "inLanguage": "zh-Hant" if zh else "en", "datePublished": DATE, "dateModified": DATE, "description": M["desc"], "url": canon, "image": og, "author": {"@type": "Organization", "name": "expCEO", "url": "https://github.com/expceo"},
                      "isPartOf": {"@type": "CreativeWorkSeries", "name": "新時代仿生學 / New-era Bionics"}, "keywords": "musculoskeletal simulation, artificial muscle, motor unit recruitment, LLM in the loop, quadruped, MuJoCo, finite element muscle", "license": "https://creativecommons.org/licenses/by/4.0/"}]}, ensure_ascii=False)
-    nav = (f'<nav><a href="#route">路線判斷</a><a href="#llm">大模型在環</a><a href="#damage">學會受傷</a><a href="#compare">對比</a><a href="#limits">限制</a><a href="{pre}">第 14 章</a><a href="{pre}dog/">第 15 章</a><a href="{pre}en/muscle/">English</a></nav>' if zh else
-           f'<nav><a href="#route">Verdict</a><a href="#llm">LLM in the loop</a><a href="#damage">Learning damage</a><a href="#compare">Comparison</a><a href="#limits">Limits</a><a href="{pre}en/">Ch. 14</a><a href="{pre}en/dog/">Ch. 15</a><a href="{pre}muscle/">繁體中文</a></nav>')
+    nav = (f'<nav><a href="#route">路線判斷</a><a href="#llm">大模型在環</a><a href="#fatigue">疲勞</a><a href="#compare">對比</a><a href="#limits">限制</a><a href="{pre}">第 14 章</a><a href="{pre}dog/">第 15 章</a><a href="{pre}en/muscle/">English</a></nav>' if zh else
+           f'<nav><a href="#route">Verdict</a><a href="#llm">LLM in the loop</a><a href="#fatigue">Fatigue</a><a href="#compare">Comparison</a><a href="#limits">Limits</a><a href="{pre}en/">Ch. 14</a><a href="{pre}en/dog/">Ch. 15</a><a href="{pre}muscle/">繁體中文</a></nav>')
     return f"""<!DOCTYPE html>
 <html lang="{'zh-Hant' if zh else 'en'}">
 <head>

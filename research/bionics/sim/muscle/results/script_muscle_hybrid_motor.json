@@ -1,5 +1,100 @@
 [
  {
+  "seed": 102,
+  "kind": "hybrid",
+  "delay": 0.0,
+  "inj": {
+   "t": 6.445264559021451,
+   "leg": "RR",
+   "mus": "SOL",
+   "loss": 0.8326542234493068
+  },
+  "done": "success",
+  "beacons": 3,
+  "t": 22.74,
+  "roll_pitch_max": 4.0,
+  "energy": {
+   "muscle": 555.4,
+   "motor": 941.3
+  }
+ },
+ {
+  "seed": 103,
+  "kind": "hybrid",
+  "delay": 0.0,
+  "inj": {
+   "t": 5.503873572621362,
+   "leg": "RL",
+   "mus": "VAS",
+   "loss": 0.8453343118491167
+  },
+  "done": "success",
+  "beacons": 3,
+  "t": 23.43,
+  "roll_pitch_max": 7.6,
+  "energy": {
+   "muscle": 738.4,
+   "motor": 1579.3
+  }
+ },
+ {
+  "seed": 101,
+  "kind": "hybrid",
+  "delay": 0.0,
+  "inj": {
+   "t": 5.365107280658926,
+   "leg": "FR",
+   "mus": "VAS",
+   "loss": 0.789825278194762
+  },
+  "done": "success",
+  "beacons": 3,
+  "t": 26.13,
+  "roll_pitch_max": 8.5,
+  "energy": {
+   "muscle": 778.6,
+   "motor": 1551.6
+  }
+ },
+ {
+  "seed": 104,
+  "kind": "hybrid",
+  "delay": 0.0,
+  "inj": {
+   "t": 8.576443795555816,
+   "leg": "RL",
+   "mus": "SOL",
+   "loss": 0.7204601689330297
+  },
+  "done": "success",
+  "beacons": 3,
+  "t": 30.82,
+  "roll_pitch_max": 6.3,
+  "energy": {
+   "muscle": 738.0,
+   "motor": 1154.7
+  }
+ },
+ {
+  "seed": 105,
+  "kind": "hybrid",
+  "delay": 0.0,
+  "inj": {
+   "t": 6.041695140967533,
+   "leg": "FR",
+   "mus": "SOL",
+   "loss": 0.6833207484317283
+  },
+  "done": "success",
+  "beacons": 3,
+  "t": 25.2,
+  "roll_pitch_max": 3.4,
+  "energy": {
+   "muscle": 614.1,
+   "motor": 997.1
+  }
+ },
+ {
   "seed": 101,
   "kind": "muscle",
   "delay": 0.0,
@@ -10,31 +105,31 @@
    "loss": 0.789825278194762
   },
   "done": "fell",
-  "beacons": 0,
-  "t": 6.08,
-  "roll_pitch_max": 40.5,
+  "beacons": 1,
+  "t": 20.07,
+  "roll_pitch_max": 46.4,
   "energy": {
-   "muscle": 229.1,
+   "muscle": 1082.0,
    "motor": 0.0
   }
  },
  {
-  "seed": 103,
-  "kind": "muscle",
+  "seed": 106,
+  "kind": "hybrid",
   "delay": 0.0,
   "inj": {
-   "t": 5.503873572621362,
-   "leg": "RL",
-   "mus": "VAS",
-   "loss": 0.8453343118491167
+   "t": 7.7331737050949485,
+   "leg": "RR",
+   "mus": "GAS",
+   "loss": 0.6810612333664584
   },
-  "done": "fell",
-  "beacons": 0,
-  "t": 8.38,
-  "roll_pitch_max": 44.9,
+  "done": "success",
+  "beacons": 3,
+  "t": 23.78,
+  "roll_pitch_max": 5.6,
   "energy": {
-   "muscle": 376.4,
-   "motor": 0.0
+   "muscle": 570.7,
+   "motor": 926.1
   }
  },
  {
@@ -47,13 +142,32 @@
    "mus": "SOL",
    "loss": 0.8326542234493068
   },
+  "done": "fell",
+  "beacons": 0,
+  "t": 11.35,
+  "roll_pitch_max": 46.8,
+  "energy": {
+   "muscle": 503.6,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 2376230914,
+  "kind": "hybrid",
+  "delay": 0.0,
+  "inj": {
+   "t": 8.182144405655933,
+   "leg": "RL",
+   "mus": "SOL",
+   "loss": 0.7604419235241257
+  },
   "done": "success",
   "beacons": 3,
-  "t": 23.34,
-  "roll_pitch_max": 5.7,
+  "t": 32.12,
+  "roll_pitch_max": 30.2,
   "energy": {
-   "muscle": 852.2,
-   "motor": 0.0
+   "muscle": 910.0,
+   "motor": 1878.9
   }
  },
  {
@@ -68,10 +182,10 @@
   },
   "done": "success",
   "beacons": 3,
-  "t": 29.07,
-  "roll_pitch_max": 6.9,
+  "t": 28.39,
+  "roll_pitch_max": 8.6,
   "energy": {
-   "muscle": 1038.1,
+   "muscle": 1029.4,
    "motor": 0.0
   }
  },
@@ -87,10 +201,29 @@
   },
   "done": "success",
   "beacons": 3,
-  "t": 27.7,
-  "roll_pitch_max": 7.5,
+  "t": 25.7,
+  "roll_pitch_max": 4.8,
   "energy": {
-   "muscle": 988.5,
+   "muscle": 933.6,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 103,
+  "kind": "muscle",
+  "delay": 0.0,
+  "inj": {
+   "t": 5.503873572621362,
+   "leg": "RL",
+   "mus": "VAS",
+   "loss": 0.8453343118491167
+  },
+  "done": "success",
+  "beacons": 3,
+  "t": 30.87,
+  "roll_pitch_max": 8.5,
+  "energy": {
+   "muscle": 1491.5,
    "motor": 0.0
   }
  },
@@ -106,68 +239,11 @@
   },
   "done": "success",
   "beacons": 3,
-  "t": 29.58,
-  "roll_pitch_max": 9.7,
+  "t": 30.62,
+  "roll_pitch_max": 5.6,
   "energy": {
-   "muscle": 1100.8,
+   "muscle": 1138.6,
    "motor": 0.0
-  }
- },
- {
-  "seed": 101,
-  "kind": "hybrid",
-  "delay": 0.0,
-  "inj": {
-   "t": 5.365107280658926,
-   "leg": "FR",
-   "mus": "VAS",
-   "loss": 0.789825278194762
-  },
-  "done": "fell",
-  "beacons": 0,
-  "t": 15.52,
-  "roll_pitch_max": 46.7,
-  "energy": {
-   "muscle": 435.8,
-   "motor": 2719.4
-  }
- },
- {
-  "seed": 103,
-  "kind": "hybrid",
-  "delay": 0.0,
-  "inj": {
-   "t": 5.503873572621362,
-   "leg": "RL",
-   "mus": "VAS",
-   "loss": 0.8453343118491167
-  },
-  "done": "fell",
-  "beacons": 0,
-  "t": 6.34,
-  "roll_pitch_max": 41.8,
-  "energy": {
-   "muscle": 156.9,
-   "motor": 286.0
-  }
- },
- {
-  "seed": 102,
-  "kind": "hybrid",
-  "delay": 0.0,
-  "inj": {
-   "t": 6.445264559021451,
-   "leg": "RR",
-   "mus": "SOL",
-   "loss": 0.8326542234493068
-  },
-  "done": "success",
-  "beacons": 3,
-  "t": 22.11,
-  "roll_pitch_max": 3.2,
-  "energy": {
-   "muscle": 535.4,
-   "motor": 900.9
   }
  },
  {
@@ -180,32 +256,13 @@
    "mus": "SOL",
    "loss": 0.7604419235241257
   },
-  "done": "success",
-  "beacons": 3,
-  "t": 31.93,
-  "roll_pitch_max": 6.4,
-  "energy": {
-   "muscle": 1179.0,
-   "motor": 0.0
-  }
- },
- {
-  "seed": 105,
-  "kind": "hybrid",
-  "delay": 0.0,
-  "inj": {
-   "t": 6.041695140967533,
-   "leg": "FR",
-   "mus": "SOL",
-   "loss": 0.6833207484317283
-  },
   "done": "fell",
-  "beacons": 1,
-  "t": 15.71,
-  "roll_pitch_max": 44.1,
+  "beacons": 2,
+  "t": 19.34,
+  "roll_pitch_max": 47.0,
   "energy": {
-   "muscle": 428.4,
-   "motor": 1141.5
+   "muscle": 720.0,
+   "motor": 0.0
   }
  },
  {
@@ -244,25 +301,6 @@
   "energy": {
    "muscle": 0.0,
    "motor": 1220.1
-  }
- },
- {
-  "seed": 104,
-  "kind": "hybrid",
-  "delay": 0.0,
-  "inj": {
-   "t": 8.576443795555816,
-   "leg": "RL",
-   "mus": "SOL",
-   "loss": 0.7204601689330297
-  },
-  "done": "success",
-  "beacons": 3,
-  "t": 28.15,
-  "roll_pitch_max": 8.8,
-  "energy": {
-   "muscle": 670.9,
-   "motor": 1066.9
   }
  },
  {
@@ -342,25 +380,6 @@
   }
  },
  {
-  "seed": 106,
-  "kind": "hybrid",
-  "delay": 0.0,
-  "inj": {
-   "t": 7.7331737050949485,
-   "leg": "RR",
-   "mus": "GAS",
-   "loss": 0.6810612333664584
-  },
-  "done": "success",
-  "beacons": 3,
-  "t": 24.62,
-  "roll_pitch_max": 6.3,
-  "energy": {
-   "muscle": 584.8,
-   "motor": 917.7
-  }
- },
- {
   "seed": 2376230914,
   "kind": "motor",
   "delay": 0.0,
@@ -415,25 +434,6 @@
   "energy": {
    "muscle": 0.0,
    "motor": 2528.2
-  }
- },
- {
-  "seed": 2376230914,
-  "kind": "hybrid",
-  "delay": 0.0,
-  "inj": {
-   "t": 8.182144405655933,
-   "leg": "RL",
-   "mus": "SOL",
-   "loss": 0.7604419235241257
-  },
-  "done": "fell",
-  "beacons": 2,
-  "t": 28.16,
-  "roll_pitch_max": 47.1,
-  "energy": {
-   "muscle": 779.8,
-   "motor": 2766.8
   }
  },
  {

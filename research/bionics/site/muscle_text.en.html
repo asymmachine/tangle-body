@@ -7,15 +7,15 @@ desc: Simulation of an 8 kg musculoskeletal quadruped: 28 muscles, 896 fascicles
 <div id="viewer"></div>
 <p class="meta">Drag to rotate, scroll to zoom, switch scenes below. The sign with a green border is the right answer; Claude could not see that. Brighter fascicles are more active. Top right: firing of the 120 motor units in one muscle. Bottom: the exact text the model saw and what it decided (its notes are in the original Chinese). Muscle bulging is drawn from constant volume for looks; the mechanics uses line fascicles.</p>
 <div class="kpis">
-<div class="kpi"><b>2 / 3</b><span>live runs docked correctly: the hybrid and all-motor bodies. The all-muscle body fell after a knee-extensor injury. The reasoning was right in all three</span></div>
+<div class="kpi"><b>2 / 3</b><span>live runs docked correctly: the hybrid and all-motor bodies. The all-muscle body fell on the way. The reasoning was right in all three</span></div>
 <div class="kpi"><b>{{live_med}} s</b><span>median time Claude really took per decision; the simulation advanced by the same amount</span></div>
 <div class="kpi"><b class="good">{{lag15}}</b><span>worlds finished with decisions 15 s late, when the model only sets goals and a local controller walks</span></div>
 <div class="kpi"><b class="bad">2 / 7</b><span>worlds finished with decisions just 1 s late, when they set speed and turning directly (a different set of worlds)</span></div>
 </div>
-<div class="card"><p><b>Correction.</b> An early draft of this page said the hybrid body was the weakest. That was wrong, because my model was wrong. When a knee bent past about 110°, the path of the knee extensors flipped from the front of the joint to the back, so they folded the knee instead of straightening it, and a body pressed low could never stand up again. With a patellar groove added, the hybrid finishes {{fix_h}} of the same 7 worlds instead of 3, and the all-muscle body {{fix_m}} instead of 5. Every muscle number below was rerun on the corrected model.</p></div>
+<div class="card"><p><b>Correction.</b> An early draft of this page said the hybrid body was the weakest. That was wrong, because my model was wrong. When a knee bent past about 110°, the path of the knee extensors flipped from the front of the joint to the back, so they folded the knee instead of straightening it, and a body pressed low could never stand up again. With a patellar groove added, the hybrid finishes {{fix_h}} of the same 7 worlds instead of 3, and the all-muscle body {{fix_m}} instead of 5 (too few runs for that gap to mean anything). Every muscle number below was rerun on the corrected model.</p></div>
 
 <h2 id="route">Verdict: motors for the main platform now, in an architecture that leaves room for muscle at the knee and ankle</h2>
-<p>With the model corrected, the hybrid body is as steady as the motor body and keeps muscle’s soft landings. “Motors near the body, muscles further out” is therefore a direction worth following. But the muscle here has <strong>biological parameters</strong>, and nobody sells that. The artificial muscles available today are still held back by efficiency, lifetime and speed.</p>
+<p>With the model corrected, the hybrid body is nearly as steady as the motor body and keeps muscle’s soft landings. “Motors near the body, muscles further out” is therefore a direction worth following. But the muscle here has <strong>biological parameters</strong>, and nobody sells that. The artificial muscles available today are still held back by efficiency, lifetime and speed.</p>
 {{route}}
 <p>So I recommend three things:</p>
 <ul>
@@ -23,7 +23,7 @@ desc: Simulation of an 8 kg musculoskeletal quadruped: 28 muscles, 896 fascicles
 <li><b>Design the body and the control interface for a hybrid.</b> Keep motors at the hips and make knees and ankles swappable actuator modules, so a material that passes the bar can go in without redoing the brain or the spinal cord.</li>
 <li><b>Bet only on electrostatic muscle (HASEL, dielectric elastomer), and start with one knee or ankle on a test bench instead of a whole robot.</b> Thermally driven coiled nylon and shape-memory alloy do not work out for walking; the numbers are below.</li>
 </ul>
-<p>Stop conditions for the bench, taken from this simulation: more than 30% efficiency from electrical input to mechanical work; contraction time within 2× of biological muscle (about 40–90 ms; the limit in simulation lies between 3× and 5×); at least half of biological force per area; 15–20% stroke; more than a million cycles. At a 2.4 Hz stride, a million cycles is only 116 hours of walking. If two of the five stay out of reach, stop.</p>
+<p>Stop conditions for the bench, taken from this simulation: more than 30% efficiency from electrical input to mechanical work; contraction time within 2× of biological muscle (about 40–90 ms; the limit in simulation lies between 3× and 5×); at least half of biological force per area; 15–20% stroke; more than a million cycles; no marked loss of force over several minutes of continuous work. At a 2.4 Hz stride, a million cycles is only 116 hours of walking. If two of the six stay out of reach, stop.</p>
 <p>The hybrid does not save power yet. At the 0.4 m/s command its hip motors alone draw {{hyb_mot}} W, against {{elec}} W for the whole all-motor body. I suspect the two muscles that cross the hip, which pull against the hip motors, but I have not isolated that.</p>
 
 <h2 id="design">How fine the body goes</h2>
@@ -55,7 +55,7 @@ desc: Simulation of an 8 kg musculoskeletal quadruped: 28 muscles, 896 fascicles
 <p>Not necessarily. The “rule solver” in the table is a program I wrote knowing the kind of puzzle, and it gets every answer right too. But it knows only the rules I put in: when nobody has programmed “the rule may change”, it finishes {{noradio}} worlds. The LLM’s value is understanding a correction that nobody prepared for, not beating a dedicated program at this puzzle. I designed this comparison, so its outcome was expected.</p>
 
 <h2 id="damage">Letting the spinal cord learn which muscle is broken</h2>
-<p>The all-muscle run fell because the left-hind knee extensor had lost 74% of its motor units while the controller still treated it as healthy. I added a very small learning rule. Each muscle compares the tension it wanted with the tension it got, then checks against the same muscle in the other three legs. If it keeps falling short, its available force is marked down and the sharing layer turns to other muscles. It uses only tension signals the robot already has, and needs no notice of when the damage happened.</p>
+<p>When the all-muscle run fell, its left-hind knee extensor had long since lost 74% of its motor units, and the controller still treated it as healthy. I added a very small learning rule. Each muscle compares the tension it wanted with the tension it got, then checks against the same muscle in the other three legs. If it keeps falling short, its available force is marked down and the sharing layer turns to other muscles. It uses only tension signals the robot already has, and needs no notice of when the damage happened.</p>
 {{adapt}}
 {{adapt_text}}
 
