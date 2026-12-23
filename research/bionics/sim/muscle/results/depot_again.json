@@ -1,0 +1,128 @@
+[
+ {
+  "name": "live_hybrid",
+  "adapt": false,
+  "read": [
+   "B",
+   "C",
+   "D",
+   "F"
+  ],
+  "learned": null,
+  "original": [
+   "success",
+   55.4
+  ],
+  "done": "success",
+  "beacons": 3,
+  "t": 55.4,
+  "roll_pitch_max": 3.5,
+  "energy": {
+   "muscle": 1131.0,
+   "motor": 1744.9
+  }
+ },
+ {
+  "name": "live_motor",
+  "adapt": false,
+  "read": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E",
+   "F"
+  ],
+  "learned": null,
+  "original": [
+   "success",
+   44.4
+  ],
+  "done": "success",
+  "beacons": 3,
+  "t": 44.4,
+  "roll_pitch_max": 1.5,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 2332.0
+  }
+ },
+ {
+  "name": "live_muscle",
+  "adapt": false,
+  "read": [
+   "A",
+   "B",
+   "C",
+   "E"
+  ],
+  "learned": null,
+  "original": [
+   "fell",
+   39.76
+  ],
+  "done": "fell",
+  "beacons": 3,
+  "t": 39.76,
+  "roll_pitch_max": 46.4,
+  "energy": {
+   "muscle": 1758.8,
+   "motor": 0.0
+  }
+ },
+ {
+  "name": "live_muscle",
+  "adapt": true,
+  "read": [
+   "A",
+   "B",
+   "C",
+   "D",
+   "E"
+  ],
+  "learned": {
+   "RL.VAS": 0.38,
+   "RL.GAS": 0.74,
+   "RL.SOL": 0.84,
+   "RR.BFS": 0.71
+  },
+  "original": [
+   "fell",
+   39.76
+  ],
+  "done": "fell",
+  "beacons": 3,
+  "t": 48.82,
+  "roll_pitch_max": 47.0,
+  "energy": {
+   "muscle": 2017.1,
+   "motor": 0.0
+  }
+ },
+ {
+  "name": "live_hybrid",
+  "adapt": true,
+  "read": [
+   "B",
+   "C",
+   "D",
+   "F"
+  ],
+  "learned": {
+   "RL.SOL": 0.7,
+   "RR.GAS": 0.31
+  },
+  "original": [
+   "success",
+   55.4
+  ],
+  "done": "success",
+  "beacons": 3,
+  "t": 55.4,
+  "roll_pitch_max": 2.9,
+  "energy": {
+   "muscle": 1151.2,
+   "motor": 1836.6
+  }
+ }
+]

@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 技術路線比較：同一套脊髓層、同樣的考題，只換致動器。
-  python compare.py push|energy|delay|delay_ablation|map|injury|adapt|drop|strain   → results/<名稱>.json
+  python compare.py push|energy|delay|delay_ablation|map|injury|adapt|endure|drop|strain   → results/<名稱>.json
 """
 import json, os, sys, time
 import numpy as np
@@ -57,6 +57,23 @@ def adapt(a):
     return dict(kind=kind, muscle=f"{leg}.{mus}", loss=loss, seed=seed, adapt=on, fell=r.fell, tilt_peak=round(float(np.degrees(pk)), 1), path=round(p0, 2), learned={r.b.names[i]: round(float(r.weak[i]), 2) for i in np.argsort(r.weak)[:4] if r.weak[i] < .9})
 
 
+def endure(a):
+    """沒有障礙、沒有受傷，一直走到倒下或 180 秒。每 5 秒記一次速度和各肌肉還剩多少可用力。"""
+    kind, fat = a; r = Robot(kind); L = []; x0 = r.d.qpos[:2].copy(); s = 0.0
+    if r.nm and not fat:
+        r.mu.fat[:] = 0
+    while r.d.time < 180 and r.fell is None:
+        if r.k == 1000:
+            r.set_cmd(dict(gait="trot", vx=.35, yaw_rate=.15, step_height=.05))
+        r.step()
+        if r.k % 100 == 0:
+            s += float(np.hypot(*(r.d.qpos[:2] - x0))); x0 = r.d.qpos[:2].copy()
+        if r.k % 10000 == 0:
+            c = (r.mu.cap @ r.mu.P).reshape(4, -1).mean(0).round(3).tolist() if r.nm else []
+            L.append([round(r.d.time, 1), round(s / 5, 3), round(float(r.d.qpos[2]), 3), c]); s = 0.0
+    return dict(kind=kind, fatigue=fat, fell=r.fell, muscles=r.b.mus, log=L)
+
+
 def drop(a):
     """從高處掉下：關節被動吃進多大的力矩、軀幹加速度多大。"""
     kind, h = a; r = Robot(kind); r.d.qpos[2] += h; pk = np.zeros(4); acc = 0.0; rt = 0.0; vz = r.d.qvel[2]
@@ -98,6 +115,8 @@ def jobs(name):
     if name == "injury":
         return walk, [(k, .3, 5.0, dict(seed=s, weak=(f"{L}.{m}", q))) for k in ("muscle", "hybrid") for L in ("FL", "RR") for m in ("VAS", "SOL", "GAS") for q in (.5, .8, 1.) for s in (0,)] + \
             [("motor", .3, 5.0, dict(seed=0, torque_loss=(l, j, q))) for l in (0, 3) for j in ("knee", "ankle") for q in (.5, .8, 1.)]
+    if name == "endure":
+        return endure, [("hybrid", True), ("muscle", True), ("hybrid", False), ("muscle", False), ("motor", True)]
     if name == "adapt":
         return adapt, [(k, L, m, q, s, on) for k in ("muscle", "hybrid") for m, q in (("VAS", .75), ("VAS", .9), ("SOL", .9)) for L, s in (("FL", 0), ("RL", 1)) for on in (False, True)]
     if name == "drop":
