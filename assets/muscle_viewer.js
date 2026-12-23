@@ -160,7 +160,7 @@ export async function mountMuscle(root, opts = {}) {
     const D = S.decisions || []; let i = -1; while (i + 1 < D.length && D[i + 1].t <= t + 1e-6) i++;
     if (i === S.di) return; S.di = i; const el = $('.mv-mind'); if (!D.length) { el.innerHTML = `<p class="tv-desc">${T(S.sub, S.sub_en)}</p>`; return; }
     if (i < 0) { el.innerHTML = `<p class="tv-desc">${T(S.sub, S.sub_en)}</p>`; return; }
-    const d = D[i]; el.innerHTML = `<div class="mv-h"><b>${T('大模型第', 'LLM decision ')}${i + 1}${T(' 次決策', '')}</b> <span>t = ${d.t.toFixed(2)} s · ${d.blind ? T('與上一次同一輪發出，沒看新觀測', 'sent in the same turn as the previous one, without seeing the new observation') : T('看過新觀測，模擬暫停', 'saw the new observation, simulation paused') + ' ' + (d.latency_s?.toFixed(0) ?? '–') + ' s'}</span></div>
+    const d = D[i]; el.innerHTML = `<div class="mv-h"><b>${T('大模型第', 'LLM decision ')}${i + 1}${T(' 次決策', '')}</b> <span>t = ${d.t.toFixed(2)} s · ${d.t_seen !== undefined ? T(`想了 ${d.latency_s.toFixed(1)} 秒，世界沒有等它`, `thought for ${d.latency_s.toFixed(1)} s while the world kept moving`) : d.blind ? T('與上一次同一輪發出，沒看新觀測', 'sent in the same turn as the previous one, without seeing the new observation') : T('看過新觀測，模擬暫停', 'saw the new observation, simulation paused') + ' ' + (d.latency_s?.toFixed(0) ?? '–') + ' s'}</span></div>
       <div class="mv-g"><pre>${esc(d.obs)}</pre><div><p class="mv-note">${esc(d.note || '')}</p><pre class="mv-cmd">${esc(JSON.stringify(d.cmd))}</pre></div></div>`;
     S.pulse = 1;
   }
@@ -175,9 +175,12 @@ export async function mountMuscle(root, opts = {}) {
     mind(t); S.pulse *= .93; S.chip.material.emissiveIntensity = .25 + 2.2 * S.pulse;
     const p = S.G[0].position, nb = S.reach.filter(r => r <= t).length; S.bmesh.forEach((m, j) => { m.material.opacity = j < nb ? .12 : j === nb ? .75 : .3; });
     if (S.slipm) S.slipm.visible = true;
-    const ev = []; if (S.inj && t >= S.inj.t) ev.push(T(`${S.inj.name} 失去 ${(S.inj.loss * 100).toFixed(0)}% 運動單位`, `${S.inj.name} lost ${(S.inj.loss * 100).toFixed(0)}% of its motor units`));
+    if (S.depot) { const D = S.depot, at = D.at.filter(a => a[0] <= t); S.bmesh.forEach((m, j) => { m.material.opacity = at.some(a => a[1] === 'ABCDEF'[j]) ? .85 : .4; }); }
+    const ev = []; if (S.depot && t >= S.depot.radio_t && t < S.depot.radio_t + 4) ev.push(T('無線電：說謊的牌子換了', 'radio: a different sign lies now'));
+    if (S.inj && t >= S.inj.t) ev.push(T(`${S.inj.name} 失去 ${(S.inj.loss * 100).toFixed(0)}% 運動單位`, `${S.inj.name} lost ${(S.inj.loss * 100).toFixed(0)}% of its motor units`));
     S.arrow.visible = !!(S.push && t >= S.push.t && t < S.push.t + .4); if (S.arrow.visible) { const s = Math.sign(S.push.fy); S.arrow.setDirection(v.set(0, s, 0)); S.arrow.position.set(p.x, p.y - s * .36, p.z); ev.push(T(`側推 ${Math.abs(S.push.fy).toFixed(0)} N`, `side push ${Math.abs(S.push.fy).toFixed(0)} N`)); }
     $('.tv-err').textContent = S.beacons.length ? `${nb} / ${S.beacons.length}` : `${(p.x).toFixed(2)} m`; $('.tv-errlab').textContent = (S.beacons.length ? T('到達信標', 'beacons reached') : T('前進距離', 'distance')) + (ev.length ? ' · ' + ev.join(' · ') : '');
+    if (S.depot) { const D = S.depot, n = new Set(D.at.filter(a => a[0] <= t).map(a => a[1])).size, end = i >= S.n - 3; $('.tv-err').textContent = end ? T({ success: '對接成功', fell: '跌倒' }[D.end] || D.end, { success: 'docked', fell: 'fell' }[D.end] || D.end) : `${n} / 6`; $('.tv-errlab').textContent = T('去過的站', 'stations visited') + (ev.length ? ' · ' + ev.join(' · ') : ''); }
     raster(i); $('.tv-time').textContent = `${t.toFixed(2)} s`; $('.tv-scrub').value = i;
     if (follow) { const g = new THREE.Vector3(p.x, .2, -p.y), d = g.clone().sub(ctl.target); ctl.target.add(d); cam.position.add(d); }
     lights();
@@ -207,6 +210,12 @@ export async function mountMuscle(root, opts = {}) {
     grid.visible = true; if (S.kind === 'fem') { S.mus = []; femBuild(); setFrame(0); return; }
     S.thigh = ['FL', 'FR', 'RL', 'RR'].map(L => S.bodies.indexOf(L + '_thigh')); skeleton(); if (S.mus.length) muscles();
     S.bmesh = S.beacons.map((b, j) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(.3, .3, .012, 40, 1, true), new THREE.MeshBasicMaterial({ color: 0xffd166, transparent: true, side: THREE.DoubleSide })); m.rotation.x = Math.PI / 2; m.position.set(b[0], b[1], .008); dyn.add(m); const p = new THREE.Mesh(new THREE.CylinderGeometry(.004, .004, .5, 8), m.material); p.rotation.x = Math.PI / 2; p.position.set(b[0], b[1], .25); dyn.add(p); return m; });
+    if (S.depot) S.beacons.forEach((b, j) => {                                  // 站牌：字母、顏色、燈數
+      const cv = document.createElement('canvas'); cv.width = 256; cv.height = 160; const x = cv.getContext('2d'), c = { red: '#d8434e', blue: '#3b7ddd', green: '#2f9e62', yellow: '#e8c33a', white: '#eef2f6', black: '#15181d' }[S.depot.color[j]], dark = 'yellow white'.includes(S.depot.color[j]);
+      x.fillStyle = c; x.fillRect(0, 0, 256, 160); x.strokeStyle = j === S.depot.dock ? '#7dffb0' : '#8fa0b3'; x.lineWidth = j === S.depot.dock ? 14 : 6; x.strokeRect(3, 3, 250, 154);
+      x.fillStyle = dark ? '#15181d' : '#fff'; x.font = 'bold 84px system-ui'; x.textAlign = 'center'; x.fillText('ABCDEF'[j], 128, 88); for (let k = 0; k < S.depot.lamps[j]; k++) { x.beginPath(); x.arc(128 + (k - (S.depot.lamps[j] - 1) / 2) * 24, 124, 8, 0, 7); x.fill(); }
+      const tx = new THREE.CanvasTexture(cv); tx.colorSpace = THREE.SRGBColorSpace; const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tx })); sp.scale.set(.32, .2, 1); sp.position.set(b[0], b[1], .58); dyn.add(sp);
+    });
     const om = new THREE.MeshStandardMaterial({ color: 0x4b5a6b, roughness: .8 });
     S.obs.forEach(o => { const m = mesh(new THREE.CylinderGeometry(o[2], o[2], o[3], 28), om, o[0], o[1], o[3] / 2); m.rotation.x = Math.PI / 2; dyn.add(m); });
     if (S.ridge) { const r = S.ridge, m = mesh(new THREE.BoxGeometry(.06, .9, r[3]), new THREE.MeshStandardMaterial({ color: 0x8a6a4a }), r[0], r[1], r[3] / 2); m.rotation.z = r[2]; dyn.add(m); }
