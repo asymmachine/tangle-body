@@ -1,0 +1,133 @@
+{
+ "n": 46,
+ "arms": {
+  "llm_map": {
+   "score": 0.635,
+   "known": 0.708,
+   "strange": 0.555,
+   "arrived": 26,
+   "failed": 12,
+   "helped": 8,
+   "over": 22,
+   "around": 16
+  },
+  "llm_report": {
+   "score": 0.739,
+   "known": 0.808,
+   "strange": 0.664,
+   "arrived": 28,
+   "failed": 3,
+   "helped": 15,
+   "over": 14,
+   "around": 17
+  },
+  "rule_report": {
+   "score": 0.717,
+   "known": 0.783,
+   "strange": 0.645,
+   "arrived": 27,
+   "failed": 4,
+   "helped": 15,
+   "over": 21,
+   "around": 10
+  },
+  "rule_map": {
+   "score": 0.604,
+   "known": 0.617,
+   "strange": 0.591,
+   "arrived": 21,
+   "failed": 8,
+   "helped": 17,
+   "over": 23,
+   "around": 6
+  },
+  "oracle": {
+   "score": 0.765,
+   "known": 0.825,
+   "strange": 0.7
+  },
+  "always_over": {
+   "score": 0.457,
+   "known": 0.417,
+   "strange": 0.5
+  },
+  "always_around": {
+   "score": 0.543,
+   "known": 0.667,
+   "strange": 0.409
+  },
+  "always_help": {
+   "score": 0.4,
+   "known": 0.4,
+   "strange": 0.4
+  }
+ },
+ "diff": {
+  "llm_map - llm_report": {
+   "mean": -0.104,
+   "ci": [
+    -0.165,
+    -0.048
+   ],
+   "better": 1,
+   "worse": 12,
+   "known": -0.1,
+   "strange": -0.109
+  },
+  "llm_map - rule_report": {
+   "mean": -0.083,
+   "ci": [
+    -0.152,
+    -0.013
+   ],
+   "better": 3,
+   "worse": 12,
+   "known": -0.075,
+   "strange": -0.091
+  },
+  "llm_map - rule_map": {
+   "mean": 0.03,
+   "ci": [
+    -0.035,
+    0.1
+   ],
+   "better": 5,
+   "worse": 4,
+   "known": 0.092,
+   "strange": -0.036
+  },
+  "llm_report - rule_report": {
+   "mean": 0.022,
+   "ci": [
+    0.0,
+    0.057
+   ],
+   "better": 2,
+   "worse": 0,
+   "known": 0.025,
+   "strange": 0.018
+  },
+  "llm_report - rule_map": {
+   "mean": 0.135,
+   "ci": [
+    0.061,
+    0.209
+   ],
+   "better": 14,
+   "worse": 2,
+   "known": 0.192,
+   "strange": 0.073
+  },
+  "rule_report - rule_map": {
+   "mean": 0.113,
+   "ci": [
+    0.039,
+    0.187
+   ],
+   "better": 13,
+   "worse": 3,
+   "known": 0.167,
+   "strange": 0.055
+  }
+ }
+}
