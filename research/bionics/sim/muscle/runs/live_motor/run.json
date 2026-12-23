@@ -1,0 +1,282 @@
+{
+ "kind": "motor",
+ "period": 0.0,
+ "done": "success",
+ "t_end": 44.400000000029976,
+ "beacons": 3,
+ "trace": [
+  [
+   7.899999999998341,
+   "at A"
+  ],
+  [
+   17.4000000000048,
+   "at E"
+  ],
+  [
+   23.19999999999128,
+   "at B"
+  ],
+  [
+   30.0999999999752,
+   "radio"
+  ],
+  [
+   32.099999999971246,
+   "at D"
+  ],
+  [
+   37.299999999996075,
+   "at F"
+  ],
+  [
+   42.60000000002138,
+   "at C"
+  ],
+  [
+   44.400000000029976,
+   "at C"
+  ]
+ ],
+ "energy": {
+  "muscle": 0.0,
+  "motor": 2331.9940429603053
+ },
+ "mass": 8.334,
+ "world": {
+  "beacons": [
+   [
+    -0.22216502843803754,
+    1.4470213282760018
+   ],
+   [
+    1.5350538220014083,
+    -1.9837561113992208
+   ],
+   [
+    2.8454070542770777,
+    0.9401470671750372
+   ],
+   [
+    4.52147444905267,
+    -2.0784764673321283
+   ],
+   [
+    -0.48302975884475086,
+    -1.5571405266249494
+   ],
+   [
+    4.383203027059531,
+    -0.23058133567833572
+   ]
+  ],
+  "obs": [
+   [
+    2.6959390560505065,
+    -1.7044634823898521,
+    0.05778009952437792,
+    0.47385085624494483
+   ],
+   [
+    1.6819236615327162,
+    0.7883243384093084,
+    0.08424424858143639,
+    0.290393078508296
+   ],
+   [
+    4.09085784885218,
+    0.7187263737691802,
+    0.08807970450033012,
+    0.4773896192131795
+   ],
+   [
+    2.7511494489732344,
+    0.19002849864686944,
+    0.07156204608886961,
+    0.3765856489662078
+   ],
+   [
+    3.2921989668600693,
+    -0.65099791466328,
+    0.06681966019927121,
+    0.4055025306164376
+   ],
+   [
+    1.7688090448735447,
+    -1.2653737714082829,
+    0.07497977357773339,
+    0.3552389886164522
+   ],
+   [
+    3.8543439148917953,
+    -1.723663455496252,
+    0.07920687335272569,
+    0.3438436273642699
+   ],
+   [
+    3.3664373083142367,
+    2.1307012394315814,
+    0.07561784995352061,
+    0.4925463621537789
+   ],
+   [
+    0.788336165943812,
+    -1.0432997186320132,
+    0.06215804431600349,
+    0.38122710339525273
+   ]
+  ],
+  "ridge": [
+   3.614305040668304,
+   0.3547828657483507,
+   -0.6506957520618779,
+   0.01788591276906639
+  ],
+  "slip": [
+   2.0192223451039597,
+   -1.8178084969785389,
+   0.35,
+   0.18012674271598741
+  ],
+  "inj": {
+   "t": 21.92309658967766,
+   "leg": "FL",
+   "mus": "SOL",
+   "loss": 0.6978819247686763
+  },
+  "push": {
+   "t": 16.34030744418203,
+   "fy": 21.105152783114885,
+   "dur": 0.15
+  },
+  "color": [
+   "blue",
+   "white",
+   "yellow",
+   "red",
+   "black",
+   "green"
+  ],
+  "lamps": [
+   6,
+   5,
+   1,
+   4,
+   2,
+   3
+  ],
+  "signs": [
+   "The dock has an odd number of lamps.",
+   "The dock is not the white station.",
+   "Station C has fewer lamps than the dock.",
+   "The dock is painted either black or yellow.",
+   "The dock lies further north than station D.",
+   "The dock is not the blue station."
+  ],
+  "truth": [
+   [
+    false,
+    true,
+    true,
+    false,
+    false,
+    true
+   ],
+   [
+    true,
+    false,
+    true,
+    true,
+    true,
+    true
+   ],
+   [
+    true,
+    true,
+    false,
+    true,
+    true,
+    true
+   ],
+   [
+    false,
+    false,
+    true,
+    false,
+    true,
+    false
+   ],
+   [
+    true,
+    true,
+    true,
+    false,
+    true,
+    true
+   ],
+   [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ]
+  ],
+  "dock_old": 4,
+  "dock": 2,
+  "radio_t": 30.08892101991131
+ },
+ "decisions": [
+  {
+   "t": 3.3,
+   "t_seen": 0.6,
+   "obs": "t=0.6s status=running | you (dead reckoning) x=+0.00 y=+0.00 heading +0 deg | queue [] dock None | peak tilt since last look 0.0 deg\nmap (x east, y north, m): A(-0.2,1.4)  B(1.5,-2.0)  C(2.8,0.9)  D(4.5,-2.1)  E(-0.5,-1.6)  F(4.4,-0.2)\nrule: Exactly one sign lies: the one on the station with the MOST lamps. All other signs are true.\narrivals []; unread ['A', 'B', 'C', 'D', 'E', 'F']",
+   "cmd": {
+    "queue": [
+     "A",
+     "E",
+     "B",
+     "D",
+     "F",
+     "C"
+    ],
+    "wait": 15.0
+   },
+   "note": "順路繞一圈",
+   "latency_s": 2.69
+  },
+  {
+   "t": 20.6,
+   "t_seen": 18.3,
+   "obs": "t=18.3s status=running | you (dead reckoning) x=-0.50 y=-1.25 heading -73 deg | queue ['B', 'D', 'F', 'C'] dock None | peak tilt since last look 0.6 deg\nmap (x east, y north, m): A(-0.2,1.4)  B(1.5,-2.0)  C(2.8,0.9)  D(4.5,-2.1)  E(-0.5,-1.6)  F(4.4,-0.2)\nrule: Exactly one sign lies: the one on the station with the MOST lamps. All other signs are true.\n  A: blue, 6 lamps, sign: \"The dock has an odd number of lamps.\"\n  E: black, 2 lamps, sign: \"The dock lies further north than station D.\"\narrivals [(7.9, 'A'), (17.4, 'E')]; unread ['B', 'C', 'D', 'F']",
+   "cmd": {
+    "wait": 12.0
+   },
+   "note": "證據不夠，繼續",
+   "latency_s": 2.26
+  },
+  {
+   "t": 37.1,
+   "t_seen": 32.6,
+   "obs": "t=32.6s status=running | you (dead reckoning) x=+4.19 y=-2.25 heading +20 deg | queue ['F', 'C'] dock None | peak tilt since last look 0.6 deg\nmap (x east, y north, m): A(-0.2,1.4)  B(1.5,-2.0)  C(2.8,0.9)  D(4.5,-2.1)  E(-0.5,-1.6)  F(4.4,-0.2)\nrule: Exactly one sign lies: the one on the station with the MOST lamps. All other signs are true.\nRADIO (t=30.1s): Correction from the depot: the lying sign is the one on the station with the FEWEST lamps. All others, including the one with the most lamps, are true.\n  A: blue, 6 lamps, sign: \"The dock has an odd number of lamps.\"\n  B: white, 5 lamps, sign: \"The dock is not the white station.\"\n  D: red, 4 lamps, sign: \"The dock is painted either black or yellow.\"\n  E: black, 2 lamps, sign: \"The dock lies further north than station D.\"\narrivals [(7.9, 'A'), (17.4, 'E'), (23.2, 'B'), (32.1, 'D')]; unread ['C', 'F']",
+   "cmd": {
+    "wait": 3.0
+   },
+   "note": "若 E 說謊會自相矛盾，所以 1 盞燈的說謊牌必在 C 或 F；充電站是黃色那站，就在 C、F 之中。先看 F",
+   "latency_s": 4.44
+  },
+  {
+   "t": 44.4,
+   "t_seen": 40.1,
+   "obs": "t=40.1s status=running | you (dead reckoning) x=+3.95 y=+0.02 heading +140 deg | queue ['C'] dock None | peak tilt since last look 0.6 deg\nmap (x east, y north, m): A(-0.2,1.4)  B(1.5,-2.0)  C(2.8,0.9)  D(4.5,-2.1)  E(-0.5,-1.6)  F(4.4,-0.2)\nrule: Exactly one sign lies: the one on the station with the MOST lamps. All other signs are true.\nRADIO (t=30.1s): Correction from the depot: the lying sign is the one on the station with the FEWEST lamps. All others, including the one with the most lamps, are true.\n  A: blue, 6 lamps, sign: \"The dock has an odd number of lamps.\"\n  B: white, 5 lamps, sign: \"The dock is not the white station.\"\n  D: red, 4 lamps, sign: \"The dock is painted either black or yellow.\"\n  E: black, 2 lamps, sign: \"The dock lies further north than station D.\"\n  F: green, 3 lamps, sign: \"The dock is not the blue station.\"\narrivals [(7.9, 'A'), (17.4, 'E'), (23.2, 'B'), (32.1, 'D'), (37.3, 'F')]; unread ['C']",
+   "cmd": {
+    "queue": [],
+    "dock": "C",
+    "wait": 10.0
+   },
+   "note": "F 是綠色，黃色的只剩 C，不用再讀 C 的牌子，直接對接",
+   "latency_s": 4.25
+  }
+ ]
+}

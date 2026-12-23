@@ -1,0 +1,5 @@
+["One loop past every sign, by the shortest path.",
+ "C has only 4 lamps, so it is probably not the liar. If C tells the truth, the dock can only be B or D, so I go to those two first and leave A and E.",
+ "The rule changed. The liar is now the sign with the fewest lamps, F (1 lamp), so the dock has an odd number of lamps. C is true, so it is still B or D. Read B’s lamps first.",
+ "B has 3 lamps, which is odd, but that does not rule out D yet. Go and read D.",
+ "D has 2 lamps, even, so it is out. Only B is left. No need to visit A or E."]

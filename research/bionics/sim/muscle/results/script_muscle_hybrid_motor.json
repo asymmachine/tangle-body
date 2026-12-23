@@ -1,0 +1,800 @@
+[
+ {
+  "seed": 101,
+  "kind": "muscle",
+  "delay": 0.0,
+  "inj": {
+   "t": 5.365107280658926,
+   "leg": "FR",
+   "mus": "VAS",
+   "loss": 0.789825278194762
+  },
+  "done": "fell",
+  "beacons": 0,
+  "t": 6.08,
+  "roll_pitch_max": 40.5,
+  "energy": {
+   "muscle": 229.1,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 103,
+  "kind": "muscle",
+  "delay": 0.0,
+  "inj": {
+   "t": 5.503873572621362,
+   "leg": "RL",
+   "mus": "VAS",
+   "loss": 0.8453343118491167
+  },
+  "done": "fell",
+  "beacons": 0,
+  "t": 8.38,
+  "roll_pitch_max": 44.9,
+  "energy": {
+   "muscle": 376.4,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 102,
+  "kind": "muscle",
+  "delay": 0.0,
+  "inj": {
+   "t": 6.445264559021451,
+   "leg": "RR",
+   "mus": "SOL",
+   "loss": 0.8326542234493068
+  },
+  "done": "success",
+  "beacons": 3,
+  "t": 23.34,
+  "roll_pitch_max": 5.7,
+  "energy": {
+   "muscle": 852.2,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 104,
+  "kind": "muscle",
+  "delay": 0.0,
+  "inj": {
+   "t": 8.576443795555816,
+   "leg": "RL",
+   "mus": "SOL",
+   "loss": 0.7204601689330297
+  },
+  "done": "success",
+  "beacons": 3,
+  "t": 29.07,
+  "roll_pitch_max": 6.9,
+  "energy": {
+   "muscle": 1038.1,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 105,
+  "kind": "muscle",
+  "delay": 0.0,
+  "inj": {
+   "t": 6.041695140967533,
+   "leg": "FR",
+   "mus": "SOL",
+   "loss": 0.6833207484317283
+  },
+  "done": "success",
+  "beacons": 3,
+  "t": 27.7,
+  "roll_pitch_max": 7.5,
+  "energy": {
+   "muscle": 988.5,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 106,
+  "kind": "muscle",
+  "delay": 0.0,
+  "inj": {
+   "t": 7.7331737050949485,
+   "leg": "RR",
+   "mus": "GAS",
+   "loss": 0.6810612333664584
+  },
+  "done": "success",
+  "beacons": 3,
+  "t": 29.58,
+  "roll_pitch_max": 9.7,
+  "energy": {
+   "muscle": 1100.8,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 101,
+  "kind": "hybrid",
+  "delay": 0.0,
+  "inj": {
+   "t": 5.365107280658926,
+   "leg": "FR",
+   "mus": "VAS",
+   "loss": 0.789825278194762
+  },
+  "done": "fell",
+  "beacons": 0,
+  "t": 15.52,
+  "roll_pitch_max": 46.7,
+  "energy": {
+   "muscle": 435.8,
+   "motor": 2719.4
+  }
+ },
+ {
+  "seed": 103,
+  "kind": "hybrid",
+  "delay": 0.0,
+  "inj": {
+   "t": 5.503873572621362,
+   "leg": "RL",
+   "mus": "VAS",
+   "loss": 0.8453343118491167
+  },
+  "done": "fell",
+  "beacons": 0,
+  "t": 6.34,
+  "roll_pitch_max": 41.8,
+  "energy": {
+   "muscle": 156.9,
+   "motor": 286.0
+  }
+ },
+ {
+  "seed": 102,
+  "kind": "hybrid",
+  "delay": 0.0,
+  "inj": {
+   "t": 6.445264559021451,
+   "leg": "RR",
+   "mus": "SOL",
+   "loss": 0.8326542234493068
+  },
+  "done": "success",
+  "beacons": 3,
+  "t": 22.11,
+  "roll_pitch_max": 3.2,
+  "energy": {
+   "muscle": 535.4,
+   "motor": 900.9
+  }
+ },
+ {
+  "seed": 2376230914,
+  "kind": "muscle",
+  "delay": 0.0,
+  "inj": {
+   "t": 8.182144405655933,
+   "leg": "RL",
+   "mus": "SOL",
+   "loss": 0.7604419235241257
+  },
+  "done": "success",
+  "beacons": 3,
+  "t": 31.93,
+  "roll_pitch_max": 6.4,
+  "energy": {
+   "muscle": 1179.0,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 105,
+  "kind": "hybrid",
+  "delay": 0.0,
+  "inj": {
+   "t": 6.041695140967533,
+   "leg": "FR",
+   "mus": "SOL",
+   "loss": 0.6833207484317283
+  },
+  "done": "fell",
+  "beacons": 1,
+  "t": 15.71,
+  "roll_pitch_max": 44.1,
+  "energy": {
+   "muscle": 428.4,
+   "motor": 1141.5
+  }
+ },
+ {
+  "seed": 101,
+  "kind": "motor",
+  "delay": 0.0,
+  "inj": {
+   "t": 5.365107280658926,
+   "leg": "FR",
+   "mus": "VAS",
+   "loss": 0.789825278194762
+  },
+  "done": "success",
+  "beacons": 3,
+  "t": 24.79,
+  "roll_pitch_max": 2.0,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 1405.5
+  }
+ },
+ {
+  "seed": 102,
+  "kind": "motor",
+  "delay": 0.0,
+  "inj": {
+   "t": 6.445264559021451,
+   "leg": "RR",
+   "mus": "SOL",
+   "loss": 0.8326542234493068
+  },
+  "done": "success",
+  "beacons": 3,
+  "t": 21.41,
+  "roll_pitch_max": 2.8,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 1220.1
+  }
+ },
+ {
+  "seed": 104,
+  "kind": "hybrid",
+  "delay": 0.0,
+  "inj": {
+   "t": 8.576443795555816,
+   "leg": "RL",
+   "mus": "SOL",
+   "loss": 0.7204601689330297
+  },
+  "done": "success",
+  "beacons": 3,
+  "t": 28.15,
+  "roll_pitch_max": 8.8,
+  "energy": {
+   "muscle": 670.9,
+   "motor": 1066.9
+  }
+ },
+ {
+  "seed": 103,
+  "kind": "motor",
+  "delay": 0.0,
+  "inj": {
+   "t": 5.503873572621362,
+   "leg": "RL",
+   "mus": "VAS",
+   "loss": 0.8453343118491167
+  },
+  "done": "success",
+  "beacons": 3,
+  "t": 21.63,
+  "roll_pitch_max": 5.5,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 1261.9
+  }
+ },
+ {
+  "seed": 104,
+  "kind": "motor",
+  "delay": 0.0,
+  "inj": {
+   "t": 8.576443795555816,
+   "leg": "RL",
+   "mus": "SOL",
+   "loss": 0.7204601689330297
+  },
+  "done": "success",
+  "beacons": 3,
+  "t": 24.58,
+  "roll_pitch_max": 2.2,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 1382.4
+  }
+ },
+ {
+  "seed": 105,
+  "kind": "motor",
+  "delay": 0.0,
+  "inj": {
+   "t": 6.041695140967533,
+   "leg": "FR",
+   "mus": "SOL",
+   "loss": 0.6833207484317283
+  },
+  "done": "success",
+  "beacons": 3,
+  "t": 24.74,
+  "roll_pitch_max": 1.4,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 1388.7
+  }
+ },
+ {
+  "seed": 106,
+  "kind": "motor",
+  "delay": 0.0,
+  "inj": {
+   "t": 7.7331737050949485,
+   "leg": "RR",
+   "mus": "GAS",
+   "loss": 0.6810612333664584
+  },
+  "done": "success",
+  "beacons": 3,
+  "t": 23.2,
+  "roll_pitch_max": 2.7,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 1312.8
+  }
+ },
+ {
+  "seed": 106,
+  "kind": "hybrid",
+  "delay": 0.0,
+  "inj": {
+   "t": 7.7331737050949485,
+   "leg": "RR",
+   "mus": "GAS",
+   "loss": 0.6810612333664584
+  },
+  "done": "success",
+  "beacons": 3,
+  "t": 24.62,
+  "roll_pitch_max": 6.3,
+  "energy": {
+   "muscle": 584.8,
+   "motor": 917.7
+  }
+ },
+ {
+  "seed": 2376230914,
+  "kind": "motor",
+  "delay": 0.0,
+  "inj": {
+   "t": 8.182144405655933,
+   "leg": "RL",
+   "mus": "SOL",
+   "loss": 0.7604419235241257
+  },
+  "done": "success",
+  "beacons": 3,
+  "t": 26.49,
+  "roll_pitch_max": 1.7,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 1497.5
+  }
+ },
+ {
+  "seed": 102,
+  "kind": "motor",
+  "delay": 1.0,
+  "inj": {
+   "t": 6.445264559021451,
+   "leg": "RR",
+   "mus": "SOL",
+   "loss": 0.8326542234493068
+  },
+  "done": "fell",
+  "beacons": 0,
+  "t": 8.69,
+  "roll_pitch_max": 46.7,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 824.1
+  }
+ },
+ {
+  "seed": 101,
+  "kind": "motor",
+  "delay": 1.0,
+  "inj": {
+   "t": 5.365107280658926,
+   "leg": "FR",
+   "mus": "VAS",
+   "loss": 0.789825278194762
+  },
+  "done": "timeout",
+  "beacons": 2,
+  "t": 45.1,
+  "roll_pitch_max": 5.4,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 2528.2
+  }
+ },
+ {
+  "seed": 2376230914,
+  "kind": "hybrid",
+  "delay": 0.0,
+  "inj": {
+   "t": 8.182144405655933,
+   "leg": "RL",
+   "mus": "SOL",
+   "loss": 0.7604419235241257
+  },
+  "done": "fell",
+  "beacons": 2,
+  "t": 28.16,
+  "roll_pitch_max": 47.1,
+  "energy": {
+   "muscle": 779.8,
+   "motor": 2766.8
+  }
+ },
+ {
+  "seed": 104,
+  "kind": "motor",
+  "delay": 1.0,
+  "inj": {
+   "t": 8.576443795555816,
+   "leg": "RL",
+   "mus": "SOL",
+   "loss": 0.7204601689330297
+  },
+  "done": "success",
+  "beacons": 3,
+  "t": 42.2,
+  "roll_pitch_max": 2.3,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 2313.8
+  }
+ },
+ {
+  "seed": 103,
+  "kind": "motor",
+  "delay": 1.0,
+  "inj": {
+   "t": 5.503873572621362,
+   "leg": "RL",
+   "mus": "VAS",
+   "loss": 0.8453343118491167
+  },
+  "done": "timeout",
+  "beacons": 2,
+  "t": 45.1,
+  "roll_pitch_max": 6.9,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 2517.3
+  }
+ },
+ {
+  "seed": 105,
+  "kind": "motor",
+  "delay": 1.0,
+  "inj": {
+   "t": 6.041695140967533,
+   "leg": "FR",
+   "mus": "SOL",
+   "loss": 0.6833207484317283
+  },
+  "done": "success",
+  "beacons": 3,
+  "t": 42.16,
+  "roll_pitch_max": 3.2,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 2333.8
+  }
+ },
+ {
+  "seed": 106,
+  "kind": "motor",
+  "delay": 1.0,
+  "inj": {
+   "t": 7.7331737050949485,
+   "leg": "RR",
+   "mus": "GAS",
+   "loss": 0.6810612333664584
+  },
+  "done": "timeout",
+  "beacons": 2,
+  "t": 45.1,
+  "roll_pitch_max": 2.9,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 2469.4
+  }
+ },
+ {
+  "seed": 2376230914,
+  "kind": "motor",
+  "delay": 1.0,
+  "inj": {
+   "t": 8.182144405655933,
+   "leg": "RL",
+   "mus": "SOL",
+   "loss": 0.7604419235241257
+  },
+  "done": "timeout",
+  "beacons": 2,
+  "t": 45.1,
+  "roll_pitch_max": 2.8,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 2497.5
+  }
+ },
+ {
+  "seed": 101,
+  "kind": "motor",
+  "delay": 2.0,
+  "inj": {
+   "t": 5.365107280658926,
+   "leg": "FR",
+   "mus": "VAS",
+   "loss": 0.789825278194762
+  },
+  "done": "timeout",
+  "beacons": 0,
+  "t": 45.1,
+  "roll_pitch_max": 5.9,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 2467.9
+  }
+ },
+ {
+  "seed": 102,
+  "kind": "motor",
+  "delay": 2.0,
+  "inj": {
+   "t": 6.445264559021451,
+   "leg": "RR",
+   "mus": "SOL",
+   "loss": 0.8326542234493068
+  },
+  "done": "timeout",
+  "beacons": 2,
+  "t": 45.1,
+  "roll_pitch_max": 4.8,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 2481.8
+  }
+ },
+ {
+  "seed": 103,
+  "kind": "motor",
+  "delay": 2.0,
+  "inj": {
+   "t": 5.503873572621362,
+   "leg": "RL",
+   "mus": "VAS",
+   "loss": 0.8453343118491167
+  },
+  "done": "timeout",
+  "beacons": 1,
+  "t": 45.1,
+  "roll_pitch_max": 2.1,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 2438.9
+  }
+ },
+ {
+  "seed": 104,
+  "kind": "motor",
+  "delay": 2.0,
+  "inj": {
+   "t": 8.576443795555816,
+   "leg": "RL",
+   "mus": "SOL",
+   "loss": 0.7204601689330297
+  },
+  "done": "fell",
+  "beacons": 0,
+  "t": 31.78,
+  "roll_pitch_max": 47.8,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 1732.8
+  }
+ },
+ {
+  "seed": 105,
+  "kind": "motor",
+  "delay": 2.0,
+  "inj": {
+   "t": 6.041695140967533,
+   "leg": "FR",
+   "mus": "SOL",
+   "loss": 0.6833207484317283
+  },
+  "done": "timeout",
+  "beacons": 0,
+  "t": 45.1,
+  "roll_pitch_max": 5.9,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 2529.0
+  }
+ },
+ {
+  "seed": 106,
+  "kind": "motor",
+  "delay": 2.0,
+  "inj": {
+   "t": 7.7331737050949485,
+   "leg": "RR",
+   "mus": "GAS",
+   "loss": 0.6810612333664584
+  },
+  "done": "fell",
+  "beacons": 0,
+  "t": 35.28,
+  "roll_pitch_max": 48.0,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 1884.3
+  }
+ },
+ {
+  "seed": 2376230914,
+  "kind": "motor",
+  "delay": 2.0,
+  "inj": {
+   "t": 8.182144405655933,
+   "leg": "RL",
+   "mus": "SOL",
+   "loss": 0.7604419235241257
+  },
+  "done": "timeout",
+  "beacons": 0,
+  "t": 45.1,
+  "roll_pitch_max": 3.8,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 2464.7
+  }
+ },
+ {
+  "seed": 101,
+  "kind": "motor",
+  "delay": 4.0,
+  "inj": {
+   "t": 5.365107280658926,
+   "leg": "FR",
+   "mus": "VAS",
+   "loss": 0.789825278194762
+  },
+  "done": "timeout",
+  "beacons": 0,
+  "t": 45.1,
+  "roll_pitch_max": 2.5,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 2290.5
+  }
+ },
+ {
+  "seed": 102,
+  "kind": "motor",
+  "delay": 4.0,
+  "inj": {
+   "t": 6.445264559021451,
+   "leg": "RR",
+   "mus": "SOL",
+   "loss": 0.8326542234493068
+  },
+  "done": "timeout",
+  "beacons": 0,
+  "t": 45.1,
+  "roll_pitch_max": 1.9,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 2317.4
+  }
+ },
+ {
+  "seed": 103,
+  "kind": "motor",
+  "delay": 4.0,
+  "inj": {
+   "t": 5.503873572621362,
+   "leg": "RL",
+   "mus": "VAS",
+   "loss": 0.8453343118491167
+  },
+  "done": "timeout",
+  "beacons": 0,
+  "t": 45.1,
+  "roll_pitch_max": 1.9,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 2309.7
+  }
+ },
+ {
+  "seed": 104,
+  "kind": "motor",
+  "delay": 4.0,
+  "inj": {
+   "t": 8.576443795555816,
+   "leg": "RL",
+   "mus": "SOL",
+   "loss": 0.7204601689330297
+  },
+  "done": "timeout",
+  "beacons": 0,
+  "t": 45.1,
+  "roll_pitch_max": 2.3,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 2299.7
+  }
+ },
+ {
+  "seed": 105,
+  "kind": "motor",
+  "delay": 4.0,
+  "inj": {
+   "t": 6.041695140967533,
+   "leg": "FR",
+   "mus": "SOL",
+   "loss": 0.6833207484317283
+  },
+  "done": "timeout",
+  "beacons": 0,
+  "t": 45.1,
+  "roll_pitch_max": 2.2,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 2304.7
+  }
+ },
+ {
+  "seed": 106,
+  "kind": "motor",
+  "delay": 4.0,
+  "inj": {
+   "t": 7.7331737050949485,
+   "leg": "RR",
+   "mus": "GAS",
+   "loss": 0.6810612333664584
+  },
+  "done": "timeout",
+  "beacons": 0,
+  "t": 45.1,
+  "roll_pitch_max": 1.9,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 2297.5
+  }
+ },
+ {
+  "seed": 2376230914,
+  "kind": "motor",
+  "delay": 4.0,
+  "inj": {
+   "t": 8.182144405655933,
+   "leg": "RL",
+   "mus": "SOL",
+   "loss": 0.7604419235241257
+  },
+  "done": "timeout",
+  "beacons": 0,
+  "t": 45.1,
+  "roll_pitch_max": 2.3,
+  "energy": {
+   "muscle": 0.0,
+   "motor": 2290.4
+  }
+ }
+]
