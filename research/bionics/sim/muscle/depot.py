@@ -13,6 +13,7 @@
   python depot.py serve --out RUN --seed-file SECRET [--kind hybrid]
   python depot.py send --out RUN '{"queue":["C","A"]}'      # 回傳新觀測；兩次 send 之間的真實秒數會原樣算進模擬
   python depot.py again                                      # 按原時刻重放三次實跑，並重放「會學損傷」的版本
+  python depot.py why                                        # 全肌肉身體長任務為何倒下：拿掉損傷／拿掉疲勞
   python depot.py base [KIND..]                              # 對照：規則解題器（知道題型）× 決策延遲
 """
 from __future__ import annotations
@@ -212,6 +213,18 @@ def oracle_script(a):
     return summary(M, seed=seed, kind=kind, lag=lag, radio=radio, adapt=on, inj=M.w["inj"] if M.injured else None)
 
 
+def why(a):
+    """全肌肉身體為什麼在長任務裡倒下：分別拿掉損傷、拿掉肌肉疲勞。"""
+    seed, kind, inj, fat = a; M = Depot(seed, kind, record=False, injure=inj)
+    if not fat:
+        M.r.mu.fat[:] = 0
+    P = M.w["beacons"]; p = np.zeros(2); left = list(range(6)); q = []
+    while left:
+        i = min(left, key=lambda j: np.hypot(*(P[j] - p))); left.remove(i); q.append(ST[i]); p = P[i]
+    M.advance(4.); M.command(dict(queue=q + [ST[M.w["dock"]]], dock=ST[M.w["dock"]])); M.advance(200)   # 只測走路：答案直接給它
+    return summary(M, seed=seed, kind=kind, injury=inj, fatigue=fat, cap=round(float((M.r.mu.cap * M.r.mu.P).sum(1).mean() / M.r.mu.P.sum()), 3))
+
+
 def again(a):
     """把 runs/<name> 的指令按原時刻重放。on：同一串指令，但脊髓層會學會哪塊肌肉壞了。seed 揭盲後寫在 runs/<name>/seed。"""
     name, on = a; h = os.path.dirname(os.path.abspath(__file__)); R = json.load(open(f"{h}/runs/{name}/run.json")); M = Depot(int(open(f"{h}/runs/{name}/seed").read()), R["kind"], record=False, adapt={} if on else None)
@@ -229,7 +242,7 @@ SEEDS = list(range(201, 209))
 
 
 def main():
-    p = argparse.ArgumentParser(); p.add_argument("mode", choices=["serve", "send", "base", "again"]); p.add_argument("cmd", nargs="*", default=[])
+    p = argparse.ArgumentParser(); p.add_argument("mode", choices=["serve", "send", "base", "again", "why"]); p.add_argument("cmd", nargs="*", default=[])
     p.add_argument("--out"); p.add_argument("--seed-file"); p.add_argument("--kind", default="hybrid"); a = p.parse_args()
     if a.mode == "send":
         return send(a.out, (a.cmd or ["{}"])[0])
@@ -241,6 +254,12 @@ def main():
         with Pool(4) as pool:
             out = pool.map(again, [("live_hybrid", False), ("live_motor", False), ("live_muscle", False), ("live_muscle", True), ("live_hybrid", True)], chunksize=1)
         print(*out, sep="\n"); return json.dump(out, open(f"{os.path.dirname(os.path.abspath(__file__))}/results/depot_again.json", "w"), indent=1)
+    if a.mode == "why":
+        out = []
+        with Pool(4) as pool:
+            for x in pool.imap_unordered(why, [(s, "muscle", i, f) for i, f in ((False, True), (True, False), (False, False)) for s in SEEDS]):
+                out.append(x); print(x, flush=True)
+        return json.dump(out, open(f"{os.path.dirname(os.path.abspath(__file__))}/results/depot_why.json", "w"), indent=1)
     J = [(s, k, lag, True, False) for k in kinds if k == "motor" for lag in (0., 4., 15., 40.) for s in SEEDS] + [(s, k, 0., False, False) for k in kinds if k == "motor" for s in SEEDS] + \
         [(s, k, 4., True, on) for k in kinds if k != "motor" for on in (False, True) for s in SEEDS]
     out = []

@@ -1,0 +1,362 @@
+[
+ {
+  "seed": 201,
+  "kind": "muscle",
+  "injury": false,
+  "fatigue": true,
+  "cap": 0.888,
+  "done": "fell",
+  "beacons": 3,
+  "t": 53.44,
+  "roll_pitch_max": 46.9,
+  "energy": {
+   "muscle": 2022.5,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 203,
+  "kind": "muscle",
+  "injury": false,
+  "fatigue": true,
+  "cap": 0.882,
+  "done": "fell",
+  "beacons": 3,
+  "t": 56.45,
+  "roll_pitch_max": 46.9,
+  "energy": {
+   "muscle": 2134.0,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 202,
+  "kind": "muscle",
+  "injury": false,
+  "fatigue": true,
+  "cap": 0.879,
+  "done": "fell",
+  "beacons": 3,
+  "t": 55.47,
+  "roll_pitch_max": 47.1,
+  "energy": {
+   "muscle": 2123.6,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 205,
+  "kind": "muscle",
+  "injury": false,
+  "fatigue": true,
+  "cap": 0.871,
+  "done": "fell",
+  "beacons": 3,
+  "t": 58.9,
+  "roll_pitch_max": 47.1,
+  "energy": {
+   "muscle": 2285.9,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 204,
+  "kind": "muscle",
+  "injury": false,
+  "fatigue": true,
+  "cap": 0.67,
+  "done": "fell",
+  "beacons": 3,
+  "t": 114.7,
+  "roll_pitch_max": 32.8,
+  "energy": {
+   "muscle": 5411.5,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 206,
+  "kind": "muscle",
+  "injury": false,
+  "fatigue": true,
+  "cap": 0.878,
+  "done": "fell",
+  "beacons": 3,
+  "t": 56.94,
+  "roll_pitch_max": 46.2,
+  "energy": {
+   "muscle": 2160.5,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 207,
+  "kind": "muscle",
+  "injury": false,
+  "fatigue": true,
+  "cap": 0.88,
+  "done": "fell",
+  "beacons": 3,
+  "t": 57.89,
+  "roll_pitch_max": 46.7,
+  "energy": {
+   "muscle": 2185.0,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 203,
+  "kind": "muscle",
+  "injury": true,
+  "fatigue": false,
+  "cap": 1.0,
+  "done": "fell",
+  "beacons": 3,
+  "t": 19.3,
+  "roll_pitch_max": 46.0,
+  "energy": {
+   "muscle": 707.5,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 208,
+  "kind": "muscle",
+  "injury": false,
+  "fatigue": true,
+  "cap": 0.929,
+  "done": "fell",
+  "beacons": 3,
+  "t": 35.1,
+  "roll_pitch_max": 46.7,
+  "energy": {
+   "muscle": 1248.8,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 201,
+  "kind": "muscle",
+  "injury": true,
+  "fatigue": false,
+  "cap": 1.0,
+  "done": "success",
+  "beacons": 3,
+  "t": 55.8,
+  "roll_pitch_max": 4.0,
+  "energy": {
+   "muscle": 1974.3,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 202,
+  "kind": "muscle",
+  "injury": true,
+  "fatigue": false,
+  "cap": 1.0,
+  "done": "success",
+  "beacons": 3,
+  "t": 69.3,
+  "roll_pitch_max": 10.4,
+  "energy": {
+   "muscle": 2480.4,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 204,
+  "kind": "muscle",
+  "injury": true,
+  "fatigue": false,
+  "cap": 1.0,
+  "done": "success",
+  "beacons": 3,
+  "t": 59.9,
+  "roll_pitch_max": 8.0,
+  "energy": {
+   "muscle": 3715.7,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 205,
+  "kind": "muscle",
+  "injury": true,
+  "fatigue": false,
+  "cap": 1.0,
+  "done": "success",
+  "beacons": 3,
+  "t": 53.6,
+  "roll_pitch_max": 5.9,
+  "energy": {
+   "muscle": 1876.4,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 206,
+  "kind": "muscle",
+  "injury": true,
+  "fatigue": false,
+  "cap": 1.0,
+  "done": "success",
+  "beacons": 3,
+  "t": 65.4,
+  "roll_pitch_max": 12.5,
+  "energy": {
+   "muscle": 2355.4,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 208,
+  "kind": "muscle",
+  "injury": true,
+  "fatigue": false,
+  "cap": 1.0,
+  "done": "fell",
+  "beacons": 3,
+  "t": 35.16,
+  "roll_pitch_max": 45.9,
+  "energy": {
+   "muscle": 1276.1,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 207,
+  "kind": "muscle",
+  "injury": true,
+  "fatigue": false,
+  "cap": 1.0,
+  "done": "success",
+  "beacons": 3,
+  "t": 64.2,
+  "roll_pitch_max": 2.5,
+  "energy": {
+   "muscle": 2270.1,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 201,
+  "kind": "muscle",
+  "injury": false,
+  "fatigue": false,
+  "cap": 1.0,
+  "done": "success",
+  "beacons": 3,
+  "t": 55.9,
+  "roll_pitch_max": 5.7,
+  "energy": {
+   "muscle": 2018.0,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 203,
+  "kind": "muscle",
+  "injury": false,
+  "fatigue": false,
+  "cap": 1.0,
+  "done": "success",
+  "beacons": 3,
+  "t": 59.0,
+  "roll_pitch_max": 5.6,
+  "energy": {
+   "muscle": 2117.1,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 202,
+  "kind": "muscle",
+  "injury": false,
+  "fatigue": false,
+  "cap": 1.0,
+  "done": "success",
+  "beacons": 3,
+  "t": 68.2,
+  "roll_pitch_max": 7.2,
+  "energy": {
+   "muscle": 2469.6,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 205,
+  "kind": "muscle",
+  "injury": false,
+  "fatigue": false,
+  "cap": 1.0,
+  "done": "success",
+  "beacons": 3,
+  "t": 54.0,
+  "roll_pitch_max": 5.2,
+  "energy": {
+   "muscle": 1940.1,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 204,
+  "kind": "muscle",
+  "injury": false,
+  "fatigue": false,
+  "cap": 1.0,
+  "done": "success",
+  "beacons": 3,
+  "t": 58.3,
+  "roll_pitch_max": 5.6,
+  "energy": {
+   "muscle": 2109.9,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 208,
+  "kind": "muscle",
+  "injury": false,
+  "fatigue": false,
+  "cap": 1.0,
+  "done": "fell",
+  "beacons": 3,
+  "t": 34.59,
+  "roll_pitch_max": 47.2,
+  "energy": {
+   "muscle": 1244.3,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 206,
+  "kind": "muscle",
+  "injury": false,
+  "fatigue": false,
+  "cap": 1.0,
+  "done": "success",
+  "beacons": 3,
+  "t": 65.3,
+  "roll_pitch_max": 3.3,
+  "energy": {
+   "muscle": 2361.6,
+   "motor": 0.0
+  }
+ },
+ {
+  "seed": 207,
+  "kind": "muscle",
+  "injury": false,
+  "fatigue": false,
+  "cap": 1.0,
+  "done": "success",
+  "beacons": 3,
+  "t": 64.7,
+  "roll_pitch_max": 3.3,
+  "energy": {
+   "muscle": 2328.8,
+   "motor": 0.0
+  }
+ }
+]

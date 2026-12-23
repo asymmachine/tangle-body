@@ -1,0 +1,294 @@
+[
+{
+"kind": "muscle",
+"muscle": "FL.VAS",
+"loss": 0.75,
+"seed": 0,
+"adapt": false,
+"fell": null,
+"tilt_peak": 8.0,
+"path": 3.12,
+"learned": {}
+},
+{
+"kind": "muscle",
+"muscle": "FL.VAS",
+"loss": 0.75,
+"seed": 0,
+"adapt": true,
+"fell": null,
+"tilt_peak": 5.7,
+"path": 3.36,
+"learned": {
+"FL.VAS": 0.31,
+"FL.BFS": 0.6
+}
+},
+{
+"kind": "muscle",
+"muscle": "RL.VAS",
+"loss": 0.75,
+"seed": 1,
+"adapt": false,
+"fell": null,
+"tilt_peak": 6.7,
+"path": 2.73,
+"learned": {}
+},
+{
+"kind": "muscle",
+"muscle": "RL.VAS",
+"loss": 0.75,
+"seed": 1,
+"adapt": true,
+"fell": null,
+"tilt_peak": 3.5,
+"path": 3.11,
+"learned": {
+"RL.VAS": 0.33,
+"RL.BFS": 0.48
+}
+},
+{
+"kind": "muscle",
+"muscle": "FL.VAS",
+"loss": 0.9,
+"seed": 0,
+"adapt": false,
+"fell": null,
+"tilt_peak": 9.8,
+"path": 2.87,
+"learned": {}
+},
+{
+"kind": "muscle",
+"muscle": "FL.VAS",
+"loss": 0.9,
+"seed": 0,
+"adapt": true,
+"fell": null,
+"tilt_peak": 9.8,
+"path": 3.33,
+"learned": {
+"FL.VAS": 0.12,
+"FL.BFS": 0.56
+}
+},
+{
+"kind": "muscle",
+"muscle": "RL.VAS",
+"loss": 0.9,
+"seed": 1,
+"adapt": false,
+"fell": null,
+"tilt_peak": 7.9,
+"path": 2.59,
+"learned": {}
+},
+{
+"kind": "muscle",
+"muscle": "RL.VAS",
+"loss": 0.9,
+"seed": 1,
+"adapt": true,
+"fell": null,
+"tilt_peak": 5.1,
+"path": 3.1,
+"learned": {
+"RL.VAS": 0.12,
+"RL.BFS": 0.51
+}
+},
+{
+"kind": "muscle",
+"muscle": "FL.SOL",
+"loss": 0.9,
+"seed": 0,
+"adapt": false,
+"fell": null,
+"tilt_peak": 3.3,
+"path": 3.26,
+"learned": {}
+},
+{
+"kind": "muscle",
+"muscle": "FL.SOL",
+"loss": 0.9,
+"seed": 0,
+"adapt": true,
+"fell": null,
+"tilt_peak": 3.2,
+"path": 3.32,
+"learned": {
+"FL.SOL": 0.26
+}
+},
+{
+"kind": "muscle",
+"muscle": "RL.SOL",
+"loss": 0.9,
+"seed": 1,
+"adapt": false,
+"fell": null,
+"tilt_peak": 2.7,
+"path": 3.27,
+"learned": {}
+},
+{
+"kind": "muscle",
+"muscle": "RL.SOL",
+"loss": 0.9,
+"seed": 1,
+"adapt": true,
+"fell": null,
+"tilt_peak": 3.0,
+"path": 3.26,
+"learned": {
+"RL.SOL": 0.31
+}
+},
+{
+"kind": "hybrid",
+"muscle": "FL.VAS",
+"loss": 0.75,
+"seed": 0,
+"adapt": false,
+"fell": null,
+"tilt_peak": 8.5,
+"path": 4.54,
+"learned": {}
+},
+{
+"kind": "hybrid",
+"muscle": "FL.VAS",
+"loss": 0.75,
+"seed": 0,
+"adapt": true,
+"fell": null,
+"tilt_peak": 7.0,
+"path": 3.95,
+"learned": {
+"FL.VAS": 0.37
+}
+},
+{
+"kind": "hybrid",
+"muscle": "RL.VAS",
+"loss": 0.75,
+"seed": 1,
+"adapt": false,
+"fell": null,
+"tilt_peak": 6.5,
+"path": 3.44,
+"learned": {}
+},
+{
+"kind": "hybrid",
+"muscle": "RL.VAS",
+"loss": 0.75,
+"seed": 1,
+"adapt": true,
+"fell": null,
+"tilt_peak": 5.1,
+"path": 3.4,
+"learned": {
+"RL.VAS": 0.37
+}
+},
+{
+"kind": "hybrid",
+"muscle": "FL.VAS",
+"loss": 0.9,
+"seed": 0,
+"adapt": false,
+"fell": null,
+"tilt_peak": 9.3,
+"path": 4.59,
+"learned": {}
+},
+{
+"kind": "hybrid",
+"muscle": "FL.VAS",
+"loss": 0.9,
+"seed": 0,
+"adapt": true,
+"fell": null,
+"tilt_peak": 6.6,
+"path": 3.72,
+"learned": {
+"FL.VAS": 0.15
+}
+},
+{
+"kind": "hybrid",
+"muscle": "RL.VAS",
+"loss": 0.9,
+"seed": 1,
+"adapt": false,
+"fell": null,
+"tilt_peak": 8.1,
+"path": 3.58,
+"learned": {}
+},
+{
+"kind": "hybrid",
+"muscle": "RL.VAS",
+"loss": 0.9,
+"seed": 1,
+"adapt": true,
+"fell": null,
+"tilt_peak": 6.9,
+"path": 3.51,
+"learned": {
+"RL.VAS": 0.15
+}
+},
+{
+"kind": "hybrid",
+"muscle": "FL.SOL",
+"loss": 0.9,
+"seed": 0,
+"adapt": false,
+"fell": null,
+"tilt_peak": 5.0,
+"path": 3.58,
+"learned": {}
+},
+{
+"kind": "hybrid",
+"muscle": "FL.SOL",
+"loss": 0.9,
+"seed": 0,
+"adapt": true,
+"fell": null,
+"tilt_peak": 3.7,
+"path": 3.46,
+"learned": {
+"FL.SOL": 0.66
+}
+},
+{
+"kind": "hybrid",
+"muscle": "RL.SOL",
+"loss": 0.9,
+"seed": 1,
+"adapt": false,
+"fell": null,
+"tilt_peak": 2.8,
+"path": 3.55,
+"learned": {}
+},
+{
+"kind": "hybrid",
+"muscle": "RL.SOL",
+"loss": 0.9,
+"seed": 1,
+"adapt": true,
+"fell": null,
+"tilt_peak": 2.1,
+"path": 3.5,
+"learned": {
+"RL.SOL": 0.64
+}
+}
+]
