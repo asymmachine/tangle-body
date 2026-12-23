@@ -23,7 +23,7 @@ desc: Simulation of an 8 kg musculoskeletal quadruped: 28 muscles, 896 fascicles
 <li><b>Design the body and the control interface for a hybrid.</b> Keep motors at the hips and make knees and ankles swappable actuator modules, so a material that passes the bar can go in without redoing the brain or the spinal cord.</li>
 <li><b>Bet only on electrostatic muscle (HASEL, dielectric elastomer), and start with one knee or ankle on a test bench instead of a whole robot.</b> Thermally driven coiled nylon and shape-memory alloy do not work out for walking; the numbers are below.</li>
 </ul>
-<p>Stop conditions for the bench, taken from this simulation: more than 30% efficiency from electrical input to mechanical work; contraction time within 2× of biological muscle (about 40–90 ms; the limit in simulation lies between 3× and 5×); at least half of biological force per area; 15–20% stroke; more than a million cycles; no marked loss of force over several minutes of continuous work. At a 2.4 Hz stride, a million cycles is only 116 hours of walking. If two of the six stay out of reach, stop.</p>
+<p>Stop conditions for the bench, taken from this simulation: more than 30% efficiency from electrical input to mechanical work; contraction time within 2× of biological muscle (about 40–90 ms; the limit in simulation lies between 3× and 5×); at least half of biological force per area; 15–20% stroke; more than a million cycles; at least 60% of the force left after three minutes of continuous work. At a 2.4 Hz stride, a million cycles is only 116 hours of walking. If two of the six stay out of reach, stop.</p>
 <p>The hybrid does not save power yet. At the 0.4 m/s command its hip motors alone draw {{hyb_mot}} W, against {{elec}} W for the whole all-motor body. I suspect the two muscles that cross the hip, which pull against the hip motors, but I have not isolated that.</p>
 
 <h2 id="design">How fine the body goes</h2>
@@ -70,13 +70,13 @@ desc: Simulation of an 8 kg musculoskeletal quadruped: 28 muscles, 896 fascicles
 {{drop}}
 <h3>Injury</h3>
 {{injury}}
-<p>With the model corrected, all three bodies keep walking in this slow straight-line test after losing any single muscle or one joint’s motor, so the test does not separate them. Differences appear only when the robot turns and is pushed as well; see “Letting the spinal cord learn” above.</p>
+<p>With the model corrected, all three bodies keep walking in this slow straight-line test after losing any single muscle or one joint’s motor, so the test does not separate them. Differences appear only when the walk is long enough; see “real enemy is fatigue” above.</p>
 <h3>Energy</h3>
 {{energy}}
 <p>The muscle column is a metabolic model of biological muscle. It works out at about {{eta_sim}}% efficiency, which is optimistic, and it is not the electricity bill of any artificial muscle. Asking the question backwards is more reliable. At the 0.4 m/s command, fascicles in the all-muscle body do {{mech}} W of positive work, while the all-motor body draws {{elec}} W, so artificial muscle breaks even at <b>{{breakeven}}%</b> total efficiency. Published coiled-nylon muscles reach 0.5–2%, which would need about {{tcp_w}} W or more for this walk; shape-memory alloy is below 10%, or about {{sma_w}} W or more. Electrostatic muscle has a chance: in one experiment a HASEL leg squatted on 1.2% of the energy of an electromagnetic leg, because electrostatic muscle uses almost no power while holding still.</p>
 <h3>How strong and how fast the material must be</h3>
 {{map}}
-<p>The threshold is clear. With half of biological strength and contraction no more than 3× slower (about 54–135 ms), it can walk slowly. At a third of the strength, or at 5× slower, it cannot, and extra strength does not make up for slowness. Thermally driven muscles are generally slower than that.</p>
+<p>The threshold is clear. With half of biological strength and contraction no more than 2× slower (about 36–90 ms), it can walk slowly; at 3× slower it needs three quarters of the strength to be steady. At a third of the strength results are mixed, and at 5× slower almost every run fails, with extra strength making no difference. Thermally driven muscles are generally slower than that.</p>
 {{strain}}
 <p>Walking needs {{strain_rng}} fascicle stroke. HASEL-type devices contract by about 7% today, so they need levers to gain stroke, at the cost of force.</p>
 
