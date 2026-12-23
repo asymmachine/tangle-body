@@ -1,0 +1,93 @@
+[
+ {
+  "tag": "as recorded",
+  "delay": 0.0,
+  "kind": "hybrid",
+  "done": "success",
+  "beacons": 3,
+  "t": 23.11,
+  "roll_pitch_max": 5.5,
+  "energy": {
+   "muscle": 610.1,
+   "motor": 1029.9
+  }
+ },
+ {
+  "tag": "shifted",
+  "delay": 0.5,
+  "kind": "hybrid",
+  "done": "success",
+  "beacons": 3,
+  "t": 23.41,
+  "roll_pitch_max": 8.9,
+  "energy": {
+   "muscle": 618.3,
+   "motor": 1050.1
+  }
+ },
+ {
+  "tag": "no per-muscle drive",
+  "delay": 0.0,
+  "kind": "hybrid",
+  "done": "success",
+  "beacons": 3,
+  "t": 22.98,
+  "roll_pitch_max": 5.0,
+  "energy": {
+   "muscle": 609.7,
+   "motor": 1051.6
+  }
+ },
+ {
+  "tag": "first command only",
+  "delay": 0.0,
+  "kind": "hybrid",
+  "done": "timeout",
+  "beacons": 0,
+  "t": 45.1,
+  "roll_pitch_max": 3.8,
+  "energy": {
+   "muscle": 1092.5,
+   "motor": 1904.4
+  }
+ },
+ {
+  "tag": "shifted",
+  "delay": 1.0,
+  "kind": "hybrid",
+  "done": "success",
+  "beacons": 3,
+  "t": 23.88,
+  "roll_pitch_max": 7.7,
+  "energy": {
+   "muscle": 618.2,
+   "motor": 1041.0
+  }
+ },
+ {
+  "tag": "shifted",
+  "delay": 2.0,
+  "kind": "hybrid",
+  "done": "success",
+  "beacons": 3,
+  "t": 25.24,
+  "roll_pitch_max": 4.0,
+  "energy": {
+   "muscle": 631.2,
+   "motor": 1040.7
+  }
+ },
+ {
+  "tag": "shifted",
+  "delay": 4.0,
+  "kind": "hybrid",
+  "done": "success",
+  "beacons": 3,
+  "t": 27.08,
+  "roll_pitch_max": 3.2,
+  "energy": {
+   "muscle": 643.1,
+   "motor": 1052.0
+  }
+ }
+]

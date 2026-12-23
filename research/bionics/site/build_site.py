@@ -275,6 +275,8 @@ open(os.path.join(SITE, "sitemap.xml"), "w").write(
     + f'<url><loc>{URL}viewer.html</loc><lastmod>{DATE}</lastmod></url>\n'
     + "".join(f'<url><loc>{URL}{p}</loc><lastmod>{DATE}</lastmod>'
               f'<xhtml:link rel="alternate" hreflang="zh-Hant" href="{URL}dog/"/><xhtml:link rel="alternate" hreflang="en" href="{URL}en/dog/"/></url>\n' for p in ("dog/", "en/dog/"))
+    + "".join(f'<url><loc>{URL}{p}</loc><lastmod>2026-12-23</lastmod>'
+              f'<xhtml:link rel="alternate" hreflang="zh-Hant" href="{URL}muscle/"/><xhtml:link rel="alternate" hreflang="en" href="{URL}en/muscle/"/></url>\n' for p in ("muscle/", "en/muscle/"))
     + '</urlset>\n')
 open(os.path.join(SITE, "favicon.svg"), "w").write(
     '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0b0e13"/>'

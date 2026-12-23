@@ -1,0 +1,590 @@
+{
+ "kind": "hybrid",
+ "period": 0.5,
+ "done": "success",
+ "t_end": 23.112999999991484,
+ "beacons": 3,
+ "trace": [
+  [
+   6.806999999998947,
+   "beacon 1"
+  ],
+  [
+   15.380000000007305,
+   "beacon 2"
+  ],
+  [
+   23.112999999991484,
+   "beacon 3"
+  ]
+ ],
+ "energy": {
+  "muscle": 610.114724999957,
+  "motor": 1029.946823044278
+ },
+ "mass": 8.085199999999999,
+ "world": {
+  "beacons": [
+   [
+    1.8589233713598288,
+    0.9167826813395292
+   ],
+   [
+    3.9740087258712293,
+    1.6240295613468723
+   ],
+   [
+    5.754919389496586,
+    2.961068812768942
+   ]
+  ],
+  "obs": [
+   [
+    1.1796609442802686,
+    0.495168108715933,
+    0.08020013572145332,
+    0.2962032278170217
+   ],
+   [
+    0.5627845840473562,
+    1.2127284435110057,
+    0.07776784481878268,
+    0.4656957590884595
+   ],
+   [
+    2.950046320394849,
+    1.2562453378871015,
+    0.06291568359296831,
+    0.2924158412220248
+   ],
+   [
+    3.390086900113154,
+    2.127595135667522,
+    0.06647797632362404,
+    0.29891426104400987
+   ],
+   [
+    4.910497239021287,
+    2.3424524149133594,
+    0.0861133610268969,
+    0.4271265263398816
+   ]
+  ],
+  "ridge": [
+   3.593293362059177,
+   1.4967251229455505,
+   0.3226942312144102,
+   0.019099000435175012
+  ],
+  "slip": [
+   5.021168225219078,
+   2.410196650872531,
+   0.35,
+   0.2849768832037619
+  ],
+  "inj": {
+   "t": 8.182144405655933,
+   "leg": "RL",
+   "mus": "SOL",
+   "loss": 0.7604419235241257
+  },
+  "push": {
+   "t": 10.464927833815423,
+   "fy": 19.411059460944603,
+   "dur": 0.15
+  }
+ },
+ "decisions": [
+  {
+   "t": 0.6,
+   "obs": "t=0.60s  status=running  beacons reached 0/3\nnext beacon: distance 2.09 m, bearing +26 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:1.24 +40:-- +60:-- +90:--\nmean velocity last period: forward -0.03 lateral -0.00 m/s; yaw rate now -0.00 rad/s; body height 0.348 m\ntilt: roll -0.1 (right-down +), pitch -0.6 (nose-down +) deg; mean |roll| 0.1 |pitch| 0.5, peak 0.6\nfoot slip in stance m/s: FL 0.00 FR 0.00 RL 0.00 RR 0.00\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         16/  13/  13     11/   9/   8     31/ 124/ 125     11/   5/   5     11/  13/  11     11/  19/  16     25/  21/  22 \n  FR         16/  14/  13     11/   9/   8     31/ 123/ 123     11/   5/   5     11/  12/  11     11/  20/  17     25/  21/  21 \n  RL         15/  11/  11     11/   9/   8     28/ 104/ 104     11/   5/   4     11/  12/  11     11/  20/  17     28/  24/  26 \n  RR         15/  11/  11     11/   9/   8     28/ 103/ 103     11/   4/   4     11/  13/  11     11/  20/  18     27/  24/  24 \nmotor mean |torque| Nm: FL 0.1/0.2  FR 0.1/0.2  RL 0.1/0.2  RR 0.1/0.2  (abd/hip)\npower last period: muscle 9 W, motor 0 W",
+   "cmd": {
+    "gait": "trot",
+    "vx": 0.35,
+    "yaw_rate": 0,
+    "step_height": 0.05
+   },
+   "note": "信標在左前 26°，但同方向 1.24 m 有根柱子。先直走，讓柱子從左側約半公尺處過去，過了再左轉。",
+   "latency_s": 4.88
+  },
+  {
+   "t": 1.1,
+   "obs": "t=1.10s  status=running  beacons reached 0/3\nnext beacon: distance 2.01 m, bearing +27 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:1.14 +40:-- +60:-- +90:--\nmean velocity last period: forward +0.17 lateral +0.02 m/s; yaw rate now -0.00 rad/s; body height 0.336 m\ntilt: roll +0.8 (right-down +), pitch +0.1 (nose-down +) deg; mean |roll| 0.3 |pitch| 0.3, peak 1.0\nfoot slip in stance m/s: FL 0.02 FR 0.02 RL 0.01 RR 0.01\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         18/  20/  16     15/  17/  15     29/ 125/ 112     13/   5/   5     11/  15/  12     14/  31/  28     21/  21/  18 \n  FR         18/  25/  20     16/  14/  15     25/ 119/ 101     15/   7/   7     11/  13/  11     11/  22/  18     30/  25/  28 \n  RL         17/  22/  18     16/  14/  15     24/ 103/  90     15/   7/   7     11/  13/  11     11/  22/  19     29/  25/  28 \n  RR         19/  17/  18     16/  18/  16     28/ 109/ 107     14/   5/   5     11/  14/  12     14/  31/  29     21/  21/  18 \nmotor mean |torque| Nm: FL 0.3/1.5  FR 0.3/1.2  RL 0.4/1.2  RR 0.2/1.4  (abd/hip)\npower last period: muscle 19 W, motor 19 W",
+   "cmd": {
+    "vx": 0.35,
+    "yaw_rate": 0
+   },
+   "note": "起步。先看步態穩不穩，方向不變。",
+   "latency_s": 0.52
+  },
+  {
+   "t": 1.6,
+   "obs": "t=1.60s  status=running  beacons reached 0/3\nnext beacon: distance 1.86 m, bearing +30 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:1.00 +40:-- +60:-- +90:--\nmean velocity last period: forward +0.35 lateral -0.03 m/s; yaw rate now +0.13 rad/s; body height 0.340 m\ntilt: roll -0.5 (right-down +), pitch +0.3 (nose-down +) deg; mean |roll| 0.6 |pitch| 0.4, peak 1.9\nfoot slip in stance m/s: FL 0.02 FR 0.02 RL 0.02 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         19/  22/  17     16/  23/  19     28/ 128/ 110     14/   7/   5     13/  16/  13     16/  33/  29     25/  25/  22 \n  FR         16/  11/   9     19/  29/  24     26/  97/  84     15/   7/   5     14/  17/  15     17/  36/  30     25/  30/  24 \n  RL         18/  22/  18     19/  26/  25     26/ 119/ 107     15/   6/   5     15/  17/  15     15/  31/  28     28/  34/  27 \n  RR         18/  28/  19     17/  25/  21     27/ 137/ 111     15/   8/   5     13/  17/  13     15/  31/  27     26/  27/  24 \nmotor mean |torque| Nm: FL 0.6/2.2  FR 0.8/2.1  RL 0.5/2.4  RR 0.6/2.5  (abd/hip)\npower last period: muscle 29 W, motor 64 W",
+   "cmd": {
+    "vx": 0.35,
+    "yaw_rate": -0.05
+   },
+   "note": "柱子在左前 (0.91, 0.42) m，橫向間隙夠。保持直行，四腿張力都跟得上需求。",
+   "latency_s": 3.59
+  },
+  {
+   "t": 2.1,
+   "obs": "t=2.10s  status=running  beacons reached 0/3\nnext beacon: distance 1.71 m, bearing +33 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nmean velocity last period: forward +0.35 lateral +0.02 m/s; yaw rate now -0.04 rad/s; body height 0.343 m\ntilt: roll +0.1 (right-down +), pitch +0.3 (nose-down +) deg; mean |roll| 0.5 |pitch| 0.2, peak 1.6\nfoot slip in stance m/s: FL 0.02 FR 0.02 RL 0.02 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         21/  30/  23     16/  16/  16     29/ 137/ 117     14/   6/   5     11/  14/  11     12/  22/  19     26/  23/  23 \n  FR         19/  21/  19     16/  22/  18     28/ 120/ 113     14/   6/   5     13/  16/  13     13/  26/  22     30/  33/  31 \n  RL         18/  18/  16     17/  28/  22     26/ 109/ 106     14/   7/   5     13/  16/  13     14/  27/  23     29/  32/  30 \n  RR         18/  23/  18     16/  20/  18     25/ 121/ 104     14/   6/   5     12/  15/  11     13/  27/  23     27/  26/  24 \nmotor mean |torque| Nm: FL 0.3/1.6  FR 0.4/1.8  RL 0.5/2.2  RR 0.5/1.8  (abd/hip)\npower last period: muscle 25 W, motor 41 W",
+   "cmd": {
+    "vx": 0.36,
+    "yaw_rate": 0
+   },
+   "note": "繼續直行，等柱子退到側面。",
+   "latency_s": 0.44
+  },
+  {
+   "t": 2.6,
+   "obs": "t=2.60s  status=running  beacons reached 0/3\nnext beacon: distance 1.57 m, bearing +37 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:0.70 +60:-- +90:1.15\nmean velocity last period: forward +0.34 lateral +0.00 m/s; yaw rate now -0.06 rad/s; body height 0.342 m\ntilt: roll -2.2 (right-down +), pitch +0.3 (nose-down +) deg; mean |roll| 0.6 |pitch| 0.5, peak 2.2\nfoot slip in stance m/s: FL 0.03 FR 0.03 RL 0.02 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         17/  19/  15     18/  24/  22     24/ 115/  95     14/   6/   5     13/  17/  13     14/  32/  25     32/  34/  31 \n  FR         20/  27/  20     16/  20/  18     28/ 134/ 107     15/   8/   5     12/  16/  12     14/  29/  23     24/  24/  21 \n  RL         19/  27/  19     15/  18/  16     27/ 120/ 101     14/   8/   5     12/  15/  11     14/  28/  25     22/  22/  19 \n  RR         17/  21/  15     17/  20/  19     24/ 108/  93     14/   6/   5     13/  16/  12     13/  26/  21     32/  33/  31 \nmotor mean |torque| Nm: FL 0.4/2.1  FR 0.5/2.0  RL 0.5/2.0  RR 0.3/1.9  (abd/hip)\npower last period: muscle 27 W, motor 45 W",
+   "cmd": {
+    "vx": 0.36,
+    "yaw_rate": 0.1
+   },
+   "note": "柱子現在在 (0.54, 0.45)。再直走半秒，之後就能切進左轉。",
+   "latency_s": 4.1
+  },
+  {
+   "t": 3.1,
+   "obs": "t=3.10s  status=running  beacons reached 0/3\nnext beacon: distance 1.44 m, bearing +40 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nmean velocity last period: forward +0.35 lateral -0.01 m/s; yaw rate now +0.08 rad/s; body height 0.344 m\ntilt: roll +0.6 (right-down +), pitch +0.2 (nose-down +) deg; mean |roll| 0.5 |pitch| 0.4, peak 2.3\nfoot slip in stance m/s: FL 0.02 FR 0.02 RL 0.02 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         18/  22/  17     16/  23/  20     27/ 117/ 104     14/   6/   5     13/  15/  13     13/  26/  23     28/  28/  27 \n  FR         20/  21/  19     15/  19/  17     30/ 122/ 116     14/   6/   5     13/  15/  13     14/  29/  25     25/  25/  23 \n  RL         20/  27/  21     15/  18/  16     28/ 127/ 114     14/   7/   5     12/  15/  12     13/  25/  21     27/  27/  26 \n  RR         18/  21/  16     17/  26/  22     25/ 107/  91     15/   7/   5     13/  15/  13     13/  26/  23     27/  28/  27 \nmotor mean |torque| Nm: FL 0.5/2.0  FR 0.4/2.0  RL 0.4/1.9  RR 0.6/2.1  (abd/hip)\npower last period: muscle 26 W, motor 46 W",
+   "cmd": {
+    "vx": 0.34,
+    "yaw_rate": 0.35
+   },
+   "note": "柱子快到身側，開始緩左轉對準信標。",
+   "latency_s": 0.46
+  },
+  {
+   "t": 3.6,
+   "obs": "t=3.60s  status=running  beacons reached 0/3\nnext beacon: distance 1.31 m, bearing +37 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:2.33 +40:-- +60:0.50 +90:--\nmean velocity last period: forward +0.33 lateral -0.05 m/s; yaw rate now +0.16 rad/s; body height 0.337 m\ntilt: roll +0.2 (right-down +), pitch +0.3 (nose-down +) deg; mean |roll| 0.5 |pitch| 0.4, peak 1.7\nfoot slip in stance m/s: FL 0.03 FR 0.02 RL 0.02 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         22/  23/  21     16/  20/  17     31/ 120/ 113     15/   7/   5     12/  14/  11     13/  26/  22     25/  27/  23 \n  FR         17/  21/  17     17/  20/  19     24/ 117/  98     14/   6/   5     13/  16/  12     14/  29/  24     30/  26/  27 \n  RL         18/  22/  16     17/  21/  19     25/ 124/  99     15/   7/   6     12/  15/  12     13/  25/  21     31/  29/  30 \n  RR         20/  23/  19     16/  21/  19     28/ 110/ 102     15/   7/   5     13/  15/  13     14/  27/  25     24/  27/  22 \nmotor mean |torque| Nm: FL 0.6/1.5  FR 0.3/2.1  RL 0.3/1.7  RR 0.7/2.0  (abd/hip)\npower last period: muscle 27 W, motor 39 W",
+   "cmd": {
+    "vx": 0.32,
+    "yaw_rate": 0.5
+   },
+   "note": "柱子在 (0.25, 0.43)，弧線半徑約 0.6 m 可以避開，加大左轉。",
+   "latency_s": 2.83
+  },
+  {
+   "t": 4.1,
+   "obs": "t=4.10s  status=running  beacons reached 0/3\nnext beacon: distance 1.19 m, bearing +28 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:2.19 +25:-- +40:-- +60:0.41 +90:1.24\nmean velocity last period: forward +0.30 lateral -0.05 m/s; yaw rate now +0.73 rad/s; body height 0.347 m\ntilt: roll +0.1 (right-down +), pitch +0.0 (nose-down +) deg; mean |roll| 0.6 |pitch| 0.5, peak 1.7\nfoot slip in stance m/s: FL 0.02 FR 0.02 RL 0.03 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         19/  31/  22     14/  16/  14     29/ 145/ 117     13/   7/   5     12/  16/  12     12/  26/  23     25/  24/  22 \n  FR         18/  21/  17     18/  21/  22     25/ 106/  92     15/   6/   5     14/  15/  13     15/  28/  24     24/  29/  23 \n  RL         18/  22/  16     17/  21/  19     25/ 113/  89     14/   6/   5     12/  15/  12     12/  24/  20     27/  31/  26 \n  RR         18/  23/  17     15/  18/  15     25/ 110/  96     14/   7/   5     13/  14/  11     14/  25/  21     24/  24/  22 \nmotor mean |torque| Nm: FL 0.9/1.6  FR 0.4/2.1  RL 0.4/1.4  RR 1.1/2.1  (abd/hip)\npower last period: muscle 24 W, motor 44 W",
+   "cmd": {
+    "vx": 0.34,
+    "yaw_rate": 0.55
+   },
+   "note": "繼續把航向轉到信標上。",
+   "latency_s": 0.44
+  },
+  {
+   "t": 4.6,
+   "obs": "t=4.60s  status=running  beacons reached 0/3\nnext beacon: distance 1.05 m, bearing +16 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:0.33 +90:--\nmean velocity last period: forward +0.32 lateral -0.07 m/s; yaw rate now +0.55 rad/s; body height 0.344 m\ntilt: roll -0.3 (right-down +), pitch -0.2 (nose-down +) deg; mean |roll| 0.6 |pitch| 0.4, peak 1.8\nfoot slip in stance m/s: FL 0.03 FR 0.02 RL 0.03 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         20/  27/  20     15/  18/  16     29/ 142/ 117     14/   7/   5     12/  14/  11     13/  26/  22     25/  24/  23 \n  FR         18/  18/  16     16/  25/  19     26/ 109/ 103     14/   7/   5     13/  15/  12     14/  28/  24     28/  30/  29 \n  RL         18/  19/  16     16/  21/  18     26/ 109/  97     14/   7/   5     12/  14/  12     12/  24/  21     27/  27/  26 \n  RR         19/  26/  19     15/  17/  16     25/ 117/ 100     14/   6/   5     12/  14/  12     12/  22/  18     26/  25/  24 \nmotor mean |torque| Nm: FL 0.8/1.6  FR 0.4/2.2  RL 0.5/1.4  RR 1.0/2.0  (abd/hip)\npower last period: muscle 25 W, motor 42 W",
+   "cmd": {
+    "vx": 0.35,
+    "yaw_rate": 0.15
+   },
+   "note": "柱面離身側約 0.29 m，先少轉一點讓後腿過去。",
+   "latency_s": 3.58
+  },
+  {
+   "t": 5.1,
+   "obs": "t=5.10s  status=running  beacons reached 0/3\nnext beacon: distance 0.89 m, bearing +10 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:1.88 +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nmean velocity last period: forward +0.33 lateral -0.02 m/s; yaw rate now +0.15 rad/s; body height 0.344 m\ntilt: roll +0.4 (right-down +), pitch +0.9 (nose-down +) deg; mean |roll| 0.8 |pitch| 0.5, peak 2.2\nfoot slip in stance m/s: FL 0.03 FR 0.03 RL 0.03 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         19/  27/  20     17/  19/  20     26/ 124/  98     15/   7/   6     12/  16/  13     12/  24/  19     32/  33/  31 \n  FR         20/  25/  21     14/  16/  14     28/ 121/ 105     14/   7/   5     13/  16/  12     15/  30/  25     25/  24/  21 \n  RL         20/  28/  20     15/  20/  16     28/ 139/ 109     15/   9/   5     12/  16/  12     13/  26/  22     25/  26/  23 \n  RR         17/  19/  14     17/  22/  19     23/  98/  81     14/   6/   5     13/  16/  12     14/  26/  20     30/  32/  29 \nmotor mean |torque| Nm: FL 0.6/1.7  FR 0.4/2.0  RL 0.4/1.8  RR 0.6/2.0  (abd/hip)\npower last period: muscle 28 W, motor 44 W",
+   "cmd": {
+    "vx": 0.36,
+    "yaw_rate": 0.35
+   },
+   "note": "柱子已到後側，補完剩下的轉向。",
+   "latency_s": 0.49
+  },
+  {
+   "t": 5.6,
+   "obs": "t=5.60s  status=running  beacons reached 0/3\nnext beacon: distance 0.71 m, bearing +4 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:-- +90:0.26\nmean velocity last period: forward +0.35 lateral -0.04 m/s; yaw rate now +0.39 rad/s; body height 0.340 m\ntilt: roll +0.8 (right-down +), pitch +0.3 (nose-down +) deg; mean |roll| 0.4 |pitch| 0.5, peak 2.2\nfoot slip in stance m/s: FL 0.03 FR 0.03 RL 0.02 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         17/  16/  14     18/  25/  23     26/ 112/ 102     14/   5/   5     13/  14/  12     14/  27/  23     26/  27/  25 \n  FR         20/  24/  22     16/  20/  18     29/ 128/ 123     14/   6/   5     13/  16/  13     14/  28/  24     27/  26/  25 \n  RL         20/  25/  19     15/  17/  15     28/ 123/ 114     14/   6/   5     12/  14/  11     12/  23/  19     26/  24/  24 \n  RR         17/  18/  15     17/  24/  21     23/ 101/  93     14/   5/   5     13/  14/  12     14/  24/  21     27/  27/  25 \nmotor mean |torque| Nm: FL 0.7/2.0  FR 0.3/2.3  RL 0.3/1.5  RR 0.7/2.1  (abd/hip)\npower last period: muscle 24 W, motor 45 W",
+   "cmd": {
+    "vx": 0.36,
+    "yaw_rate": 0.05
+   },
+   "note": "航向已對準，直走進信標範圍。",
+   "latency_s": 2.93
+  },
+  {
+   "t": 6.1,
+   "obs": "t=6.10s  status=running  beacons reached 0/3\nnext beacon: distance 0.54 m, bearing +0 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nmean velocity last period: forward +0.35 lateral -0.02 m/s; yaw rate now +0.05 rad/s; body height 0.335 m\ntilt: roll +0.5 (right-down +), pitch +0.1 (nose-down +) deg; mean |roll| 0.5 |pitch| 0.4, peak 1.8\nfoot slip in stance m/s: FL 0.03 FR 0.02 RL 0.02 RR 0.03\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         21/  24/  19     15/  19/  16     30/ 120/ 105     14/   7/   5     12/  15/  11     13/  25/  22     24/  25/  22 \n  FR         18/  25/  20     16/  20/  19     26/ 129/ 115     14/   6/   6     13/  16/  12     14/  27/  23     33/  30/  33 \n  RL         18/  21/  16     16/  20/  18     25/ 119/ 102     14/   6/   6     12/  15/  12     13/  26/  22     32/  29/  31 \n  RR         21/  23/  19     16/  22/  18     28/ 110/  97     15/   7/   4     12/  15/  12     14/  26/  23     25/  28/  24 \nmotor mean |torque| Nm: FL 0.5/1.6  FR 0.3/2.1  RL 0.3/1.9  RR 0.6/1.9  (abd/hip)\npower last period: muscle 27 W, motor 42 W",
+   "cmd": {
+    "vx": 0.36,
+    "yaw_rate": 0
+   },
+   "note": "還差約 0.25 m，保持。",
+   "latency_s": 0.49
+  },
+  {
+   "t": 6.6,
+   "obs": "t=6.60s  status=running  beacons reached 0/3\nnext beacon: distance 0.37 m, bearing -1 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:-- +90:1.21\nmean velocity last period: forward +0.34 lateral +0.00 m/s; yaw rate now +0.06 rad/s; body height 0.341 m\ntilt: roll -0.2 (right-down +), pitch +0.2 (nose-down +) deg; mean |roll| 0.4 |pitch| 0.5, peak 1.5\nfoot slip in stance m/s: FL 0.02 FR 0.02 RL 0.03 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         19/  25/  19     15/  19/  17     28/ 132/ 115     14/   6/   5     13/  15/  12     14/  30/  24     25/  24/  22 \n  FR         17/  18/  14     19/  26/  24     24/ 105/  92     15/   6/   5     13/  16/  13     15/  31/  25     24/  30/  23 \n  RL         18/  21/  16     18/  22/  21     24/ 109/  95     14/   6/   5     13/  15/  12     13/  25/  21     25/  31/  24 \n  RR         18/  26/  17     15/  19/  17     26/ 124/ 107     14/   7/   5     12/  15/  12     13/  27/  23     24/  23/  22 \nmotor mean |torque| Nm: FL 0.4/2.1  FR 0.3/2.1  RL 0.3/1.7  RR 0.4/2.1  (abd/hip)\npower last period: muscle 24 W, motor 45 W",
+   "cmd": {
+    "vx": 0.34,
+    "yaw_rate": 0
+   },
+   "note": "馬上進入第一個信標；等下一個信標方位出現再決定轉向。",
+   "latency_s": 1.9
+  },
+  {
+   "t": 7.1,
+   "obs": "t=7.10s  status=running  beacons reached 1/3\nnext beacon: distance 2.39 m, bearing -37 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nmean velocity last period: forward +0.33 lateral -0.00 m/s; yaw rate now +0.01 rad/s; body height 0.339 m\ntilt: roll +0.2 (right-down +), pitch -0.2 (nose-down +) deg; mean |roll| 0.4 |pitch| 0.3, peak 1.1\nfoot slip in stance m/s: FL 0.02 FR 0.02 RL 0.02 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         20/  27/  21     15/  16/  15     28/ 129/ 114     14/   6/   5     12/  14/  11     13/  26/  23     26/  23/  22 \n  FR         19/  19/  17     15/  21/  17     26/ 106/  99     14/   6/   5     12/  14/  11     12/  25/  20     27/  26/  25 \n  RL         18/  19/  16     17/  25/  21     25/ 105/  98     14/   6/   5     12/  15/  12     13/  26/  22     27/  28/  26 \n  RR         18/  22/  18     16/  17/  16     26/ 121/ 107     14/   5/   5     12/  14/  11     13/  24/  20     26/  25/  24 \nmotor mean |torque| Nm: FL 0.4/1.7  FR 0.3/1.6  RL 0.3/1.9  RR 0.4/1.7  (abd/hip)\npower last period: muscle 22 W, motor 34 W",
+   "cmd": {
+    "vx": 0.28,
+    "yaw_rate": -0.55
+   },
+   "note": "到了第一個。下一個在右前 37°、2.39 m，右側目前沒看到障礙，邊走邊右轉，稍微放慢。",
+   "latency_s": 2.63
+  },
+  {
+   "t": 7.6,
+   "obs": "t=7.60s  status=running  beacons reached 1/3\nnext beacon: distance 2.28 m, bearing -31 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:1.95 +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nmean velocity last period: forward +0.28 lateral +0.06 m/s; yaw rate now -0.39 rad/s; body height 0.343 m\ntilt: roll -2.1 (right-down +), pitch -0.5 (nose-down +) deg; mean |roll| 0.6 |pitch| 0.5, peak 2.1\nfoot slip in stance m/s: FL 0.02 FR 0.03 RL 0.03 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         17/  16/  13     17/  23/  19     25/ 101/  89     14/   6/   5     13/  15/  12     16/  32/  27     30/  30/  29 \n  FR         21/  32/  23     15/  17/  15     31/ 146/ 113     15/   8/   5     12/  15/  11     12/  23/  20     24/  23/  22 \n  RL         19/  25/  18     15/  17/  15     26/ 115/  96     14/   8/   5     13/  15/  12     15/  27/  24     23/  23/  21 \n  RR         18/  21/  16     17/  22/  19     25/ 117/  93     15/   7/   5     12/  15/  12     12/  25/  20     31/  31/  31 \nmotor mean |torque| Nm: FL 0.3/2.2  FR 0.7/1.6  RL 1.1/2.0  RR 0.4/1.6  (abd/hip)\npower last period: muscle 28 W, motor 43 W",
+   "cmd": {
+    "vx": 0.28,
+    "yaw_rate": -0.55
+   },
+   "note": "繼續右轉，同時盯著每塊肌肉的張力有沒有掉。",
+   "latency_s": 0.52
+  },
+  {
+   "t": 8.1,
+   "obs": "t=8.10s  status=running  beacons reached 1/3\nnext beacon: distance 2.15 m, bearing -16 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nmean velocity last period: forward +0.28 lateral +0.05 m/s; yaw rate now -0.57 rad/s; body height 0.344 m\ntilt: roll -0.2 (right-down +), pitch -0.1 (nose-down +) deg; mean |roll| 0.6 |pitch| 0.4, peak 2.0\nfoot slip in stance m/s: FL 0.02 FR 0.02 RL 0.02 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         17/  18/  15     16/  21/  18     25/ 100/  91     14/   6/   5     13/  15/  12     14/  28/  25     27/  27/  26 \n  FR         20/  21/  18     15/  17/  15     30/ 127/ 118     14/   7/   5     12/  15/  12     14/  27/  25     24/  24/  22 \n  RL         19/  25/  19     15/  16/  14     26/ 111/ 100     13/   6/   4     12/  14/  11     13/  24/  20     25/  23/  22 \n  RR         17/  20/  17     16/  20/  17     24/ 110/  94     14/   6/   5     12/  13/  11     12/  22/  19     27/  27/  26 \nmotor mean |torque| Nm: FL 0.5/2.0  FR 0.9/1.5  RL 0.9/1.8  RR 0.3/1.2  (abd/hip)\npower last period: muscle 22 W, motor 35 W",
+   "cmd": {
+    "vx": 0.32,
+    "yaw_rate": -0.35
+   },
+   "note": "還差 16°。剛才 1.95 m 處閃過一根柱子，大概就在路線附近，先對準再確認。",
+   "latency_s": 3.44
+  },
+  {
+   "t": 8.6,
+   "obs": "t=8.60s  status=running  beacons reached 1/3\nnext beacon: distance 1.99 m, bearing -7 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:0.85 +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nmean velocity last period: forward +0.33 lateral +0.04 m/s; yaw rate now -0.17 rad/s; body height 0.332 m\ntilt: roll -0.2 (right-down +), pitch +0.1 (nose-down +) deg; mean |roll| 0.6 |pitch| 0.3, peak 2.3\nfoot slip in stance m/s: FL 0.02 FR 0.02 RL 0.03 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         20/  21/  18     16/  20/  16     30/ 113/ 106     14/   7/   4     12/  15/  12     16/  30/  27     25/  27/  24 \n  FR         19/  27/  21     17/  18/  17     28/ 141/ 123     14/   6/   5     12/  14/  12     12/  24/  21     34/  30/  33 \n  RL         17/  23/  17     16/  17/  16     23/ 101/  89     14/   6/   5     14/  24/  18     18/  25/  38     32/  23/  27 \n  RR         21/  22/  21     17/  24/  20     31/ 124/ 119     15/   7/   5     13/  16/  12     13/  24/  21     29/  32/  30 \nmotor mean |torque| Nm: FL 0.3/1.9  FR 0.6/1.4  RL 0.9/2.0  RR 0.3/1.7  (abd/hip)\npower last period: muscle 25 W, motor 41 W",
+   "cmd": {
+    "vx": 0.34,
+    "yaw_rate": -0.1
+   },
+   "note": "微調航向，找那根柱子。",
+   "latency_s": 0.45
+  },
+  {
+   "t": 9.1,
+   "obs": "t=9.10s  status=running  beacons reached 1/3\nnext beacon: distance 1.83 m, bearing -1 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:1.50 +40:-- +60:-- +90:--\nmean velocity last period: forward +0.33 lateral +0.00 m/s; yaw rate now -0.19 rad/s; body height 0.341 m\ntilt: roll +0.5 (right-down +), pitch -0.2 (nose-down +) deg; mean |roll| 0.4 |pitch| 0.4, peak 1.6\nfoot slip in stance m/s: FL 0.02 FR 0.02 RL 0.04 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         19/  25/  19     16/  17/  17     27/ 118/ 103     14/   6/   5     12/  15/  12     14/  31/  25     24/  23/  21 \n  FR         17/  15/  14     19/  29/  26     26/ 108/  99     15/   5/   5     13/  16/  13     15/  32/  27     26/  31/  26 \n  RL         18/  23/  17     16/  21/  17     24/ 102/  92     14/   6/   5     15/  28/  25     19/  35/  51     28/  27/  21 \n  RR         18/  25/  18     15/  16/  15     26/ 127/ 108     13/   6/   5     12/  15/  12     13/  28/  24     23/  21/  19 \nmotor mean |torque| Nm: FL 0.6/2.0  FR 0.5/2.2  RL 0.6/1.9  RR 0.4/1.9  (abd/hip)\npower last period: muscle 24 W, motor 47 W",
+   "cmd": {
+    "vx": 0.27,
+    "vy": 0.12,
+    "yaw_rate": 0.45,
+    "drive": {
+     "RL.SOL": 0.08,
+     "RL.GAS": 0.03
+    }
+   },
+   "note": "左後腿比目魚肌 (RL.SOL) 出事了：想要 51 N 只有 35 N，驅動已經自己升高，腓腸肌在替它出力。判斷是運動單位掉了一批，先給 RL.SOL 加 8% 驅動、腓腸肌加 3%。另外依上一輪量測推算，柱子就在正前方偏右約 0.7 m，兩條掃描線剛好夾著它，所以向左繞。",
+   "latency_s": 7.84
+  },
+  {
+   "t": 9.6,
+   "obs": "t=9.60s  status=running  beacons reached 1/3\nnext beacon: distance 1.69 m, bearing -8 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:0.56 +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nmean velocity last period: forward +0.29 lateral +0.04 m/s; yaw rate now +0.35 rad/s; body height 0.339 m\ntilt: roll -0.9 (right-down +), pitch -0.3 (nose-down +) deg; mean |roll| 0.7 |pitch| 0.3, peak 2.3\nfoot slip in stance m/s: FL 0.02 FR 0.03 RL 0.03 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         19/  23/  19     16/  20/  17     30/ 139/ 127     14/   6/   5     13/  15/  13     14/  29/  26     27/  26/  26 \n  FR         20/  23/  15     17/  22/  20     28/ 111/  96     14/   7/   5     12/  15/  13     14/  26/  24     26/  27/  25 \n  RL         19/  21/  17     17/  22/  19     26/ 105/  91     15/   7/   5     16/  24/  17     24/  28/  39     27/  27/  23 \n  RR         18/  25/  19     16/  17/  16     26/ 118/ 110     14/   6/   5     12/  14/  12     13/  25/  22     27/  26/  26 \nmotor mean |torque| Nm: FL 0.7/1.8  FR 0.6/1.9  RL 0.3/1.6  RR 0.7/1.9  (abd/hip)\npower last period: muscle 25 W, motor 41 W",
+   "cmd": {
+    "vx": 0.22,
+    "vy": 0.18,
+    "yaw_rate": 0.5,
+    "drive": {
+     "RL.SOL": 0.1,
+     "RL.GAS": 0.03
+    }
+   },
+   "note": "推算對了：柱子在 (0.55, −0.12)。減速、加側移、加左轉，要讓開約 0.35 m。RL.SOL 補了驅動張力仍上不去，殘存單位已接近上限，主要靠腓腸肌分擔。",
+   "latency_s": 3.51
+  },
+  {
+   "t": 10.1,
+   "obs": "t=10.10s  status=running  beacons reached 1/3\nnext beacon: distance 1.59 m, bearing -24 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:0.47 -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nmean velocity last period: forward +0.25 lateral +0.09 m/s; yaw rate now +0.43 rad/s; body height 0.345 m\ntilt: roll -1.3 (right-down +), pitch +1.3 (nose-down +) deg; mean |roll| 0.6 |pitch| 0.3, peak 1.5\nfoot slip in stance m/s: FL 0.02 FR 0.02 RL 0.03 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         20/  26/  19     19/  21/  22     28/ 129/ 107     15/   6/   6     12/  14/  12     12/  22/  19     30/  30/  31 \n  FR         21/  29/  23     15/  16/  14     30/ 136/ 117     14/   7/   5     12/  16/  12     14/  29/  26     24/  23/  21 \n  RL         19/  26/  20     15/  17/  14     28/ 142/ 113     14/   7/   5     14/  19/  12     22/  20/  24     25/  23/  23 \n  RR         17/  19/  15     18/  23/  21     23/  99/  83     15/   6/   5     13/  16/  13     14/  28/  23     30/  31/  29 \nmotor mean |torque| Nm: FL 0.9/1.6  FR 0.7/2.0  RL 0.2/1.1  RR 0.7/2.0  (abd/hip)\npower last period: muscle 27 W, motor 40 W",
+   "cmd": {
+    "vx": 0.28,
+    "vy": 0.12,
+    "yaw_rate": 0.0
+   },
+   "note": "柱子到了右前 (0.36, −0.30)。航向不再左轉，邊走邊往左讓，等它過到身側。",
+   "latency_s": 4.26
+  },
+  {
+   "t": 10.6,
+   "obs": "t=10.60s  status=running  beacons reached 1/3\nnext beacon: distance 1.49 m, bearing -35 deg (left +)\nrange from body centre (deg:m) -90:-- -60:0.46 -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nmean velocity last period: forward +0.31 lateral +0.15 m/s; yaw rate now +0.14 rad/s; body height 0.342 m\ntilt: roll -2.1 (right-down +), pitch +0.6 (nose-down +) deg; mean |roll| 0.9 |pitch| 0.3, peak 2.3\nfoot slip in stance m/s: FL 0.03 FR 0.03 RL 0.02 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         19/  23/  17     16/  22/  19     30/ 126/ 115     14/   6/   5     12/  14/  12     12/  24/  22     29/  28/  29 \n  FR         20/  23/  18     15/  15/  13     28/ 111/ 102     13/   7/   5     12/  13/  11     13/  25/  22     22/  20/  19 \n  RL         19/  23/  19     15/  15/  14     26/ 113/ 104     13/   6/   4     15/  20/  12     24/  22/  28     22/  21/  19 \n  RR         17/  20/  16     17/  23/  20     25/ 103/  95     14/   6/   5     13/  14/  12     13/  23/  21     27/  26/  26 \nmotor mean |torque| Nm: FL 0.5/1.7  FR 0.5/1.7  RL 0.7/1.6  RR 0.6/2.0  (abd/hip)\npower last period: muscle 22 W, motor 40 W",
+   "cmd": {
+    "vx": 0.3,
+    "vy": 0.06,
+    "yaw_rate": 0.0
+   },
+   "note": "柱子在右側，直線通過。",
+   "latency_s": 0.42
+  },
+  {
+   "t": 11.1,
+   "obs": "t=11.10s  status=running  beacons reached 1/3\nnext beacon: distance 1.43 m, bearing -42 deg (left +)\nrange from body centre (deg:m) -90:0.52 -60:-- -40:-- -25:2.39 -12:0.92 +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nmean velocity last period: forward +0.30 lateral +0.18 m/s; yaw rate now -0.05 rad/s; body height 0.337 m\ntilt: roll -0.1 (right-down +), pitch -0.4 (nose-down +) deg; mean |roll| 2.0 |pitch| 0.7, peak 5.5\nfoot slip in stance m/s: FL 0.03 FR 0.02 RL 0.02 RR 0.03\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         25/  23/  17     18/  26/  24     34/ 131/ 104     17/  11/   7     13/  15/  12     17/  31/  25     24/  27/  23 \n  FR         18/  22/  17     19/  29/  30     27/ 133/ 112     16/   8/   7     13/  17/  14     14/  26/  23     31/  30/  33 \n  RL         20/  31/  25     18/  25/  24     27/ 120/ 106     16/   8/   6     16/  22/  15     24/  17/  23     35/  33/  34 \n  RR         20/  29/  23     16/  19/  17     27/ 119/  98     15/   8/   5     12/  14/  11     13/  23/  19     23/  25/  22 \nmotor mean |torque| Nm: FL 1.0/1.2  FR 1.1/2.4  RL 1.5/2.3  RR 0.8/1.8  (abd/hip)\npower last period: muscle 33 W, motor 63 W",
+   "cmd": {
+    "vx": 0.24,
+    "vy": 0,
+    "yaw_rate": -0.65
+   },
+   "note": "剛才橫滾衝到 5.5°，側移也比我要的快，像是被推了一下，已經自己穩回來。第一根柱子在正右 0.52 m，前面 (0.90, −0.19) 又有一根。信標在兩柱之間的方向，慢速右轉切進去。",
+   "latency_s": 6.98
+  },
+  {
+   "t": 11.6,
+   "obs": "t=11.60s  status=running  beacons reached 1/3\nnext beacon: distance 1.34 m, bearing -36 deg (left +)\nrange from body centre (deg:m) -90:0.49 -60:-- -40:-- -25:-- -12:-- +0:0.81 +12:-- +25:-- +40:-- +60:-- +90:--\nmean velocity last period: forward +0.26 lateral +0.04 m/s; yaw rate now -0.76 rad/s; body height 0.341 m\ntilt: roll -0.2 (right-down +), pitch +0.5 (nose-down +) deg; mean |roll| 0.8 |pitch| 0.4, peak 2.8\nfoot slip in stance m/s: FL 0.02 FR 0.02 RL 0.03 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         21/  25/  23     17/  24/  20     33/ 165/ 155     14/   7/   5     13/  16/  13     15/  30/  25     34/  40/  40 \n  FR         18/  21/  15     18/  22/  21     27/ 121/ 107     14/   5/   5     12/  14/  12     12/  22/  18     29/  32/  30 \n  RL         17/  18/  14     20/  31/  27     23/ 103/  85     15/   5/   4     17/  29/  20     28/  29/  40     26/  29/  25 \n  RR         20/  24/  19     16/  22/  18     29/ 124/ 113     14/   7/   5     12/  16/  12     13/  25/  22     30/  31/  31 \nmotor mean |torque| Nm: FL 0.5/2.0  FR 0.8/1.3  RL 1.0/2.6  RR 0.7/1.6  (abd/hip)\npower last period: muscle 27 W, motor 53 W",
+   "cmd": {
+    "vx": 0.26,
+    "vy": 0,
+    "yaw_rate": -0.65
+   },
+   "note": "繼續右轉，對準兩柱中線。",
+   "latency_s": 0.52
+  },
+  {
+   "t": 12.1,
+   "obs": "t=12.10s  status=running  beacons reached 1/3\nnext beacon: distance 1.23 m, bearing -21 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:2.15 +12:0.67 +25:-- +40:-- +60:-- +90:--\nground ahead: raised bar at 0.75 m, height about 2.0 cm\nmean velocity last period: forward +0.26 lateral +0.07 m/s; yaw rate now -0.80 rad/s; body height 0.339 m\ntilt: roll +0.5 (right-down +), pitch +0.3 (nose-down +) deg; mean |roll| 0.6 |pitch| 0.2, peak 1.4\nfoot slip in stance m/s: FL 0.02 FR 0.02 RL 0.02 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         20/  28/  22     16/  15/  15     29/ 127/ 113     14/   6/   5     12/  13/  11     12/  22/  19     25/  22/  23 \n  FR         21/  22/  20     15/  18/  16     30/ 118/ 114     14/   6/   4     12/  15/  12     12/  23/  20     29/  29/  28 \n  RL         18/  22/  18     16/  21/  17     24/  98/  94     14/   6/   5     15/  20/  13     24/  21/  27     28/  28/  27 \n  RR         18/  23/  19     16/  17/  16     27/ 128/ 113     14/   6/   5     11/  13/  11     12/  24/  20     27/  23/  25 \nmotor mean |torque| Nm: FL 0.5/1.8  FR 0.7/1.4  RL 1.0/1.7  RR 0.4/1.2  (abd/hip)\npower last period: muscle 21 W, motor 32 W",
+   "cmd": {
+    "vx": 0.24,
+    "yaw_rate": -0.55,
+    "step_height": 0.065
+   },
+   "note": "前方 0.75 m 有一道約 2 cm 的矮坎，信標就在它後面，繞不開，要跨。先把抬腳從 5 cm 提到 6.5 cm 適應一下，繼續右轉；左前 (0.66, 0.14) 的柱子會從左側過去。",
+   "latency_s": 4.49
+  },
+  {
+   "t": 12.6,
+   "obs": "t=12.60s  status=running  beacons reached 1/3\nnext beacon: distance 1.10 m, bearing -7 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:0.56 +60:-- +90:--\nground ahead: raised bar at 0.72 m, height about 2.0 cm\nmean velocity last period: forward +0.26 lateral +0.06 m/s; yaw rate now -0.20 rad/s; body height 0.343 m\ntilt: roll -1.0 (right-down +), pitch +0.1 (nose-down +) deg; mean |roll| 0.9 |pitch| 0.3, peak 3.1\nfoot slip in stance m/s: FL 0.02 FR 0.02 RL 0.04 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         18/  21/  15     19/  28/  21     26/ 103/  85     15/   6/   5     13/  16/  13     16/  35/  30     34/  33/  32 \n  FR         20/  26/  18     17/  19/  17     30/ 149/ 118     15/   8/   5     12/  15/  12     13/  27/  25     23/  22/  21 \n  RL         21/  34/  24     17/  21/  18     27/ 119/  98     15/   7/   5     16/  25/  16     28/  29/  40     24/  21/  19 \n  RR         18/  21/  16     19/  25/  22     25/ 114/  96     15/   6/   6     12/  16/  12     13/  29/  24     31/  31/  30 \nmotor mean |torque| Nm: FL 0.6/2.4  FR 0.7/1.4  RL 1.2/2.4  RR 0.4/1.8  (abd/hip)\npower last period: muscle 29 W, motor 54 W",
+   "cmd": {
+    "vx": 0.26,
+    "yaw_rate": -0.2,
+    "step_height": 0.075
+   },
+   "note": "抬腳到 7.5 cm，盡量正對著坎過去。",
+   "latency_s": 0.4
+  },
+  {
+   "t": 13.1,
+   "obs": "t=13.10s  status=running  beacons reached 1/3\nnext beacon: distance 0.97 m, bearing +1 deg (left +)\nrange from body centre (deg:m) -90:0.49 -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:0.46 +90:--\nground ahead: raised bar at 0.62 m, height about 2.0 cm\nmean velocity last period: forward +0.27 lateral +0.03 m/s; yaw rate now -0.19 rad/s; body height 0.349 m\ntilt: roll -1.5 (right-down +), pitch -0.2 (nose-down +) deg; mean |roll| 0.7 |pitch| 0.3, peak 2.4\nfoot slip in stance m/s: FL 0.02 FR 0.02 RL 0.04 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         19/  21/  16     20/  27/  25     26/ 111/  95     15/   6/   5     13/  16/  14     15/  32/  29     28/  30/  27 \n  FR         20/  23/  16     17/  20/  18     29/ 120/ 102     15/   8/   5     12/  16/  13     16/  34/  31     24/  22/  21 \n  RL         21/  29/  22     17/  20/  18     27/ 113/  99     15/   7/   5     15/  23/  14     25/  23/  31     25/  22/  20 \n  RR         18/  21/  17     18/  24/  22     24/ 110/  95     15/   6/   5     13/  14/  13     13/  27/  24     29/  29/  28 \nmotor mean |torque| Nm: FL 0.4/2.3  FR 0.6/1.8  RL 0.8/1.9  RR 0.3/1.8  (abd/hip)\npower last period: muscle 28 W, motor 46 W",
+   "cmd": {
+    "vx": 0.28,
+    "yaw_rate": 0.05,
+    "step_height": 0.075
+   },
+   "note": "正好在兩柱正中間，信標在正前方。直走上坎。",
+   "latency_s": 3.09
+  },
+  {
+   "t": 13.6,
+   "obs": "t=13.60s  status=running  beacons reached 1/3\nnext beacon: distance 0.82 m, bearing +3 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nground ahead: raised bar at 0.47 m, height about 2.0 cm\nmean velocity last period: forward +0.29 lateral -0.00 m/s; yaw rate now +0.12 rad/s; body height 0.337 m\ntilt: roll -0.4 (right-down +), pitch -0.1 (nose-down +) deg; mean |roll| 0.8 |pitch| 0.3, peak 2.0\nfoot slip in stance m/s: FL 0.03 FR 0.03 RL 0.02 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         22/  21/  19     18/  27/  21     31/ 104/  96     16/   8/   5     12/  16/  13     17/  38/  34     25/  27/  24 \n  FR         17/  17/  12     21/  24/  23     26/ 107/  88     16/   7/   6     12/  15/  13     16/  37/  31     30/  26/  28 \n  RL         18/  25/  17     20/  27/  25     25/ 119/  94     17/   6/   7     16/  25/  16     28/  28/  38     32/  24/  28 \n  RR         22/  24/  22     18/  25/  20     30/ 110/ 108     15/   7/   5     13/  15/  12     16/  30/  26     26/  27/  24 \nmotor mean |torque| Nm: FL 0.8/2.1  FR 0.7/2.0  RL 0.4/2.5  RR 0.5/2.1  (abd/hip)\npower last period: muscle 31 W, motor 55 W",
+   "cmd": {
+    "vx": 0.3,
+    "yaw_rate": 0.05,
+    "step_height": 0.08
+   },
+   "note": "前腳大約一秒後碰坎，抬腳加到 8 cm。",
+   "latency_s": 0.45
+  },
+  {
+   "t": 14.1,
+   "obs": "t=14.10s  status=running  beacons reached 1/3\nnext beacon: distance 0.68 m, bearing +2 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:-- +90:0.34\nground ahead: raised bar at 0.33 m, height about 2.0 cm\nmean velocity last period: forward +0.28 lateral +0.00 m/s; yaw rate now +0.07 rad/s; body height 0.353 m\ntilt: roll +0.0 (right-down +), pitch +1.0 (nose-down +) deg; mean |roll| 0.4 |pitch| 0.4, peak 1.6\nfoot slip in stance m/s: FL 0.03 FR 0.02 RL 0.03 RR 0.03\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         22/  36/  24     18/  24/  23     31/ 152/ 129     15/   6/   5     12/  16/  14     13/  30/  27     27/  26/  24 \n  FR         18/  21/  18     19/  28/  24     26/ 112/  99     15/   5/   5     13/  16/  13     15/  32/  28     28/  31/  27 \n  RL         18/  23/  16     18/  26/  21     24/ 106/  86     15/   6/   5     16/  24/  17     26/  29/  37     29/  30/  24 \n  RR         19/  31/  19     19/  24/  23     25/ 126/  95     16/   8/   5     13/  17/  13     14/  33/  29     26/  25/  23 \nmotor mean |torque| Nm: FL 0.4/2.2  FR 0.4/2.1  RL 0.4/1.9  RR 0.6/2.3  (abd/hip)\npower last period: muscle 31 W, motor 54 W",
+   "cmd": {
+    "vx": 0.3,
+    "yaw_rate": 0.0,
+    "step_height": 0.08,
+    "tone": 0.05
+   },
+   "note": "前腳正要過坎。共收縮底張力加一點，關節硬一些，絆到也不容易折。",
+   "latency_s": 2.89
+  },
+  {
+   "t": 14.6,
+   "obs": "t=14.60s  status=running  beacons reached 1/3\nnext beacon: distance 0.53 m, bearing +2 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nground ahead: raised bar at 0.18 m, height about 2.0 cm\nmean velocity last period: forward +0.29 lateral -0.00 m/s; yaw rate now -0.07 rad/s; body height 0.353 m\ntilt: roll +0.1 (right-down +), pitch +0.3 (nose-down +) deg; mean |roll| 0.8 |pitch| 0.4, peak 2.9\nfoot slip in stance m/s: FL 0.02 FR 0.03 RL 0.05 RR 0.03\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         25/  32/  24     23/  31/  27     33/ 136/ 117     20/  12/   9     16/  22/  19     17/  36/  32     34/  35/  36 \n  FR         24/  28/  20     23/  37/  32     32/ 122/ 112     20/   9/   7     16/  25/  22     17/  39/  36     36/  41/  39 \n  RL         25/  35/  26     22/  33/  30     30/ 121/ 103     20/  11/   8     20/  32/  23     30/  27/  40     35/  37/  35 \n  RR         24/  37/  27     23/  32/  28     31/ 140/ 119     20/  11/   9     17/  22/  20     17/  34/  30     37/  40/  42 \nmotor mean |torque| Nm: FL 0.6/2.1  FR 0.6/2.2  RL 0.5/2.3  RR 0.6/2.5  (abd/hip)\npower last period: muscle 38 W, motor 67 W",
+   "cmd": {
+    "vx": 0.3,
+    "yaw_rate": 0.0,
+    "step_height": 0.08,
+    "tone": 0.05
+   },
+   "note": "保持同樣指令，讓四隻腳依次過去。",
+   "latency_s": 0.48
+  },
+  {
+   "t": 15.1,
+   "obs": "t=15.10s  status=running  beacons reached 1/3\nnext beacon: distance 0.39 m, bearing +4 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:1.41 +60:-- +90:--\nground ahead: raised bar at 0.04 m, height about 2.0 cm\nmean velocity last period: forward +0.29 lateral -0.01 m/s; yaw rate now +0.12 rad/s; body height 0.344 m\ntilt: roll -1.4 (right-down +), pitch +0.5 (nose-down +) deg; mean |roll| 0.5 |pitch| 0.4, peak 1.6\nfoot slip in stance m/s: FL 0.02 FR 0.03 RL 0.03 RR 0.03\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         21/  26/  20     24/  31/  30     29/ 124/ 107     19/   9/   8     16/  23/  20     17/  36/  31     41/  44/  45 \n  FR         26/  41/  26     22/  30/  26     35/ 159/ 120     20/  13/   8     16/  23/  20     17/  34/  30     32/  34/  33 \n  RL         26/  42/  29     21/  27/  25     31/ 148/ 115     20/  12/   8     20/  34/  25     30/  30/  44     33/  33/  31 \n  RR         22/  27/  21     24/  33/  31     27/ 126/ 101     19/   9/   9     16/  22/  20     17/  34/  28     42/  48/  49 \nmotor mean |torque| Nm: FL 0.3/2.1  FR 0.5/2.3  RL 0.7/2.4  RR 0.5/2.0  (abd/hip)\npower last period: muscle 39 W, motor 62 W",
+   "cmd": {
+    "vx": 0.3,
+    "yaw_rate": 0.0,
+    "step_height": 0.08,
+    "tone": 0.05
+   },
+   "note": "坎已在身體正下方，前腳過了。後腿還有約 0.23 m，先不轉彎。",
+   "latency_s": 3.49
+  },
+  {
+   "t": 15.6,
+   "obs": "t=15.60s  status=running  beacons reached 2/3\nnext beacon: distance 2.40 m, bearing +44 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:1.28 +60:-- +90:--\nmean velocity last period: forward +0.31 lateral +0.02 m/s; yaw rate now +0.08 rad/s; body height 0.345 m\ntilt: roll -0.6 (right-down +), pitch +0.5 (nose-down +) deg; mean |roll| 0.8 |pitch| 0.7, peak 2.1\nfoot slip in stance m/s: FL 0.02 FR 0.02 RL 0.03 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         21/  20/  16     24/  40/  35     32/ 115/ 108     20/   9/   7     17/  22/  20     18/  39/  35     36/  41/  40 \n  FR         22/  24/  19     22/  31/  29     33/ 122/ 113     19/  11/   8     16/  24/  20     18/  36/  32     33/  37/  35 \n  RL         25/  36/  27     22/  30/  29     33/ 137/ 124     20/  11/   9     20/  34/  26     30/  31/  45     33/  35/  32 \n  RR         23/  31/  22     24/  37/  34     28/ 125/ 109     20/   9/   7     17/  23/  20     17/  34/  31     36/  42/  41 \nmotor mean |torque| Nm: FL 0.8/2.4  FR 0.7/2.3  RL 0.8/2.5  RR 0.5/2.5  (abd/hip)\npower last period: muscle 38 W, motor 68 W",
+   "cmd": {
+    "vx": 0.32,
+    "yaw_rate": 0.0,
+    "step_height": 0.08,
+    "tone": 0.05
+   },
+   "note": "後腳正在過坎，受傷的左後腿也在其中，保持直線和高抬腳。",
+   "latency_s": 0.42
+  },
+  {
+   "t": 16.1,
+   "obs": "t=16.10s  status=running  beacons reached 2/3\nnext beacon: distance 2.28 m, bearing +47 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nmean velocity last period: forward +0.34 lateral -0.01 m/s; yaw rate now -0.04 rad/s; body height 0.339 m\ntilt: roll +0.9 (right-down +), pitch -0.6 (nose-down +) deg; mean |roll| 0.7 |pitch| 0.5, peak 2.0\nfoot slip in stance m/s: FL 0.03 FR 0.02 RL 0.04 RR 0.03\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         25/  30/  23     22/  29/  26     35/ 139/ 118     20/  12/   8     17/  26/  23     19/  43/  40     33/  39/  35 \n  FR         23/  30/  21     26/  33/  33     30/ 121/  97     21/  10/   8     16/  24/  21     17/  38/  34     42/  42/  45 \n  RL         21/  28/  21     25/  34/  32     27/ 129/ 104     21/  11/   8     23/  45/  35     32/  36/  54     42/  39/  42 \n  RR         27/  38/  33     23/  44/  33     37/ 219/ 143     20/  38/   8     18/  32/  27     17/  33/  31     43/  64/  59 \nmotor mean |torque| Nm: FL 0.7/2.2  FR 0.6/2.1  RL 0.6/2.5  RR 0.7/2.4  (abd/hip)\npower last period: muscle 40 W, motor 65 W",
+   "cmd": {
+    "vx": 0.3,
+    "yaw_rate": 0.25,
+    "step_height": 0.06,
+    "tone": 0.03
+   },
+   "note": "右後腿剛才吃到一下 219 N，應該是蹭到坎，已經過去了。抬腳和底張力降回來省力。第三個信標在左前 47°；一秒前在 40°、1.28 m 看過一根柱子，又擋在直線上。打算從柱子右側繞，先小幅左轉。",
+   "latency_s": 5.6
+  },
+  {
+   "t": 16.6,
+   "obs": "t=16.60s  status=running  beacons reached 2/3\nnext beacon: distance 2.18 m, bearing +46 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nmean velocity last period: forward +0.31 lateral -0.01 m/s; yaw rate now +0.30 rad/s; body height 0.341 m\ntilt: roll -0.0 (right-down +), pitch +0.6 (nose-down +) deg; mean |roll| 0.6 |pitch| 0.3, peak 1.6\nfoot slip in stance m/s: FL 0.02 FR 0.02 RL 0.03 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         20/  20/  16     17/  21/  17     31/ 127/ 119     15/   7/   5     13/  17/  13     15/  32/  29     25/  24/  23 \n  FR         21/  29/  20     21/  31/  29     29/ 127/ 105     16/   7/   5     14/  18/  16     15/  31/  27     28/  33/  28 \n  RL         19/  22/  18     19/  26/  23     25/ 112/  95     15/   6/   5     16/  22/  16     25/  25/  31     27/  32/  26 \n  RR         20/  29/  20     17/  22/  20     27/ 125/ 113     15/   8/   5     13/  17/  13     15/  30/  25     27/  27/  26 \nmotor mean |torque| Nm: FL 0.8/1.7  FR 0.5/2.5  RL 0.3/1.6  RR 0.8/2.5  (abd/hip)\npower last period: muscle 29 W, motor 54 W",
+   "cmd": {
+    "vx": 0.32,
+    "yaw_rate": 0.2,
+    "step_height": 0.05
+   },
+   "note": "等掃描線再打到柱子，確認位置。",
+   "latency_s": 0.5
+  },
+  {
+   "t": 17.1,
+   "obs": "t=17.10s  status=running  beacons reached 2/3\nnext beacon: distance 2.07 m, bearing +43 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nmean velocity last period: forward +0.32 lateral -0.04 m/s; yaw rate now +0.19 rad/s; body height 0.335 m\ntilt: roll +0.0 (right-down +), pitch +0.2 (nose-down +) deg; mean |roll| 0.4 |pitch| 0.2, peak 1.4\nfoot slip in stance m/s: FL 0.02 FR 0.02 RL 0.02 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         21/  27/  24     17/  16/  17     29/ 130/ 124     14/   5/   5     12/  14/  12     13/  24/  21     28/  25/  27 \n  FR         19/  19/  18     16/  25/  19     27/ 103/ 105     14/   6/   5     12/  15/  11     14/  26/  22     28/  27/  27 \n  RL         19/  20/  16     17/  25/  20     26/ 106/ 101     15/   6/   5     15/  21/  13     25/  22/  29     27/  26/  26 \n  RR         19/  24/  19     16/  16/  16     26/ 119/ 108     14/   5/   5     13/  15/  13     13/  26/  23     27/  24/  25 \nmotor mean |torque| Nm: FL 0.7/1.4  FR 0.2/1.8  RL 0.2/1.7  RR 0.8/1.8  (abd/hip)\npower last period: muscle 22 W, motor 34 W",
+   "cmd": {
+    "vx": 0.34,
+    "yaw_rate": 0.15
+   },
+   "note": "推算柱子在 (0.5, 0.75) 附近，夾在 40° 和 60° 兩線之間。再往前一點，直線就不會擦到它。",
+   "latency_s": 5.58
+  },
+  {
+   "t": 17.6,
+   "obs": "t=17.60s  status=running  beacons reached 2/3\nnext beacon: distance 1.95 m, bearing +42 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nmean velocity last period: forward +0.32 lateral -0.01 m/s; yaw rate now +0.11 rad/s; body height 0.338 m\ntilt: roll +0.7 (right-down +), pitch +1.7 (nose-down +) deg; mean |roll| 0.4 |pitch| 0.4, peak 1.8\nfoot slip in stance m/s: FL 0.02 FR 0.03 RL 0.02 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         18/  18/  16     19/  24/  23     26/ 116/ 104     15/   6/   5     14/  17/  14     14/  29/  24     32/  33/  33 \n  FR         20/  28/  21     17/  23/  20     30/ 139/ 114     15/   8/   5     14/  17/  14     15/  29/  26     26/  27/  25 \n  RL         21/  29/  21     16/  18/  16     29/ 132/ 105     15/   8/   5     15/  22/  13     24/  19/  26     24/  23/  22 \n  RR         18/  21/  15     18/  24/  21     24/ 105/  92     15/   6/   5     13/  16/  13     14/  28/  24     30/  31/  30 \nmotor mean |torque| Nm: FL 0.5/2.0  FR 0.3/2.4  RL 0.3/1.8  RR 0.5/2.0  (abd/hip)\npower last period: muscle 29 W, motor 48 W",
+   "cmd": {
+    "vx": 0.32,
+    "yaw_rate": 0.5
+   },
+   "note": "開始左轉對準最後一個信標。",
+   "latency_s": 0.5
+  },
+  {
+   "t": 18.1,
+   "obs": "t=18.10s  status=running  beacons reached 2/3\nnext beacon: distance 1.83 m, bearing +34 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nmean velocity last period: forward +0.31 lateral -0.05 m/s; yaw rate now +0.51 rad/s; body height 0.341 m\ntilt: roll +0.7 (right-down +), pitch +0.2 (nose-down +) deg; mean |roll| 0.4 |pitch| 0.4, peak 1.7\nfoot slip in stance m/s: FL 0.03 FR 0.02 RL 0.02 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         19/  23/  19     18/  24/  22     27/ 118/ 104     15/   6/   5     12/  15/  12     12/  23/  20     28/  28/  28 \n  FR         21/  26/  23     16/  16/  16     29/ 116/ 114     14/   6/   5     12/  14/  12     13/  27/  23     25/  22/  22 \n  RL         21/  25/  21     16/  18/  17     30/ 132/ 123     15/   6/   5     15/  20/  13     23/  17/  21     28/  27/  28 \n  RR         18/  19/  15     18/  25/  22     24/ 100/  93     15/   6/   5     13/  14/  12     14/  24/  21     27/  26/  27 \nmotor mean |torque| Nm: FL 0.8/1.5  FR 0.4/1.8  RL 0.3/1.4  RR 0.8/2.2  (abd/hip)\npower last period: muscle 23 W, motor 37 W",
+   "cmd": {
+    "vx": 0.32,
+    "yaw_rate": 0.45
+   },
+   "note": "信標在左 34°。柱子這時應該在左側約 60 到 90° 之間，繼續左轉，盯著 40° 和 60° 兩條線。",
+   "latency_s": 56.95
+  },
+  {
+   "t": 18.6,
+   "obs": "t=18.60s  status=running  beacons reached 2/3\nnext beacon: distance 1.69 m, bearing +23 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:0.67 +60:-- +90:--\nmean velocity last period: forward +0.33 lateral -0.06 m/s; yaw rate now +0.31 rad/s; body height 0.332 m\ntilt: roll +0.5 (right-down +), pitch +0.2 (nose-down +) deg; mean |roll| 0.5 |pitch| 0.3, peak 1.8\nfoot slip in stance m/s: FL 0.03 FR 0.02 RL 0.02 RR 0.03\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         24/  29/  24     17/  23/  18     35/ 140/ 132     15/   7/   5     13/  15/  12     13/  23/  20     31/  33/  34 \n  FR         18/  20/  15     18/  22/  20     27/ 118/ 105     15/   6/   6     13/  15/  13     15/  29/  25     32/  30/  33 \n  RL         19/  24/  18     17/  20/  18     27/ 131/ 113     15/   6/   6     15/  20/  13     23/  17/  22     33/  28/  33 \n  RR         22/  21/  20     17/  22/  19     29/ 102/  99     15/   7/   5     13/  16/  12     14/  25/  22     28/  29/  27 \nmotor mean |torque| Nm: FL 0.7/1.6  FR 0.4/2.3  RL 0.4/1.6  RR 0.9/1.8  (abd/hip)\npower last period: muscle 28 W, motor 44 W",
+   "cmd": {
+    "vx": 0.34,
+    "yaw_rate": 0.0
+   },
+   "note": "柱子在左前方 40°、0.67 m（前 0.51、左 0.43）。直奔信標只剩約 0.2 m 間隙，先停止轉彎，直走繞過它的右側。",
+   "latency_s": 5.98
+  },
+  {
+   "t": 19.1,
+   "obs": "t=19.10s  status=running  beacons reached 2/3\nnext beacon: distance 1.54 m, bearing +21 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nmean velocity last period: forward +0.32 lateral -0.01 m/s; yaw rate now +0.06 rad/s; body height 0.342 m\ntilt: roll +0.4 (right-down +), pitch +0.1 (nose-down +) deg; mean |roll| 0.4 |pitch| 0.3, peak 1.3\nfoot slip in stance m/s: FL 0.02 FR 0.02 RL 0.02 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         21/  30/  22     17/  18/  20     29/ 133/ 117     15/   7/   5     12/  15/  13     13/  25/  21     25/  23/  24 \n  FR         18/  21/  18     18/  22/  22     25/ 109/ 100     15/   5/   5     14/  15/  13     14/  27/  23     27/  31/  28 \n  RL         18/  19/  16     19/  23/  22     25/ 107/  98     15/   6/   5     16/  22/  14     25/  21/  27     25/  28/  25 \n  RR         19/  27/  19     17/  20/  19     26/ 125/ 105     15/   7/   5     13/  16/  13     13/  26/  22     26/  25/  25 \nmotor mean |torque| Nm: FL 0.5/1.9  FR 0.5/1.8  RL 0.3/1.8  RR 0.6/2.0  (abd/hip)\npower last period: muscle 23 W, motor 41 W",
+   "cmd": {
+    "vx": 0.34,
+    "yaw_rate": -0.1
+   },
+   "note": "保持直走並略偏右，讓柱子從左側滑過。",
+   "latency_s": 0.54
+  },
+  {
+   "t": 19.6,
+   "obs": "t=19.60s  status=running  beacons reached 2/3\nnext beacon: distance 1.37 m, bearing +24 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:0.45 +90:--\nmean velocity last period: forward +0.35 lateral +0.01 m/s; yaw rate now -0.11 rad/s; body height 0.333 m\ntilt: roll -0.2 (right-down +), pitch -0.1 (nose-down +) deg; mean |roll| 0.2 |pitch| 0.3, peak 1.1\nfoot slip in stance m/s: FL 0.02 FR 0.02 RL 0.02 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         19/  23/  19     17/  21/  19     30/ 133/ 128     15/   6/   5     13/  16/  13     15/  29/  26     30/  28/  30 \n  FR         19/  17/  15     17/  24/  19     28/ 105/ 102     14/   6/   5     12/  15/  12     14/  26/  23     28/  26/  28 \n  RL         19/  23/  19     17/  25/  21     26/ 110/ 105     15/   6/   5     16/  22/  14     26/  23/  31     29/  28/  28 \n  RR         19/  25/  20     17/  21/  19     28/ 129/ 123     15/   6/   5     13/  15/  13     13/  25/  22     29/  27/  29 \nmotor mean |torque| Nm: FL 0.4/2.1  FR 0.5/1.8  RL 0.5/2.0  RR 0.4/1.9  (abd/hip)\npower last period: muscle 23 W, motor 44 W",
+   "cmd": {
+    "vx": 0.34,
+    "yaw_rate": 0.0
+   },
+   "note": "繼續直走，等柱子落到正左方之後再轉。",
+   "latency_s": 0.48
+  },
+  {
+   "t": 20.1,
+   "obs": "t=20.10s  status=running  beacons reached 2/3\nnext beacon: distance 1.22 m, bearing +28 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:-- +90:0.40\nmean velocity last period: forward +0.33 lateral +0.01 m/s; yaw rate now +0.00 rad/s; body height 0.336 m\ntilt: roll +0.1 (right-down +), pitch +1.1 (nose-down +) deg; mean |roll| 0.4 |pitch| 0.2, peak 1.5\nfoot slip in stance m/s: FL 0.02 FR 0.03 RL 0.02 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         19/  23/  19     18/  21/  20     25/ 113/ 102     14/   5/   5     13/  16/  13     13/  26/  21     33/  33/  34 \n  FR         21/  27/  21     17/  22/  19     31/ 137/ 121     15/   7/   5     13/  16/  13     14/  27/  24     25/  26/  26 \n  RL         21/  27/  21     17/  20/  18     28/ 125/ 107     15/   8/   5     16/  23/  14     27/  25/  34     23/  21/  20 \n  RR         18/  19/  15     19/  25/  24     24/ 109/  96     15/   6/   5     13/  17/  13     14/  27/  23     31/  33/  32 \nmotor mean |torque| Nm: FL 0.4/1.8  FR 0.4/2.1  RL 0.5/2.0  RR 0.3/2.0  (abd/hip)\npower last period: muscle 26 W, motor 43 W",
+   "cmd": {
+    "vx": 0.34,
+    "yaw_rate": 0.1
+   },
+   "note": "柱子在正左方 0.40 m，後腿還沒過，再直走半秒。",
+   "latency_s": 3.76
+  },
+  {
+   "t": 20.6,
+   "obs": "t=20.60s  status=running  beacons reached 2/3\nnext beacon: distance 1.08 m, bearing +30 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nmean velocity last period: forward +0.33 lateral -0.02 m/s; yaw rate now +0.03 rad/s; body height 0.341 m\ntilt: roll +0.6 (right-down +), pitch +0.1 (nose-down +) deg; mean |roll| 0.3 |pitch| 0.5, peak 1.7\nfoot slip in stance m/s: FL 0.03 FR 0.02 RL 0.03 RR 0.03\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         19/  20/  17     18/  26/  23     26/ 112/ 103     15/   5/   5     13/  15/  13     15/  28/  26     27/  26/  26 \n  FR         21/  25/  21     17/  20/  19     30/ 121/ 118     15/   7/   5     13/  15/  13     14/  29/  26     25/  24/  23 \n  RL         21/  27/  20     17/  21/  19     30/ 127/ 120     15/   6/   5     15/  22/  14     24/  20/  27     25/  24/  24 \n  RR         19/  23/  19     18/  26/  24     27/ 114/ 106     15/   6/   5     13/  14/  13     13/  21/  20     31/  30/  33 \nmotor mean |torque| Nm: FL 0.4/2.0  FR 0.3/2.0  RL 0.4/1.9  RR 0.5/1.9  (abd/hip)\npower last period: muscle 26 W, motor 43 W",
+   "cmd": {
+    "vx": 0.32,
+    "yaw_rate": 0.6
+   },
+   "note": "後腿已過柱子，開始左轉對準第三個信標。",
+   "latency_s": 0.64
+  },
+  {
+   "t": 21.1,
+   "obs": "t=21.10s  status=running  beacons reached 2/3\nnext beacon: distance 0.95 m, bearing +24 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nmean velocity last period: forward +0.32 lateral -0.06 m/s; yaw rate now +0.37 rad/s; body height 0.332 m\ntilt: roll +0.6 (right-down +), pitch +0.2 (nose-down +) deg; mean |roll| 0.5 |pitch| 0.4, peak 1.8\nfoot slip in stance m/s: FL 0.04 FR 0.02 RL 0.02 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         23/  27/  24     17/  21/  19     34/ 133/ 127     16/   7/   5     13/  16/  13     13/  24/  21     28/  30/  30 \n  FR         18/  22/  18     18/  21/  20     26/ 117/ 106     15/   6/   5     13/  16/  13     15/  29/  25     32/  28/  32 \n  RL         19/  24/  18     18/  20/  19     27/ 126/ 107     15/   6/   5     15/  19/  12     23/  18/  22     33/  28/  33 \n  RR         20/  22/  19     17/  22/  18     28/ 107/ 103     15/   7/   5     13/  16/  12     14/  26/  23     25/  27/  24 \nmotor mean |torque| Nm: FL 0.8/1.5  FR 0.4/2.2  RL 0.4/1.4  RR 0.9/1.9  (abd/hip)\npower last period: muscle 26 W, motor 40 W",
+   "cmd": {
+    "vx": 0.32,
+    "yaw_rate": 0.6
+   },
+   "note": "繼續左轉對準。",
+   "latency_s": 0.69
+  },
+  {
+   "t": 21.6,
+   "obs": "t=21.60s  status=running  beacons reached 2/3\nnext beacon: distance 0.80 m, bearing +10 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nmean velocity last period: forward +0.30 lateral -0.06 m/s; yaw rate now +0.81 rad/s; body height 0.340 m\ntilt: roll +0.3 (right-down +), pitch +0.2 (nose-down +) deg; mean |roll| 0.6 |pitch| 0.4, peak 1.7\nfoot slip in stance m/s: FL 0.02 FR 0.02 RL 0.02 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         21/  29/  22     16/  18/  17     30/ 143/ 125     14/   7/   5     12/  14/  12     12/  23/  19     28/  25/  27 \n  FR         18/  18/  16     20/  25/  26     26/ 104/  97     15/   6/   5     14/  16/  14     16/  30/  26     25/  30/  26 \n  RL         18/  20/  17     19/  24/  22     26/ 118/ 103     15/   6/   5     15/  20/  13     23/  19/  23     27/  30/  27 \n  RR         19/  23/  18     17/  21/  19     27/ 114/ 106     14/   7/   5     13/  15/  12     14/  25/  21     26/  25/  25 \nmotor mean |torque| Nm: FL 1.0/1.5  FR 0.4/2.2  RL 0.5/1.5  RR 1.1/2.3  (abd/hip)\npower last period: muscle 24 W, motor 47 W",
+   "cmd": {
+    "vx": 0.34,
+    "yaw_rate": 0.15
+   },
+   "note": "方位只剩 10°，收回轉向，直走過去。",
+   "latency_s": 3.68
+  },
+  {
+   "t": 22.1,
+   "obs": "t=22.10s  status=running  beacons reached 2/3\nnext beacon: distance 0.63 m, bearing +3 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nmean velocity last period: forward +0.33 lateral -0.02 m/s; yaw rate now +0.17 rad/s; body height 0.341 m\ntilt: roll -0.2 (right-down +), pitch +0.1 (nose-down +) deg; mean |roll| 0.4 |pitch| 0.5, peak 1.5\nfoot slip in stance m/s: FL 0.02 FR 0.02 RL 0.02 RR 0.03\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         21/  25/  20     17/  20/  18     30/ 136/ 121     15/   6/   5     12/  15/  12     13/  25/  22     27/  25/  26 \n  FR         19/  19/  17     17/  25/  20     27/ 103/ 103     15/   6/   5     13/  16/  13     14/  27/  24     29/  29/  29 \n  RL         19/  21/  17     18/  24/  21     27/ 113/ 106     15/   7/   5     16/  20/  13     24/  17/  23     29/  28/  30 \n  RR         20/  28/  21     17/  19/  18     28/ 125/ 110     15/   6/   5     13/  16/  13     12/  22/  19     30/  28/  30 \nmotor mean |torque| Nm: FL 0.5/1.8  FR 0.3/2.1  RL 0.2/1.8  RR 0.7/1.8  (abd/hip)\npower last period: muscle 26 W, motor 40 W",
+   "cmd": {
+    "vx": 0.34,
+    "yaw_rate": 0.0
+   },
+   "note": "保持，最後半米。",
+   "latency_s": 0.53
+  },
+  {
+   "t": 22.6,
+   "obs": "t=22.60s  status=running  beacons reached 2/3\nnext beacon: distance 0.47 m, bearing +2 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nmean velocity last period: forward +0.32 lateral -0.01 m/s; yaw rate now +0.01 rad/s; body height 0.339 m\ntilt: roll -0.5 (right-down +), pitch +1.2 (nose-down +) deg; mean |roll| 0.4 |pitch| 0.4, peak 1.2\nfoot slip in stance m/s: FL 0.02 FR 0.02 RL 0.02 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         18/  21/  17     18/  21/  21     25/ 110/  98     15/   5/   5     13/  16/  13     13/  24/  20     31/  31/  32 \n  FR         21/  26/  21     16/  19/  17     29/ 130/ 116     15/   7/   5     13/  16/  12     15/  29/  26     25/  23/  23 \n  RL         21/  30/  22     16/  19/  16     28/ 128/ 110     15/   7/   5     15/  22/  13     25/  21/  28     24/  22/  21 \n  RR         18/  19/  14     19/  25/  23     24/ 109/  91     15/   6/   5     13/  16/  13     14/  27/  23     31/  31/  31 \nmotor mean |torque| Nm: FL 0.4/1.8  FR 0.4/2.1  RL 0.4/1.8  RR 0.4/2.1  (abd/hip)\npower last period: muscle 25 W, motor 43 W",
+   "cmd": {
+    "vx": 0.34,
+    "yaw_rate": 0.0
+   },
+   "note": "保持，準備抵達。",
+   "latency_s": 0.53
+  },
+  {
+   "t": 23.1,
+   "obs": "t=23.10s  status=running  beacons reached 2/3\nnext beacon: distance 0.30 m, bearing +3 deg (left +)\nrange from body centre (deg:m) -90:-- -60:-- -40:-- -25:-- -12:-- +0:-- +12:-- +25:-- +40:-- +60:-- +90:--\nmean velocity last period: forward +0.34 lateral +0.00 m/s; yaw rate now -0.00 rad/s; body height 0.336 m\ntilt: roll +0.6 (right-down +), pitch -0.0 (nose-down +) deg; mean |roll| 0.4 |pitch| 0.4, peak 1.2\nfoot slip in stance m/s: FL 0.02 FR 0.02 RL 0.02 RR 0.02\nmuscle                  RF               BF              VAS              BFS              GAS              SOL               TA   (drive% / tension N / wanted N)\n  FL         19/  19/  16     18/  26/  23     27/ 112/ 106     15/   6/   5     13/  15/  13     14/  26/  24     27/  26/  28 \n  FR         21/  22/  21     17/  21/  18     31/ 120/ 124     15/   6/   5     13/  15/  13     14/  28/  25     26/  25/  25 \n  RL         21/  25/  21     17/  21/  19     30/ 127/ 122     15/   6/   5     16/  22/  14     26/  21/  30     27/  25/  25 \n  RR         18/  20/  17     19/  29/  26     26/ 113/ 104     15/   6/   5     13/  15/  13     14/  24/  22     29/  28/  31 \nmotor mean |torque| Nm: FL 0.5/2.0  FR 0.4/2.0  RL 0.4/2.0  RR 0.4/2.1  (abd/hip)\npower last period: muscle 25 W, motor 46 W",
+   "cmd": {
+    "vx": 0.34,
+    "yaw_rate": 0.0
+   },
+   "note": "最後 0.3 m，保持。",
+   "latency_s": 4.78
+  }
+ ]
+}

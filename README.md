@@ -24,6 +24,12 @@ Licences: text, data, figures, video — CC BY 4.0; code — MIT; three.js (`ven
 
 A 3.3 kg MuJoCo quadruped with no motors on its legs: 16 spool motors in the torso pull hips and knees through elastic fishing-line tendons. CPG + line-length mapping + co-contraction + vestibular reflex, evolved per line stiffness (soft / nylon / Dyneema), tested with cut tendons, side pushes and rough ground. Code: `code/dog.py` (CPU only). Data: `data/dog/`.
 
+## Chapter 16 · Musculoskeletal quadruped with an LLM in the loop
+
+[asymmachine.github.io/tangle-body/muscle/](https://asymmachine.github.io/tangle-body/muscle/) · [English](https://asymmachine.github.io/tangle-body/en/muscle/)
+
+An 8 kg MuJoCo quadruped modelled down to individual motor units (28 muscles, 896 fascicles, 3,360 motor units plus 8 motors), with Claude reading sensor text and issuing commands. The simulation pauses while the model thinks. The same spinal controller drives all-muscle, all-motor and hybrid bodies for a comparison of actuator routes; one muscle is also solved as a volumetric finite-element body. Code: `research/bionics/sim/muscle/` (CPU only). Pages: `research/bionics/site/build_muscle.py <repo_root>`. Replays: `data/muscle/`.
+
 ## Research sources (`research/bionics/`)
 
 This repository is the long-term home of the *New-era Bionics* (纏繞體) research. The site at the root is the published output; `research/bionics/` holds everything it is built from. Paths inside keep their original `research/bionics/...` form, so commands in the report and READMEs work as written from the repository root.
