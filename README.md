@@ -28,7 +28,7 @@ A 3.3 kg MuJoCo quadruped with no motors on its legs: 16 spool motors in the tor
 
 [asymmachine.github.io/tangle-body/muscle/](https://asymmachine.github.io/tangle-body/muscle/) · [English](https://asymmachine.github.io/tangle-body/en/muscle/)
 
-An 8 kg MuJoCo quadruped modelled down to individual motor units (28 muscles, 896 fascicles, 3,360 motor units plus 8 motors), with Claude reading sensor text and issuing commands. The simulation pauses while the model thinks. The same spinal controller drives all-muscle, all-motor and hybrid bodies for a comparison of actuator routes; one muscle is also solved as a volumetric finite-element body. Code: `research/bionics/sim/muscle/` (CPU only). Pages: `research/bionics/site/build_muscle.py <repo_root>`. Replays: `data/muscle/`.
+An 8 kg MuJoCo quadruped modelled down to individual motor units (28 muscles, 896 fascicles, 3,360 motor units plus 8 motors), with Claude in the loop: it reads clues, reasons and sets goals, and the simulation moves on by exactly as many seconds as it thinks. A 10 Hz local navigator and a 500 Hz spinal layer do the walking, and the spinal layer learns from tension feedback which muscle is damaged. The same spinal controller drives all-muscle, all-motor and hybrid bodies for a comparison of actuator routes; one muscle is also solved as a volumetric finite-element body. Code: `research/bionics/sim/muscle/` (CPU only). Pages: `research/bionics/site/build_muscle.py <repo_root>`. Replays: `data/muscle/`.
 
 ## Research sources (`research/bionics/`)
 

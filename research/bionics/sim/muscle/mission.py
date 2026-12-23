@@ -54,10 +54,10 @@ def world_xml(w):
 
 
 class Mission:
-    def __init__(self, seed, kind="hybrid", period=0.5, tech=None, record=True, events=True, T=45.0):
-        self.w = make_world(seed); self.period = period; self.T = T
-        self.r = Robot(kind, seed=1, world=world_xml(self.w), tech=tech)
-        self.ib = 0; self.done = None; self.ev = events; self.injured = False; self.record = record
+    def __init__(self, seed, kind="hybrid", period=0.5, tech=None, record=True, events=True, T=45.0, injure=True, world=None, **kw):
+        self.w = world or make_world(seed); self.period = period; self.T = T
+        self.r = Robot(kind, seed=1, world=world_xml(self.w), tech=tech, **kw)
+        self.ib = 0; self.done = None; self.ev = events; self.hurt = injure; self.injured = False; self.record = record
         self.rec = dict(t=[], xpos=[], xquat=[], af=[], F=[], E=[], am=[], tm=[], con=[]); self.spk = []; self.tr = []
         self.log = []; self.w_fell = None; self.last_reach = None
         if self.ev:
@@ -69,7 +69,7 @@ class Mission:
         self.acc = dict(n=0, Fd=0, F=0, E=0, a=0, slip=np.zeros(4), st=np.zeros(4), tq=0, tp=0, e0=r.energy(), x0=d.qpos[:2].copy(), t0=d.time, ro=0, pi=0, wmax=0.0, bump=set())
         A = self.acc
         for _ in range(n):
-            if self.ev and not self.injured and d.time >= self.w["inj"]["t"]:
+            if self.ev and self.hurt and not self.injured and d.time >= self.w["inj"]["t"]:
                 i = self.w["inj"]; self.injured = True; nm = f"{i['leg']}.{i['mus']}"
                 if r.nm and nm in r.b.names:                              # 失去最大的那批運動單位（按力量佔比）
                     m = r.b.names.index(nm); order = np.random.default_rng(5).permutation(120); c = np.cumsum(r.mu.P[order])
@@ -150,22 +150,20 @@ class Mission:
         r = self.r; os.makedirs(out, exist_ok=True)
         R = {k: np.array(v) for k, v in self.rec.items()}
         np.savez_compressed(f"{out}/rec.npz", spk=np.array(self.spk), **R)
-        w = {k: (v.tolist() if isinstance(v, np.ndarray) else [list(map(float, x)) for x in v] if isinstance(v, list) else v) for k, v in self.w.items()}
+        w = {k: (v.tolist() if isinstance(v, np.ndarray) else [list(map(float, x)) for x in v] if isinstance(v, list) and len(v) and isinstance(v[0], np.ndarray) else v) for k, v in self.w.items()}
         json.dump(dict(kind=r.b.kind, period=self.period, done=self.done, t_end=r.d.time, beacons=self.ib, trace=self.tr, energy=r.energy(), mass=r.b.mass, world=w, decisions=self.log),
                   open(f"{out}/run.json", "w"), ensure_ascii=False, indent=1)
 
 
-def main():
-    p = argparse.ArgumentParser(); p.add_argument("mode", choices=["serve", "send"]); p.add_argument("cmd", nargs="?", default="{}")
-    p.add_argument("--out", required=True); p.add_argument("--seed-file"); p.add_argument("--kind", default="hybrid"); p.add_argument("--period", type=float, default=0.5)
-    a = p.parse_args(); os.makedirs(a.out, exist_ok=True); sk = f"{a.out}/sock"
-    if a.mode == "send":
-        s = socket.socket(socket.AF_UNIX); s.connect(sk); s.sendall(a.cmd.encode()); s.shutdown(socket.SHUT_WR)
-        b = b""
-        while (x := s.recv(65536)):
-            b += x
-        print(b.decode()); return
-    M = Mission(int(open(a.seed_file).read()), a.kind, a.period)
+def send(out, cmd):
+    s = socket.socket(socket.AF_UNIX); s.connect(f"{out}/sock"); s.sendall(cmd.encode()); s.shutdown(socket.SHUT_WR); b = b""
+    while (x := s.recv(65536)):
+        b += x
+    print(b.decode())
+
+
+def serve(M, out):
+    os.makedirs(out, exist_ok=True); sk = f"{out}/sock"
     if os.path.exists(sk):
         os.remove(sk)
     s = socket.socket(socket.AF_UNIX); s.bind(sk); s.listen(1); t_out = time.time(); print("ready", flush=True)
@@ -183,7 +181,16 @@ def main():
             c.sendall(f"bad command, simulation did not advance: {e!r}".encode())
         c.close(); t_out = time.time()
         if M.done:
-            M.save(a.out)
+            M.save(out)
+
+
+def main():
+    p = argparse.ArgumentParser(); p.add_argument("mode", choices=["serve", "send"]); p.add_argument("cmd", nargs="?", default="{}")
+    p.add_argument("--out", required=True); p.add_argument("--seed-file"); p.add_argument("--kind", default="hybrid"); p.add_argument("--period", type=float, default=0.5)
+    a = p.parse_args()
+    if a.mode == "send":
+        return send(a.out, a.cmd)
+    serve(Mission(int(open(a.seed_file).read()), a.kind, a.period), a.out)
 
 
 if __name__ == "__main__":

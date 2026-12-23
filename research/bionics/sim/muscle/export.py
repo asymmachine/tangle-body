@@ -37,7 +37,7 @@ def body_meta(kind):
                 geom_leg=[[SIGN[L][0] * HIP_X, SIGN[L][1] * HIP_Y, HIP_Z] for L in LEGS], mass=round(B.mass, 2))
 
 
-def export(rec, meta, out, name, events=True, decisions=(), world=None, trace=()):
+def export(rec, meta, out, name, events=True, decisions=(), world=None, trace=(), done=None):
     M = body_meta(meta); n = len(rec["t"]); sc = 0.0005; nm = len(M["mus"])
     pose = np.concatenate([np.round(rec["xpos"] / sc), np.round(rec["xquat"] * 32767)], 2).astype(np.int16)
     pose = np.ascontiguousarray(pose)
@@ -48,8 +48,10 @@ def export(rec, meta, out, name, events=True, decisions=(), world=None, trace=()
         parts |= dict(af=rec["af"], F=np.clip(rec["F"] / F * 255, 0, 255).astype(np.uint8), E=np.clip(rec["E"] * 255, 0, 255).astype(np.uint8), am=np.clip(rec["am"] * 255, 0, 255).astype(np.uint8), spk=rec["spk"])
     b, off = pack(parts); w = world or {}
     M |= dict(n=n, dt=round(float(np.mean(np.diff(rec["t"]))), 4), t=[round(float(x), 3) for x in rec["t"]], pscale=sc, off=off, decisions=list(decisions),
-              sel0=[m["name"] for m in M["mus"]].index(f"{w['inj']['leg']}.{w['inj']['mus']}") if w and nm else 0, beacons=w.get("beacons", []), obs=w.get("obs", []), ridge=w.get("ridge"), slip=w.get("slip"), reach=[t for t, _ in trace],
+              sel0=[m["name"] for m in M["mus"]].index(f"{w['inj']['leg']}.{w['inj']['mus']}") if w and nm else 0, beacons=w.get("beacons", []), obs=w.get("obs", []), ridge=w.get("ridge"), slip=w.get("slip"), reach=[t for t, a in trace if a.startswith("beacon")],
               inj=dict(name=f"{w['inj']['leg']}.{w['inj']['mus']}", **w["inj"]) if w and events and nm else None, push=w.get("push") if events else None)
+    if "signs" in w:                                                      # 第二輪：六個站
+        M["depot"] = dict(color=w["color"], lamps=w["lamps"], signs=w["signs"], dock=w["dock"], radio_t=w["radio_t"], at=[[round(t, 2), a[3:]] for t, a in trace if a.startswith("at ")], end=done)
     os.makedirs(out, exist_ok=True)
     open(f"{out}/{name}.bin", "wb").write(b); json.dump(M, open(f"{out}/{name}.json", "w"), ensure_ascii=False, separators=(",", ":"))
     print(name, n, "frames", len(b) // 1024, "KB")
@@ -58,5 +60,5 @@ def export(rec, meta, out, name, events=True, decisions=(), world=None, trace=()
 if __name__ == "__main__":
     run, out, name = sys.argv[1:4]; R = json.load(open(f"{run}/run.json"))
     for x in R["decisions"]:
-        x["blind"] = x.get("latency_s", 9) < 1.0                           # 不到 1 秒 = 和上一條在同一輪裡一起發出，沒看過這次觀測
-    export(dict(np.load(f"{run}/rec.npz")), R["kind"], out, name, decisions=R["decisions"], world=R["world"], trace=R["trace"])
+        x["blind"] = "t_seen" not in x and x.get("latency_s", 9) < 1.0                           # 不到 1 秒 = 和上一條在同一輪裡一起發出，沒看過這次觀測
+    export(dict(np.load(f"{run}/rec.npz")), R["kind"], out, name, decisions=R["decisions"], world=R["world"], trace=R["trace"], done=R["done"])

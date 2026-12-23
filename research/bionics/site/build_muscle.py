@@ -1,14 +1,16 @@
 # -*- coding: utf-8 -*-
 """第 16 章「肌骨四足 × 大模型在環」頁面：python build_muscle.py <site_dir>
-讀 sim/muscle/results/*.json 與 sim/muscle/runs/llm/run.json 算出表和圖，套進 muscle_text.{zh,en}.html。
+讀 sim/muscle/results/*.json 與 sim/muscle/runs/live_*/run.json 算出表和圖，套進 muscle_text.{zh,en}.html。
 回放資料由 sim/muscle/export.py、fem_walk.py 寫到 <site_dir>/data/muscle/。"""
 import collections, html, json, os, re, shutil, statistics as st, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__)); SITE = sys.argv[1]; SIM = os.path.join(HERE, "../sim/muscle")
 URL = "https://asymmachine.github.io/tangle-body/"; DATE = "2026-12-23"
 J = lambda n: json.load(open(os.path.join(SIM, "results", n + ".json")))
-PUSH, ENERGY, DELAY, ABL, INJ, DROP, MAP, FEM, REPLAY, SCRIPT, STRAIN = (J(n) for n in ("push", "energy", "delay", "delay_ablation", "injury", "drop", "map", "fem_walk", "replay", "script_muscle_hybrid_motor", "strain"))
-RUN = json.load(open(os.path.join(SIM, "runs/llm/run.json"))); D = RUN["decisions"]; LLM_SEED = 2376230914
+PUSH, ENERGY, DELAY, ABL, INJ, DROP, MAP, FEM, SCRIPT, STRAIN, ADAPT = (J(n) for n in ("push", "energy", "delay", "delay_ablation", "injury", "drop", "map", "fem_walk", "script_muscle_hybrid_motor", "strain", "adapt"))
+DEPOT = J("depot_motor") + J("depot_hybrid") + J("depot_muscle")
+AGAIN = {(x["name"], x["adapt"]): x for x in J("depot_again")}
+LIVE = {k: json.load(open(os.path.join(SIM, f"runs/live_{k}/run.json"))) for k in ("hybrid", "muscle", "motor")}
 KIND = dict(muscle=("全肌肉", "all muscle"), hybrid=("混合", "hybrid"), motor=("全電機", "all motor"))
 COL = dict(muscle="#ff7a59", hybrid="#ffd166", motor="#38d6e8"); up = lambda x: x["fell"] is None and (x.get("vx") is None or x["speed"] >= .7 * x["vx"])   # 沒倒，而且有指令速度的七成（趴著不動不算）
 
@@ -94,18 +96,40 @@ def parts(z):
         b += f'<polyline fill="none" stroke="{c}" stroke-width="2" points="' + " ".join(f"{X(i):.1f},{Y(FEM[s][i]):.1f}" for i in range(0, n, 2)) + '"/>'
     P["fem"] = fig(svg(b, 640, 258, T("肌腱力", "tendon force")), T("右後腿膝伸肌在一個步態週期裡的肌腱力（N）。", "Tendon force of the right-rear knee extensor over one stride (N)."), [(T("體積有限元", "volumetric finite elements"), "#ff7a59"), (T("全身模擬用的線段肌束", "line fascicles used in the full body"), "#9aa6b4")])
     P["fem_diff"] = f"{100 * (1 - FEM['peak_fem'] / FEM['peak_line']):.0f}"; P["fem_mean"] = f"{100 * (1 - FEM['mean_fem'] / FEM['mean_line']):.0f}"; P["fem_corr"] = f"{FEM['corr']:.3f}"; P["fem_el"] = f"{FEM['elements']:,}"; P["fem_dof"] = f"{FEM['dof']:,}"; P["fem_wall"] = f"{FEM['wall_s'] / 60:.0f}"
-    g = collections.defaultdict(list)
-    for x in SCRIPT:
-        g[x["kind"], x["delay"], x["seed"] == LLM_SEED].append(x["done"] == "success")
-    P["script"] = table(T(["身體", "決策晚到", "另外 6 個場地", "大模型走的那個場地"], ["body", "decision late by", "six other worlds", "the world the LLM walked"]), [[N(k), f"{d:g} s", frac(g[k, d, False]), frac(g[k, d, True])] for k, d in (("muscle", 0.), ("hybrid", 0.), ("motor", 0.), ("motor", 1.), ("motor", 2.), ("motor", 4.))],
-                        T("手寫導航程式的成功次數。它直接讀所有立柱的位置，每 0.5 秒決定一次。電機身體沒有肌肉可以受傷，所以它的 0 秒那一列少了一道難題。", "Successes of a hand-written navigator that reads every pillar position directly and decides every 0.5 s. The motor body has no muscle to injure, so it faces one hazard fewer."))
-    R = {x["tag"] if x["tag"] != "shifted" else x["delay"]: x for x in REPLAY}; o = R["as recorded"]; q = R["no per-muscle drive"]; P["drive_roll"] = f"{o['roll_pitch_max']}"; P["nodrive_roll"] = f"{q['roll_pitch_max']}"; P["nodrive_t"] = f"{q['t']:.1f}"
+    ok = lambda k: [x["done"] == "success" for x in SCRIPT if x["kind"] == k and x["delay"] == 0]; P["fix_h"] = str(sum(ok("hybrid"))); P["fix_m"] = str(sum(ok("muscle")))
+    hy = [e for e in ENERGY if e["kind"] == "hybrid" and e["vx"] == .4]; P["hyb_mot"] = f"{st.mean(e['P_motor'] for e in hy):.0f}"
+    pu = lambda k: frac([up(x) for x in PUSH if x["kind"] == k and abs(x["opts"]["push"]) == 50]); v6 = lambda k: f"{st.mean(e['speed'] for e in ENERGY if e['kind'] == k and e['vx'] == .6):.2f}"; dr = lambda k: f"{[x for x in DROP if x['kind'] == k and x['h'] == .1][0]['peak_acc_g']:.0f} g"
+    dp = lambda k, **q: [x["done"] == "success" for x in DEPOT if x["kind"] == k and all(x[a] == b for a, b in q.items())]
+    P["route"] = table(T(["比什麼", "全電機", "混合", "全肌肉"], ["Question", "all motor", "hybrid", "all muscle"]), [
+        [T("三個信標的場地，途中一塊肌肉受傷", "three-beacon course, one muscle injured on the way")] + [frac(ok(k)) for k in ("motor", "hybrid", "muscle")],
+        [T("六個站的場地，同樣有受傷和側推", "six-station world, same injury and side push")] + [frac(dp("motor", lag=4., radio=True))] + [frac(dp(k, adapt=False)) for k in ("hybrid", "muscle")],
+        [T("同上，脊髓會學哪塊肌肉壞了", "same, spinal cord learns which muscle is damaged"), "–"] + [frac(dp(k, adapt=True)) for k in ("hybrid", "muscle")],
+        [T("50 N 側推", "50 N side push")] + [pu(k) for k in ("motor", "hybrid", "muscle")],
+        [T("指令 0.6 m/s 時的實際速度", "actual speed at a 0.6 m/s command")] + [f"{v6(k)} m/s" for k in ("motor", "hybrid", "muscle")],
+        [T("10 cm 落地衝擊", "shock from a 10 cm drop")] + [dr(k) for k in ("motor", "hybrid", "muscle")],
+        [T("扛得住的單程延遲", "one-way delay tolerated"), T("4 ms", "4 ms"), T("沒有測", "not tested"), "24 ms"]],
+        T(f"電機身體沒有肌肉可以受傷，所以前兩列它少一道難題。人工肌肉的總效率要到 {P['breakeven']}% 左右，全肌肉身體的能耗才和全電機打平。", f"The motor body has no muscle to injure, so it faces one hazard fewer in the first two rows. The all-muscle body breaks even with the all-motor one on energy at about {P['breakeven']}% total muscle efficiency."))
+    lat = [d["latency_s"] for r in LIVE.values() for d in r["decisions"]]; P["live_med"] = f"{st.median(lat):.1f}"
+    res = lambda r: f'<span class="good">{T("對接成功", "docked")}</span>' if r["done"] == "success" else f'<span class="bad">{T("跌倒", "fell")}</span>'
+    P["live"] = table(T(["身體", "結果", "模擬時間", "決策次數", "每次思考（秒）", "讀了幾塊牌子", "受傷的肌肉"], ["body", "result", "simulated time", "decisions", "thinking per decision (s)", "signs read", "injured muscle"]),
+                      [[N(k), res(r), f"{r['t_end']:.1f} s", len(r["decisions"]), " · ".join(f"{d['latency_s']:.1f}" for d in r["decisions"]), f"{len(AGAIN[f'live_{k}', False]['read'])}/6", "–" if k == "motor" else f"{r['world']['inj']['leg']}.{r['world']['inj']['mus']} −{r['world']['inj']['loss']:.0%}"] for k, r in LIVE.items()], T("三趟的場地各不相同。", "The three worlds are different."))
+    en = json.load(open(os.path.join(HERE, "muscle_notes_en.json"))); D = LIVE["hybrid"]["decisions"]
+    P["livelog"] = "".join(f'<div class="card"><p class="meta">t = {d["t"]:.1f} s · {T("想了", "thought for")} {d["latency_s"]:.1f} {T("秒", "s")}</p><p>{html.escape(en[i] if z else d["note"])}</p><pre>{html.escape(json.dumps(d["cmd"], ensure_ascii=False))}</pre></div>' for i, d in enumerate(D))
+    P["lag15"] = "/".join(map(str, (sum(dp("motor", lag=15., radio=True)), len(dp("motor", lag=15., radio=True))))).replace("/", " / "); md = lambda l: st.median(x["t"] for x in DEPOT if x["kind"] == "motor" and x["lag"] == l and x["radio"] and x["done"] == "success")
+    P["lag"] = table([T("每次決策晚", "each decision late by")] + [f"{l:g} s" for l in (0., 4., 15., 40.)], [[T("走完的場地", "worlds finished")] + [frac(dp("motor", lag=l, radio=True)) for l in (0., 4., 15., 40.)], [T("成功時的用時中位數", "median time when successful")] + [f"{md(l):.0f} s" for l in (0., 4., 15., 40.)]],
+                     T("全電機身體，由規則解題器下目標，8 個場地。40 秒那三次失敗，都是機器人原地站著等第一條指令時被側推，推完約 1 秒倒地：站著不動時它不會跨步。", "All-motor body, goals from the rule solver, 8 worlds. The three failures at 40 s all happened while the robot stood still waiting for its first instruction: it was pushed sideways and fell about 1 s later, because it does not step when standing."))
+    nr = dp("motor", radio=False); P["noradio"] = f"{sum(nr)}/{len(nr)}"
+    rows = []
+    for k in ("muscle", "hybrid"):
+        for m, q in (("VAS", .75), ("VAS", .9), ("SOL", .9)):
+            r = [f"{N(k)} {m} −{q:.0%}"]
+            for on in (False, True):
+                x = [e for e in ADAPT if e["kind"] == k and e["loss"] == q and e["muscle"].endswith(m) and e["adapt"] == on]; r += [f"{sum(e['fell'] is None for e in x)}/{len(x)}", " · ".join(f"{e['tilt_peak']:.1f}°" for e in x)]
+            r.append(" · ".join(f"{e['learned'].get(e['muscle'], 1):.0%}" for e in x) + T(f"（真值 {1 - q:.0%}）", f" (true {1 - q:.0%})")); rows.append(r)
+    P["adapt"] = table(T(["受傷的肌肉", "不學：站住", "最大傾斜", "會學：站住", "最大傾斜", "學到的剩餘力量"], ["injured muscle", "no learning: upright", "peak tilt", "learning: upright", "peak tilt", "learned remaining force"]), rows, T("0.35 m/s 走之字路 14 秒，4 秒時受傷，6 秒時側推 20 N。左前腿和左後腿各一次。", "Zigzag at 0.35 m/s for 14 s, injury at 4 s, 20 N side push at 6 s. One run on the left-front leg and one on the left-hind leg."))
+    sr = [v[0] for x in STRAIN if x["kind"] == "muscle" for v in x["muscles"].values()]; P["strain_rng"] = f"{100 * min(sr):.0f}–{100 * max(sr):.0f}%"
+    P["adapt_text"] = open(os.path.join(HERE, f"muscle_adapt.{T('zh', 'en')}.html")).read()
     P["strain"] = table([T("肌肉", "muscle")] + list(STRAIN[0]["muscles"]), [[T("肌束應變幅度", "fascicle strain range")] + [f"{100 * v[0]:.0f}%" for v in STRAIN[0]["muscles"].values()], [T("尖峰力 / 最大等長力", "peak force / max isometric")] + [f"{100 * v[1]:.0f}%" for v in STRAIN[0]["muscles"].values()]], T("全肌肉身體以 0.35 m/s 小跑，四條腿取最大。", "All-muscle body trotting at 0.35 m/s, largest of the four legs."))
-    see = [x["latency_s"] for x in D if x["latency_s"] >= 1]; P["n_dec"] = str(len(D)); P["n_see"] = str(len(see)); P["n_blind"] = str(len(D) - len(see)); P["lat_med"] = f"{st.median(see):.1f}"; P["lat_max"] = f"{max(see):.0f}"; P["t_end"] = f"{RUN['t_end']:.1f}"
-    w = RUN["world"]; P["inj_loss"] = f"{w['inj']['loss']:.0%}"; P["inj_t"] = f"{w['inj']['t']:.1f}"; P["push_f"] = f"{abs(w['push']['fy']):.0f}"; P["push_t"] = f"{w['push']['t']:.1f}"
-    pick = [i for i, x in enumerate(D) if round(x["t"], 1) in (9.1, 11.1, 12.1, 18.6)]
-    en = json.load(open(os.path.join(HERE, "muscle_notes_en.json")))
-    P["log"] = "".join(f'<div class="card"><p class="meta">t = {D[i]["t"]:.1f} s</p><p>{html.escape(en[str(round(D[i]["t"], 1))] if z else D[i]["note"])}</p><pre>{html.escape(json.dumps(D[i]["cmd"]))}</pre></div>' for i in pick)
     return P
 
 
@@ -114,8 +138,8 @@ def page(z):
     body = re.sub(r"\{\{(\w+)\}\}", lambda m: P[m.group(1)], body); e = html.escape; canon = URL + ("muscle/" if zh else "en/muscle/"); og = URL + "media/muscle-og.jpg"
     ld = json.dumps({"@context": "https://schema.org", "@graph": [{"@type": "ScholarlyArticle", "headline": M["title"], "inLanguage": "zh-Hant" if zh else "en", "datePublished": DATE, "dateModified": DATE, "description": M["desc"], "url": canon, "image": og, "author": {"@type": "Organization", "name": "expCEO", "url": "https://github.com/expceo"},
                      "isPartOf": {"@type": "CreativeWorkSeries", "name": "新時代仿生學 / New-era Bionics"}, "keywords": "musculoskeletal simulation, artificial muscle, motor unit recruitment, LLM in the loop, quadruped, MuJoCo, finite element muscle", "license": "https://creativecommons.org/licenses/by/4.0/"}]}, ensure_ascii=False)
-    nav = (f'<nav><a href="#route">路線判斷</a><a href="#llm">大模型在環</a><a href="#compare">對比</a><a href="#limits">限制</a><a href="{pre}">第 14 章</a><a href="{pre}dog/">第 15 章</a><a href="{pre}en/muscle/">English</a></nav>' if zh else
-           f'<nav><a href="#route">Verdict</a><a href="#llm">LLM in the loop</a><a href="#compare">Comparison</a><a href="#limits">Limits</a><a href="{pre}en/">Ch. 14</a><a href="{pre}en/dog/">Ch. 15</a><a href="{pre}muscle/">繁體中文</a></nav>')
+    nav = (f'<nav><a href="#route">路線判斷</a><a href="#llm">大模型在環</a><a href="#damage">學會受傷</a><a href="#compare">對比</a><a href="#limits">限制</a><a href="{pre}">第 14 章</a><a href="{pre}dog/">第 15 章</a><a href="{pre}en/muscle/">English</a></nav>' if zh else
+           f'<nav><a href="#route">Verdict</a><a href="#llm">LLM in the loop</a><a href="#damage">Learning damage</a><a href="#compare">Comparison</a><a href="#limits">Limits</a><a href="{pre}en/">Ch. 14</a><a href="{pre}en/dog/">Ch. 15</a><a href="{pre}muscle/">繁體中文</a></nav>')
     return f"""<!DOCTYPE html>
 <html lang="{'zh-Hant' if zh else 'en'}">
 <head>
@@ -164,9 +188,9 @@ window.ready = 1;
 """
 
 
-SC = [("llm_hybrid", "大模型在環", "LLM in the loop", "混合身體：髖用電機，膝踝用肌肉。Claude 每 0.5 秒模擬時間發一次指令。", "Hybrid body: motors at the hips, muscles at knee and ankle. Claude issues a command every 0.5 s of simulated time."),
-      ("script_muscle", "全肌肉", "All muscle", "同一個場地，44 塊肌肉、1,408 條肌束，由手寫導航程式帶路。", "Same world with 44 muscles and 1,408 fascicles, steered by the hand-written navigator."),
-      ("script_motor", "全電機", "All motor", "同一個場地，16 個電機，由手寫導航程式帶路。", "Same world with 16 motors, steered by the hand-written navigator."),
+SC = [("live_hybrid", "Claude × 混合", "Claude × hybrid", "髖用電機，膝踝用肌肉。Claude 想多久，機器人就照舊目標走多久。", "Motors at the hips, muscles at knee and ankle. The robot keeps walking while Claude thinks."),
+      ("live_muscle", "Claude × 全肌肉", "Claude × all muscle", "44 塊肌肉、1,408 條肌束。左後膝伸肌在 8.7 秒受傷，39.8 秒跌倒。", "44 muscles and 1,408 fascicles. The left-hind knee extensor is injured at 8.7 s; the robot falls at 39.8 s."),
+      ("live_motor", "Claude × 全電機", "Claude × all motor", "16 個電機，沒有肌肉。", "16 motors and no muscle."),
       ("fem_muscle", "一塊肌肉的體積模型", "One muscle, volumetric", "右後腿膝伸肌的一個步態週期，0.1 倍速。", "The right-rear knee extensor over one stride, 0.1× speed.")]
 json.dump(dict(scenes=[dict(file=a, label=b, label_en=c, sub=d, sub_en=f) for a, b, c, d, f in SC]), open(os.path.join(SITE, "data/muscle/index.json"), "w"), ensure_ascii=False)
 for z, p in ((0, "muscle/index.html"), (1, "en/muscle/index.html")):

@@ -1,43 +1,38 @@
-title: A musculoskeletal quadruped with an LLM in the loop, down to the motor unit
-desc: Simulation of an 8 kg musculoskeletal quadruped: 28 muscles, 896 fascicles and 3,360 motor units plus 8 motors. Claude really sits in the loop, reading sensors and issuing a command every 0.5 s of simulated time. The same controller compares all-muscle, all-motor and hybrid bodies, with a verdict on artificial muscle versus motors.
+title: A musculoskeletal quadruped with an LLM in the loop, in a world that does not wait
+desc: Simulation of an 8 kg musculoskeletal quadruped: 28 muscles, 896 fascicles and 3,360 motor units plus 8 motors. Claude really sits in the loop, reading clues, reasoning and setting goals, and every second it thinks is a second the simulation moves on. The same controller compares all-muscle, all-motor and hybrid bodies, with a verdict on artificial muscle versus motors.
 ---
 <p class="meta">Open research notes · New-era Bionics series · Chapter 16 · 23 December 2026</p>
-<h1>A musculoskeletal quadruped with an LLM in the loop, down to the motor unit</h1>
-<p class="lede">A four-legged robot with rotary motors at the hips and artificial muscles at the knees and ankles. Each muscle has 120 motor units that fire in biological order: small slow ones first, large fast ones last. The “brain chip” on top is Claude itself, reading sensor text and deciding the next command. This page records how it finished the course, and answers a technology question: should embodied AI bet on artificial muscle or on motors?</p>
+<h1>A musculoskeletal quadruped with an LLM in the loop, in a world that does not wait</h1>
+<p class="lede">A four-legged robot with rotary motors at the hips and artificial muscles at the knees and ankles. Each muscle has 120 motor units that fire in biological order: small slow ones first, large fast ones last. The “brain chip” on top is Claude itself. It reads clues on signs, works out which station is the real charging dock, and sets goals. However long it thinks, the robot keeps walking towards the previous goal for exactly that long. The page also answers a technology question: should embodied AI bet on artificial muscle or on motors?</p>
 <div id="viewer"></div>
-<p class="meta">Drag to rotate, scroll to zoom, switch scenes below. Brighter fascicles are more active. Top right: firing of the 120 motor units in one muscle. Bottom: the exact text the model saw and what it decided (its notes are in the original Chinese). Muscle bulging is drawn from constant volume for looks; the mechanics uses line fascicles.</p>
+<p class="meta">Drag to rotate, scroll to zoom, switch scenes below. The sign with a green border is the right answer; Claude could not see that. Brighter fascicles are more active. Top right: firing of the 120 motor units in one muscle. Bottom: the exact text the model saw and what it decided (its notes are in the original Chinese). Muscle bulging is drawn from constant volume for looks; the mechanics uses line fascicles.</p>
 <div class="kpis">
-<div class="kpi"><b>3 / 3</b><span>beacons reached with Claude in the loop, in {{t_end}} s, after one muscle lost {{inj_loss}} of its motor units</span></div>
-<div class="kpi"><b>{{lat_med}} s</b><span>median time Claude really took to answer after seeing an observation; the simulation was paused meanwhile</span></div>
-<div class="kpi"><b class="bad">2 / 7</b><span>worlds finished by the motor body when the world does not pause and decisions arrive 1 s late; on time it is 7 / 7</span></div>
-<div class="kpi"><b>24 ms</b><span>of nerve delay tolerated by the all-muscle body; the all-motor body falls at 12 ms</span></div>
+<div class="kpi"><b>2 / 3</b><span>live runs docked correctly: the hybrid and all-motor bodies. The all-muscle body fell after a knee-extensor injury. The reasoning was right in all three</span></div>
+<div class="kpi"><b>{{live_med}} s</b><span>median time Claude really took per decision; the simulation advanced by the same amount</span></div>
+<div class="kpi"><b class="good">{{lag15}}</b><span>worlds finished with decisions 15 s late, when the model only sets goals and a local controller walks</span></div>
+<div class="kpi"><b class="bad">2 / 7</b><span>worlds finished with decisions just 1 s late, when they set speed and turning directly (a different set of worlds)</span></div>
 </div>
+<div class="card"><p><b>Correction.</b> An early draft of this page said the hybrid body was the weakest. That was wrong, because my model was wrong. When a knee bent past about 110°, the path of the knee extensors flipped from the front of the joint to the back, so they folded the knee instead of straightening it, and a body pressed low could never stand up again. With a patellar groove added, the hybrid finishes {{fix_h}} of the same 7 worlds instead of 3, and the all-muscle body {{fix_m}} instead of 5. Every muscle number below was rerun on the corrected model.</p></div>
 
-<h2 id="route">Verdict: build on motors now, and treat muscle as a research bet with stop conditions</h2>
-<p>This simulation does not support “artificial muscle is the more promising route today”. It supports a narrower claim: <strong>if a material can match biological muscle, muscle really is better than a motor at two things</strong>, tolerating delay and absorbing landings. What stands in the way is efficiency, lifetime and speed, all on the material side.</p>
-<div class="tw"><table><thead><tr><th>Question</th><th>Winner</th><th>Measured here</th></tr></thead><tbody>
-<tr><td>Finishing the course with a random injury</td><td>motor</td><td>motor 7/7, all muscle 5/7, hybrid 3/7 (the motor body has no muscle to injure)</td></tr>
-<tr><td>50 N side push</td><td>motor</td><td>motor 4/4, hybrid 3/4, all muscle 2/4</td></tr>
-<tr><td>Following a 0.6 m/s command</td><td>motor</td><td>motor 0.61, all muscle 0.42, hybrid fell</td></tr>
-<tr><td>Control delay</td><td>muscle</td><td>all muscle steady at 24 ms, motor falls at 12 ms</td></tr>
-<tr><td>Shock from a 10 cm drop</td><td>muscle</td><td>6 g versus 25 g</td></tr>
-<tr><td>Energy for walking</td><td>depends on efficiency</td><td>artificial muscle breaks even with these motors at about {{breakeven}}% total efficiency</td></tr>
-</tbody></table></div>
+<h2 id="route">Verdict: motors for the main platform now, in an architecture that leaves room for muscle at the knee and ankle</h2>
+<p>With the model corrected, the hybrid body is as steady as the motor body and keeps muscle’s soft landings. “Motors near the body, muscles further out” is therefore a direction worth following. But the muscle here has <strong>biological parameters</strong>, and nobody sells that. The artificial muscles available today are still held back by efficiency, lifetime and speed.</p>
+{{route}}
 <p>So I recommend three things:</p>
 <ul>
-<li><b>Use motors for the main platform.</b> Control and supply chain are mature, and they were the steadiest here.</li>
-<li><b>Bet only on electrostatic muscle (HASEL, dielectric elastomer), and start with one ankle or knee on a test bench instead of a whole robot.</b> Thermally driven coiled nylon and shape-memory alloy do not work out for walking; the numbers are below.</li>
-<li><b>The layer that accumulates value is the one in between.</b> The same descending commands and the same “spinal cord” ran on all three bodies, so changing the actuator does not mean redoing the brain.</li>
+<li><b>Use motors for the main platform now.</b> Control and supply chain are mature, and motors follow speed commands best.</li>
+<li><b>Design the body and the control interface for a hybrid.</b> Keep motors at the hips and make knees and ankles swappable actuator modules, so a material that passes the bar can go in without redoing the brain or the spinal cord.</li>
+<li><b>Bet only on electrostatic muscle (HASEL, dielectric elastomer), and start with one knee or ankle on a test bench instead of a whole robot.</b> Thermally driven coiled nylon and shape-memory alloy do not work out for walking; the numbers are below.</li>
 </ul>
 <p>Stop conditions for the bench, taken from this simulation: more than 30% efficiency from electrical input to mechanical work; contraction time within 2× of biological muscle (about 40–90 ms; the limit in simulation lies between 3× and 5×); at least half of biological force per area; 15–20% stroke; more than a million cycles. At a 2.4 Hz stride, a million cycles is only 116 hours of walking. If two of the five stay out of reach, stop.</p>
-<p class="card">One result went against intuition: the hybrid body was the weakest. I expected “motors near the body, muscles further out” to be the best compromise. In this version, losing half a knee extensor makes it fall, and it cannot do 0.6 m/s. My guess is that the fast motors and slow muscles on one leg are poorly coordinated, but I have not tested that. It is not evidence against the hybrid route, but the hybrid can no longer be taken as the ready answer.</p>
+<p>The hybrid does not save power yet. At the 0.4 m/s command its hip motors alone draw {{hyb_mot}} W, against {{elec}} W for the whole all-motor body. I suspect the two muscles that cross the hip, which pull against the hip motors, but I have not isolated that.</p>
 
 <h2 id="design">How fine the body goes</h2>
 <div class="layers">
-<div class="layer" style="--c:#ffd166"><b>LLM</b><p>Claude. Input is text: beacon bearing, 11 range rays, attitude, foot slip, and drive, tension and wanted tension for every muscle. Output is speed, turning, foot lift, co-contraction, and optional extra drive to any single muscle.</p><span class="hz">2 Hz (simulated)</span></div>
-<div class="layer" style="--c:#38d6e8"><b>Spinal cord</b><p>Gait rhythm, ground-force distribution, swing legs, sharing torque among muscles that can only pull, plus stretch and tension reflexes. Designed by hand, not learned.</p><span class="hz">500 Hz</span></div>
+<div class="layer" style="--c:#ffd166"><b>LLM</b><p>Claude. Input is text: the map, the signs read so far, the radio, a dead-reckoned position, and which muscles fail to reach their wanted tension. Output is goals: which stations to visit in which order, and where to dock.</p><span class="hz">every few seconds</span></div>
+<div class="layer" style="--c:#7dd87d"><b>Local navigation</b><p>A small hand-written controller. It uses only noisy range rays and drifting odometry, steers around pillars towards the goal, and outputs speed and turning. Without a new instruction it keeps going to the old goal.</p><span class="hz">10 Hz</span></div>
+<div class="layer" style="--c:#38d6e8"><b>Spinal cord</b><p>Gait rhythm, ground-force distribution, swing legs, sharing torque among muscles that can only pull, plus stretch and tension reflexes, and learning from tension feedback which muscle is damaged. Designed by hand, not learned.</p><span class="hz">500 Hz</span></div>
 <div class="layer" style="--c:#ff7a59"><b>Motor units</b><p>120 per muscle. Drive passes an 8 ms conduction delay, recruits units by the size principle and produces individual action potentials. Each one triggers a twitch; twitches sum to force and fatigue with use.</p><span class="hz">2 kHz</span></div>
-<div class="layer" style="--c:#e0435a"><b>Fascicles</b><p>32 per muscle, each with its own attachment points, length and series tendon, following force–length and force–velocity curves. Knee extensors really wrap around the femoral condyle.</p><span class="hz">2 kHz</span></div>
+<div class="layer" style="--c:#e0435a"><b>Fascicles</b><p>32 per muscle, each with its own attachment points, length and series tendon, following force–length and force–velocity curves. Knee extensors pass through a patellar groove and then wrap around the femoral condyle.</p><span class="hz">2 kHz</span></div>
 <div class="layer" style="--c:#8892a0"><b>Bone and contact</b><p>Four legs with four joints each; rigid-body collision and friction computed by MuJoCo.</p><span class="hz">2 kHz</span></div>
 </div>
 <p>Three bodies share the skeleton and the spinal cord: all muscle (44 muscles, 1,408 fascicles, 5,280 motor units, 7.2 kg), all motor (16 motors, 8.3 kg) and hybrid (8 motors plus 28 muscles, 8.1 kg).</p>
@@ -46,26 +41,23 @@ desc: Simulation of an 8 kg musculoskeletal quadruped: 28 muscles, 896 fascicles
 {{fem}}
 <p>The two curves have almost the same shape (correlation {{fem_corr}}), but the line model <strong>overestimates peak force by about {{fem_diff}}%</strong> and mean force by about {{fem_mean}}%. A shortening muscle bulges, and part of its force goes into pushing itself apart. The full-body simulation does not subtract this, so the muscle bodies are slightly too strong.</p>
 
-<h2 id="llm">The LLM in the loop: what it saw and did</h2>
-<p>The world is generated from a seed that I (Claude) could not see. It holds three beacons in order, five pillars, a 2 cm bar, an invisible slippery patch, one side push, and a moment when some muscle suddenly loses most of its motor units. The last three can only be inferred from sensors. These are four of the notes I wrote at the time, translated.</p>
-{{log}}
-<h3>Checked against the hidden truth</h3>
-<ul>
-<li><b>Injury: correct.</b> At {{inj_t}} s the left-hind soleus (RL.SOL) lost {{inj_loss}} of its motor units. At 9.1 s I named that muscle, because it wanted 51 N and got 35 N while its drive had already risen by itself.</li>
-<li><b>My compensation did nothing useful.</b> I added drive to that muscle and to the gastrocnemius beside it. Replaying the run without those two terms still succeeds, in {{nodrive_t}} s with a peak tilt of {{nodrive_roll}}° (originally {{drive_roll}}°). The automatic sharing in the spinal layer did the rescue.</li>
-<li><b>Side push: correct.</b> At {{push_t}} s it was pushed with {{push_f}} N. I inferred it from the roll spike and sideways speed, but by then the body had already recovered.</li>
-<li><b>Slippery patch: never touched.</b> The route went around its edge, so this hazard was not tested.</li>
-</ul>
-<h3>The honest accounts</h3>
-<ul>
-<li><b>The simulation waited for me.</b> Of {{n_dec}} decisions, {{n_see}} were answered after seeing a new observation, taking a median of {{lat_med}} s and at most {{lat_max}} s. The other {{n_blind}} were sent in the same turn as the previous one, without seeing the observation in between. Real feedback was therefore about 1 Hz, not the nominal 2 Hz.</li>
-<li><b>There was one run.</b> One success shows that the loop works. It says nothing about a success rate.</li>
-<li><b>I wrote the world generator.</b> I knew which kinds of surprise could come, but not where, when or to which muscle.</li>
-</ul>
-<h3>If the world does not wait</h3>
-<p>I wrote a simple navigator and made its decisions take effect late while the world kept moving.</p>
-{{script}}
-<p>At 1 s late, only 2 of 7 worlds are finished; at 2 s or more, none. This navigator does not predict its own delay, so a real LLM could do somewhat better. Even so, a model that takes {{lat_med}} s should not output turning rates. <strong>It should output goals that stay valid for several seconds</strong>, such as “pass the pillar on its right, then go to the third beacon”, carried out by a small on-board model at 10 Hz or more. That is also a sensible split between two models: the large slow one thinks, the small fast one walks.</p>
+<h2 id="llm">The LLM in the loop: the world moves while it thinks</h2>
+<p>There are six stations and only one is the charging dock. The robot may dock once. Each sign can be read only within 0.8 m and carries one clue, and <strong>exactly one sign lies</strong>. At first the rule is “the sign with the most lamps lies”. Midway a radio message corrects it to “the sign with the fewest lamps lies”, which changes the right answer. There is also one side push, and in the muscle bodies one muscle suddenly loses most of its motor units. Worlds come from a random seed; I (Claude) could not see the seed or the answer.</p>
+<p>Timing is simple: however many seconds pass between my receiving an observation and sending a command, the simulation moves on by that many seconds. Time spent computing the simulation itself is not counted.</p>
+{{live}}
+<h3>The hybrid run, in the notes I wrote at the time (translated)</h3>
+{{livelog}}
+<p>Four signs were enough to settle the answer in this run, saving two visits. In the all-muscle run the reasoning before the fall was also right: I had narrowed it to A, D and F and was walking to D, which was the dock.</p>
+<h3>Why slowness stops being dangerous</h3>
+{{lag}}
+<p>A goal does not go stale within seconds, so slow thinking costs time instead of causing falls. In the earlier version, where decisions set speed and turning directly, 1 s of lateness left 2/7 and 2 s left none. <strong>That is the split between two models: the large slow one thinks, the small fast one walks.</strong></p>
+<h3>Is an LLM really needed here?</h3>
+<p>Not necessarily. The “rule solver” in the table is a program I wrote knowing the kind of puzzle, and it gets every answer right too. But it knows only the rules I put in: when nobody has programmed “the rule may change”, it finishes {{noradio}} worlds. The LLM’s value is understanding a correction that nobody prepared for, not beating a dedicated program at this puzzle. I designed this comparison, so its outcome was expected.</p>
+
+<h2 id="damage">Letting the spinal cord learn which muscle is broken</h2>
+<p>The all-muscle run fell because the left-hind knee extensor had lost 74% of its motor units while the controller still treated it as healthy. I added a very small learning rule. Each muscle compares the tension it wanted with the tension it got, then checks against the same muscle in the other three legs. If it keeps falling short, its available force is marked down and the sharing layer turns to other muscles. It uses only tension signals the robot already has, and needs no notice of when the damage happened.</p>
+{{adapt}}
+{{adapt_text}}
 
 <h2 id="compare">Comparing the three bodies</h2>
 <p>They use the same spinal controller, each with its own searched gains. The motor body had a larger search budget and the muscle bodies got manual controller changes along the way, so small gaps should not be over-read.</p>
@@ -78,7 +70,7 @@ desc: Simulation of an 8 kg musculoskeletal quadruped: 28 muscles, 896 fascicles
 {{drop}}
 <h3>Injury</h3>
 {{injury}}
-<p>Either of two partner muscles (SOL and GAS back each other up) can be lost and the robot still walks. The knee extensor VAS has almost no substitute and is the closest thing to a single point of failure. “Many muscles, so damage doesn’t matter” holds only at joints that have redundancy. The motor body still limps along with one knee motor completely dead, its trunk about 5 cm lower and tilting up to 13°. So “distributed, therefore more damage-tolerant” did not hold in this test.</p>
+<p>With the model corrected, all three bodies keep walking in this slow straight-line test after losing any single muscle or one joint’s motor, so the test does not separate them. Differences appear only when the robot turns and is pushed as well; see “Letting the spinal cord learn” above.</p>
 <h3>Energy</h3>
 {{energy}}
 <p>The muscle column is a metabolic model of biological muscle. It works out at about {{eta_sim}}% efficiency, which is optimistic, and it is not the electricity bill of any artificial muscle. Asking the question backwards is more reliable. At the 0.4 m/s command, fascicles in the all-muscle body do {{mech}} W of positive work, while the all-motor body draws {{elec}} W, so artificial muscle breaks even at <b>{{breakeven}}%</b> total efficiency. Published coiled-nylon muscles reach 0.5–2%, which would need about {{tcp_w}} W or more for this walk; shape-memory alloy is below 10%, or about {{sma_w}} W or more. Electrostatic muscle has a chance: in one experiment a HASEL leg squatted on 1.2% of the energy of an electromagnetic leg, because electrostatic muscle uses almost no power while holding still.</p>
@@ -86,12 +78,15 @@ desc: Simulation of an 8 kg musculoskeletal quadruped: 28 muscles, 896 fascicles
 {{map}}
 <p>The threshold is clear. With half of biological strength and contraction no more than 3× slower (about 54–135 ms), it can walk slowly. At a third of the strength, or at 5× slower, it cannot, and extra strength does not make up for slowness. Thermally driven muscles are generally slower than that.</p>
 {{strain}}
-<p>Walking needs 6–22% fascicle stroke. HASEL-type devices contract by about 7% today, so they need levers to gain stroke, at the cost of force.</p>
+<p>Walking needs {{strain_rng}} fascicle stroke. HASEL-type devices contract by about 7% today, so they need levers to gain stroke, at the cost of force.</p>
 
 <h2 id="limits">Limits</h2>
 <ul>
 <li><b>Everything is simulated.</b> There is no hardware. The “muscle” has biological parameters; it is not an artificial muscle that anyone has built.</li>
-<li><b>Sensing is ideal.</b> Attitude, speed and tension come straight from the simulation state, without noise.</li>
+<li><b>Sensing for the spinal layer is ideal.</b> Attitude, speed and tension come straight from the simulation state. Only the local navigator’s range rays and odometry carry noise.</li>
+<li><b>The LLM did three runs, one per body, each in a different world.</b> That shows the loop works. It gives no success rate and cannot be used to compare the bodies.</li>
+<li><b>I set the puzzle.</b> I knew the kinds of clue, but not the contents or the answer.</li>
+<li><b>Past about 105° of knee flexion the gastrocnemius path is still inaccurate</b> and its moment arm changes sign. Normal walking rarely reaches that angle; falls do.</li>
 <li><b>Samples are small.</b> Two to seven runs per cell. A gap between 4/4 and 3/4 is not a finding.</li>
 <li><b>Not modelled:</b> weight of high-voltage supplies, heat removal, material ageing, and muscles pressing on each other.</li>
 <li><b>The volumetric model covers one muscle.</b> It is more compressible than real muscle, a numerical compromise.</li>
@@ -103,11 +98,13 @@ desc: Simulation of an 8 kg musculoskeletal quadruped: 28 muscles, 896 fascicles
 <li>Motor-unit recruitment: Fuglevand, Winter &amp; Patla, 1993. Tendon and fascicle curves: Millard et al., 2013 (simplified).</li>
 </ul>
 <h2 id="reproduce">Reproduce</h2>
-<p>The code is in <a href="https://github.com/asymmachine/tangle-body/tree/main/research/bionics/sim/muscle"><code>research/bionics/sim/muscle/</code></a> and runs on an ordinary CPU. All {{n_dec}} observations, commands and response times are in <code>runs/llm/run.json</code>.</p>
+<p>The code is in <a href="https://github.com/asymmachine/tangle-body/tree/main/research/bionics/sim/muscle"><code>research/bionics/sim/muscle/</code></a> and runs on an ordinary CPU. Observations, commands and response times of the three live runs are in <code>runs/live_*/run.json</code>. An earlier run in which the simulation paused for me is in <code>runs/llm/</code>; it used the uncorrected model and is kept only as history.</p>
 <pre>pip install mujoco numpy scipy numba
 cd research/bionics/sim/muscle
-python mission.py serve --out RUN --seed-file SEED &amp;     # stays up; the simulation pauses between commands
-python mission.py send --out RUN '{"gait":"trot","vx":0.35}'   # send a command, print the new observation
-python compare.py push energy delay injury drop map
+python depot.py serve --out RUN --seed-file SEED &amp;          # stays up; the seconds between commands are simulated
+python depot.py send --out RUN '{"queue":["C","A"]}'          # send a command, print the new observation
+python depot.py again                                         # replay the three live runs
+python depot.py base motor                                    # control: rule solver × decision lag
+python compare.py push energy delay injury drop map adapt
 python replay.py script muscle hybrid motor
 python fem_walk.py OUT_DIR --mus RR.VAS</pre>

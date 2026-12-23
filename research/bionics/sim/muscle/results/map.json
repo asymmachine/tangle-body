@@ -11,12 +11,12 @@
 "vx": 0.3,
 "fell": null,
 "mass": 7.23,
-"speed": -0.009066024633405168,
-"P_metabolic": 55.959941926634706,
+"speed": -0.013211739080931659,
+"P_metabolic": 66.38653162412794,
 "P_motor": 0.0,
-"P_mech_muscle": 7.409669096111341,
+"P_mech_muscle": 8.986967156076483,
 "P_mech_motor": 0.0,
-"hold_Nm": 24.556573697691533
+"hold_Nm": 45.45726882574945
 },
 {
 "kind": "muscle",
@@ -30,12 +30,12 @@
 "vx": 0.3,
 "fell": null,
 "mass": 7.23,
-"speed": -0.005298095678293183,
-"P_metabolic": 55.821968608651815,
+"speed": -0.008296085415751676,
+"P_metabolic": 66.82850346048879,
 "P_motor": 0.0,
-"P_mech_muscle": 7.016798153393673,
+"P_mech_muscle": 9.151614190315623,
 "P_mech_motor": 0.0,
-"hold_Nm": 24.65491901221101
+"hold_Nm": 45.19192746286855
 },
 {
 "kind": "muscle",
@@ -47,159 +47,7 @@
 "T": 0.5
 },
 "vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.25834267098229485,
-"P_metabolic": 66.7109119870878,
-"P_motor": 0.0,
-"P_mech_muscle": 13.458013722102631,
-"P_mech_motor": 0.0,
-"hold_Nm": 39.0988775601676
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 0.25,
-"T": 0.5
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": -0.005055913049427742,
-"P_metabolic": 56.42955569943434,
-"P_motor": 0.0,
-"P_mech_muscle": 6.963787162338856,
-"P_mech_motor": 0.0,
-"hold_Nm": 24.902984534438893
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 0.25,
-"T": 1.0
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": -0.010107087313326163,
-"P_metabolic": 55.79853293106772,
-"P_motor": 0.0,
-"P_mech_muscle": 6.644150354355943,
-"P_mech_motor": 0.0,
-"hold_Nm": 25.706662059072453
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 0.25,
-"T": 1.0
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": -0.007802837677513379,
-"P_metabolic": 56.38450066431735,
-"P_motor": 0.0,
-"P_mech_muscle": 6.507827486338123,
-"P_mech_motor": 0.0,
-"hold_Nm": 25.814886109588937
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 0.25,
-"T": 1.5
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.01995420086140373,
-"P_metabolic": 57.07825872779523,
-"P_motor": 0.0,
-"P_mech_muscle": 5.585892265215371,
-"P_mech_motor": 0.0,
-"hold_Nm": 26.70999826875166
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 0.25,
-"T": 1.5
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.03790180465417502,
-"P_metabolic": 55.33890832983754,
-"P_motor": 0.0,
-"P_mech_muscle": 5.745552881254051,
-"P_mech_motor": 0.0,
-"hold_Nm": 26.36782901731218
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 0.25,
-"T": 2.0
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": -0.000635931803892688,
-"P_metabolic": 59.20301743687872,
-"P_motor": 0.0,
-"P_mech_muscle": 5.597141651871963,
-"P_mech_motor": 0.0,
-"hold_Nm": 28.219698958389586
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 0.25,
-"T": 2.0
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": -0.0038781967842144546,
-"P_metabolic": 56.47335042302269,
-"P_motor": 0.0,
-"P_mech_muscle": 5.385607966453133,
-"P_mech_motor": 0.0,
-"hold_Nm": 26.062768005368394
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 0.25,
-"T": 3.0
-},
-"vx": 0.3,
-"fell": 1.674499999999871,
+"fell": 3.9765000000004953,
 "mass": 7.23
 },
 {
@@ -209,10 +57,10 @@
 },
 "tech": {
 "sigma": 0.25,
-"T": 3.0
+"T": 0.5
 },
 "vx": 0.3,
-"fell": 1.5429999999998856,
+"fell": 2.6870000000000647,
 "mass": 7.23
 },
 {
@@ -221,87 +69,11 @@
 "seed": 0
 },
 "tech": {
-"sigma": 0.35,
-"T": 0.25
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.026051059603586543,
-"P_metabolic": 52.52970940961073,
-"P_motor": 0.0,
-"P_mech_muscle": 7.959972759663706,
-"P_mech_motor": 0.0,
-"hold_Nm": 30.567606975564697
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 0.35,
-"T": 0.25
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": -0.0028897823428748522,
-"P_metabolic": 55.530160993291396,
-"P_motor": 0.0,
-"P_mech_muscle": 8.049524088452308,
-"P_mech_motor": 0.0,
-"hold_Nm": 31.82519792068552
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 0.35,
-"T": 0.5
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.2810111939253532,
-"P_metabolic": 66.11545202701639,
-"P_motor": 0.0,
-"P_mech_muscle": 21.348264184068338,
-"P_mech_motor": 0.0,
-"hold_Nm": 52.602148582934014
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 0.35,
-"T": 0.5
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.2813434920975606,
-"P_metabolic": 68.11727365723662,
-"P_motor": 0.0,
-"P_mech_muscle": 21.474226155878547,
-"P_mech_motor": 0.0,
-"hold_Nm": 54.651978209822474
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 0.35,
+"sigma": 0.25,
 "T": 1.0
 },
 "vx": 0.3,
-"fell": 2.616000000000041,
+"fell": 1.7824999999998592,
 "mass": 7.23
 },
 {
@@ -310,43 +82,11 @@
 "seed": 1
 },
 "tech": {
-"sigma": 0.35,
+"sigma": 0.25,
 "T": 1.0
 },
 "vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.3364489799827027,
-"P_metabolic": 72.99183347380713,
-"P_motor": 0.0,
-"P_mech_muscle": 20.89443474731324,
-"P_mech_motor": 0.0,
-"hold_Nm": 64.2807977366578
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 0.35,
-"T": 1.5
-},
-"vx": 0.3,
-"fell": 2.4234999999999767,
-"mass": 7.23
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 0.35,
-"T": 1.5
-},
-"vx": 0.3,
-"fell": 2.4529999999999865,
+"fell": 2.697500000000068,
 "mass": 7.23
 },
 {
@@ -355,43 +95,11 @@
 "seed": 0
 },
 "tech": {
-"sigma": 0.35,
-"T": 2.0
+"sigma": 0.25,
+"T": 1.5
 },
 "vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.348434567500831,
-"P_metabolic": 68.39792346662907,
-"P_motor": 0.0,
-"P_mech_muscle": 18.54580077892116,
-"P_mech_motor": 0.0,
-"hold_Nm": 59.23330998110031
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 0.35,
-"T": 2.0
-},
-"vx": 0.3,
-"fell": 3.209000000000239,
-"mass": 7.23
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 0.35,
-"T": 3.0
-},
-"vx": 0.3,
-"fell": 1.4509999999998957,
+"fell": 2.106499999999871,
 "mass": 7.23
 },
 {
@@ -400,11 +108,11 @@
 "seed": 1
 },
 "tech": {
-"sigma": 0.35,
-"T": 3.0
+"sigma": 0.25,
+"T": 1.5
 },
 "vx": 0.3,
-"fell": 1.8594999999998507,
+"fell": 1.8719999999998493,
 "mass": 7.23
 },
 {
@@ -413,429 +121,11 @@
 "seed": 0
 },
 "tech": {
-"sigma": 0.5,
-"T": 0.25
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.3193967047507934,
-"P_metabolic": 60.6380389038586,
-"P_motor": 0.0,
-"P_mech_muscle": 24.40439805481873,
-"P_mech_motor": 0.0,
-"hold_Nm": 56.70119176385925
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 0.5,
-"T": 0.25
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.3175625995566225,
-"P_metabolic": 62.34241836283635,
-"P_motor": 0.0,
-"P_mech_muscle": 25.079296800505592,
-"P_mech_motor": 0.0,
-"hold_Nm": 57.80796879356852
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 0.5,
-"T": 0.5
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.30294091388588157,
-"P_metabolic": 65.06783842720347,
-"P_motor": 0.0,
-"P_mech_muscle": 25.7167041360546,
-"P_mech_motor": 0.0,
-"hold_Nm": 62.13474711835394
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 0.5,
-"T": 0.5
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.31590130232499325,
-"P_metabolic": 67.57051557551601,
-"P_motor": 0.0,
-"P_mech_muscle": 26.796590240520857,
-"P_mech_motor": 0.0,
-"hold_Nm": 63.78938481794519
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 0.5,
-"T": 1.0
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.32136973557961585,
-"P_metabolic": 56.52955947457633,
-"P_motor": 0.0,
-"P_mech_muscle": 21.525703850719616,
-"P_mech_motor": 0.0,
-"hold_Nm": 58.29167087220912
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 0.5,
-"T": 1.0
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.31391188432942607,
-"P_metabolic": 56.32319205348174,
-"P_motor": 0.0,
-"P_mech_muscle": 21.379618034660307,
-"P_mech_motor": 0.0,
-"hold_Nm": 57.98211107372773
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 0.5,
-"T": 1.5
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.32214831563929724,
-"P_metabolic": 66.01245714163908,
-"P_motor": 0.0,
-"P_mech_muscle": 24.635543322441016,
-"P_mech_motor": 0.0,
-"hold_Nm": 69.4234214510805
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 0.5,
-"T": 1.5
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.30800878680570465,
-"P_metabolic": 64.51787564137587,
-"P_motor": 0.0,
-"P_mech_muscle": 24.331825167665535,
-"P_mech_motor": 0.0,
-"hold_Nm": 67.48467383011936
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 0.5,
+"sigma": 0.25,
 "T": 2.0
 },
 "vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.2786507943067085,
-"P_metabolic": 63.5009486429946,
-"P_motor": 0.0,
-"P_mech_muscle": 22.423531014037327,
-"P_mech_motor": 0.0,
-"hold_Nm": 72.14830323256413
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 0.5,
-"T": 2.0
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.32992225965255473,
-"P_metabolic": 61.59819210797055,
-"P_motor": 0.0,
-"P_mech_muscle": 22.51027860383661,
-"P_mech_motor": 0.0,
-"hold_Nm": 67.34783660958715
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 0.5,
-"T": 3.0
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.26061922402512544,
-"P_metabolic": 69.60457241368282,
-"P_motor": 0.0,
-"P_mech_muscle": 25.15852757304311,
-"P_mech_motor": 0.0,
-"hold_Nm": 77.61065871317115
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 0.5,
-"T": 3.0
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.2562066300877691,
-"P_metabolic": 73.41747966890732,
-"P_motor": 0.0,
-"P_mech_muscle": 26.956030981591123,
-"P_mech_motor": 0.0,
-"hold_Nm": 80.12709599489054
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 0.75,
-"T": 0.25
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.28618902019717746,
-"P_metabolic": 46.06972276373688,
-"P_motor": 0.0,
-"P_mech_muscle": 20.708931016858152,
-"P_mech_motor": 0.0,
-"hold_Nm": 61.30226813876257
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 0.75,
-"T": 0.25
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.2858056103999393,
-"P_metabolic": 46.53820563219538,
-"P_motor": 0.0,
-"P_mech_muscle": 20.889607095711753,
-"P_mech_motor": 0.0,
-"hold_Nm": 61.67865714135224
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 0.75,
-"T": 0.5
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.3159468599051362,
-"P_metabolic": 59.09328818517243,
-"P_motor": 0.0,
-"P_mech_muscle": 28.436121000562125,
-"P_mech_motor": 0.0,
-"hold_Nm": 68.09370339707552
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 0.75,
-"T": 0.5
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.31505419300865417,
-"P_metabolic": 59.929064071727105,
-"P_motor": 0.0,
-"P_mech_muscle": 28.744566900264207,
-"P_mech_motor": 0.0,
-"hold_Nm": 68.92395534634171
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 0.75,
-"T": 1.0
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.30283545727235295,
-"P_metabolic": 42.460773484802495,
-"P_motor": 0.0,
-"P_mech_muscle": 18.54713409953426,
-"P_mech_motor": 0.0,
-"hold_Nm": 61.08231909732502
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 0.75,
-"T": 1.0
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.2977709560150309,
-"P_metabolic": 45.851539165699535,
-"P_motor": 0.0,
-"P_mech_muscle": 20.345237411682277,
-"P_mech_motor": 0.0,
-"hold_Nm": 63.37581890016753
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 0.75,
-"T": 1.5
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.293639181490379,
-"P_metabolic": 49.083809182451986,
-"P_motor": 0.0,
-"P_mech_muscle": 21.709767614447077,
-"P_mech_motor": 0.0,
-"hold_Nm": 68.86861791419463
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 0.75,
-"T": 1.5
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.30804815343250364,
-"P_metabolic": 53.56534359718086,
-"P_motor": 0.0,
-"P_mech_muscle": 24.14894421556462,
-"P_mech_motor": 0.0,
-"hold_Nm": 71.71958728077828
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 0.75,
-"T": 2.0
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.3093864700370647,
-"P_metabolic": 54.25741587371568,
-"P_motor": 0.0,
-"P_mech_muscle": 24.244744680367326,
-"P_mech_motor": 0.0,
-"hold_Nm": 74.52114303328501
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 0.75,
-"T": 2.0
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.26939769420887905,
-"P_metabolic": 53.348321271438365,
-"P_motor": 0.0,
-"P_mech_muscle": 23.70869896455741,
-"P_mech_motor": 0.0,
-"hold_Nm": 73.74505449167746
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 0.75,
-"T": 3.0
-},
-"vx": 0.3,
-"fell": 2.5965000000000344,
+"fell": 2.1769999999998944,
 "mass": 7.23
 },
 {
@@ -844,208 +134,12 @@
 "seed": 1
 },
 "tech": {
-"sigma": 0.75,
-"T": 3.0
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.25785369033434047,
-"P_metabolic": 65.03113231816583,
-"P_motor": 0.0,
-"P_mech_muscle": 29.28995784233505,
-"P_mech_motor": 0.0,
-"hold_Nm": 86.98041738971757
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 1.0,
-"T": 0.25
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.281307401910137,
-"P_metabolic": 41.961004211213265,
-"P_motor": 0.0,
-"P_mech_muscle": 20.469605674190458,
-"P_mech_motor": 0.0,
-"hold_Nm": 69.09961595873216
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 1.0,
-"T": 0.25
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.28043742603032823,
-"P_metabolic": 41.55092552823342,
-"P_motor": 0.0,
-"P_mech_muscle": 20.157178761540525,
-"P_mech_motor": 0.0,
-"hold_Nm": 68.80268100395467
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 1.0,
-"T": 0.5
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.2892387685778679,
-"P_metabolic": 46.645312714789746,
-"P_motor": 0.0,
-"P_mech_muscle": 23.27169255677854,
-"P_mech_motor": 0.0,
-"hold_Nm": 73.52279077511801
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 1.0,
-"T": 0.5
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.29355060302548147,
-"P_metabolic": 46.657025685892734,
-"P_motor": 0.0,
-"P_mech_muscle": 23.24213108247689,
-"P_mech_motor": 0.0,
-"hold_Nm": 73.32807735485504
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 1.0,
-"T": 1.0
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.2942073943105185,
-"P_metabolic": 38.055926891077036,
-"P_motor": 0.0,
-"P_mech_muscle": 17.913878818102898,
-"P_mech_motor": 0.0,
-"hold_Nm": 68.81657351845998
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 1.0,
-"T": 1.0
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.28781381149998275,
-"P_metabolic": 38.397166320792934,
-"P_motor": 0.0,
-"P_mech_muscle": 18.097418925893507,
-"P_mech_motor": 0.0,
-"hold_Nm": 68.88960777973622
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 1.0,
-"T": 1.5
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.2891287883604622,
-"P_metabolic": 36.327131963209965,
-"P_motor": 0.0,
-"P_mech_muscle": 16.24381667562267,
-"P_mech_motor": 0.0,
-"hold_Nm": 71.31889935601757
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 1.0,
-"T": 1.5
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.27660841986821944,
-"P_metabolic": 41.19113265008854,
-"P_motor": 0.0,
-"P_mech_muscle": 19.223505110583677,
-"P_mech_motor": 0.0,
-"hold_Nm": 74.59496284863341
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 1.0,
+"sigma": 0.25,
 "T": 2.0
 },
 "vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.30182448963529823,
-"P_metabolic": 43.827750182046096,
-"P_motor": 0.0,
-"P_mech_muscle": 20.792412437167027,
-"P_mech_motor": 0.0,
-"hold_Nm": 77.476432655724
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 1.0,
-"T": 2.0
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.2820067577144489,
-"P_metabolic": 44.172497145657445,
-"P_motor": 0.0,
-"P_mech_muscle": 20.94884677766801,
-"P_mech_motor": 0.0,
-"hold_Nm": 77.86569851713581
+"fell": 2.0489999999998516,
+"mass": 7.23
 },
 {
 "kind": "muscle",
@@ -1053,18 +147,18 @@
 "seed": 0
 },
 "tech": {
-"sigma": 1.0,
+"sigma": 0.25,
 "T": 3.0
 },
 "vx": 0.3,
 "fell": null,
 "mass": 7.23,
-"speed": 0.25414786203104606,
-"P_metabolic": 64.70641945888957,
+"speed": 0.02141266473858186,
+"P_metabolic": 68.44851506493221,
 "P_motor": 0.0,
-"P_mech_muscle": 32.91008518193513,
+"P_mech_muscle": 5.728291836427017,
 "P_mech_motor": 0.0,
-"hold_Nm": 97.2567654324069
+"hold_Nm": 51.96015092996865
 },
 {
 "kind": "muscle",
@@ -1072,246 +166,18 @@
 "seed": 1
 },
 "tech": {
-"sigma": 1.0,
+"sigma": 0.25,
 "T": 3.0
 },
 "vx": 0.3,
 "fell": null,
 "mass": 7.23,
-"speed": 0.2906586013268387,
-"P_metabolic": 54.916505776521134,
+"speed": -0.006264549484909003,
+"P_metabolic": 67.86030942332819,
 "P_motor": 0.0,
-"P_mech_muscle": 27.170736530359125,
+"P_mech_muscle": 6.04809498289975,
 "P_mech_motor": 0.0,
-"hold_Nm": 87.92664042799231
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 1.5,
-"T": 0.25
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.2399771915121427,
-"P_metabolic": 36.76235090122015,
-"P_motor": 0.0,
-"P_mech_muscle": 18.740823643365655,
-"P_mech_motor": 0.0,
-"hold_Nm": 91.09776014838911
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 1.5,
-"T": 0.25
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.2397356415347122,
-"P_metabolic": 37.12654535540878,
-"P_motor": 0.0,
-"P_mech_muscle": 18.92599801775285,
-"P_mech_motor": 0.0,
-"hold_Nm": 91.29461109708399
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 1.5,
-"T": 0.5
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.24049522535105594,
-"P_metabolic": 35.494315855943896,
-"P_motor": 0.0,
-"P_mech_muscle": 17.878873745481734,
-"P_mech_motor": 0.0,
-"hold_Nm": 90.33384821804034
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 1.5,
-"T": 0.5
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.24009679554736443,
-"P_metabolic": 35.85566531940192,
-"P_motor": 0.0,
-"P_mech_muscle": 18.0761898521516,
-"P_mech_motor": 0.0,
-"hold_Nm": 90.4377413562874
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 1.5,
-"T": 1.0
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.2399007625612008,
-"P_metabolic": 33.8231497124704,
-"P_motor": 0.0,
-"P_mech_muscle": 16.649903129661183,
-"P_mech_motor": 0.0,
-"hold_Nm": 89.93486493121505
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 1.5,
-"T": 1.0
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.2389696064390229,
-"P_metabolic": 33.81697739707909,
-"P_motor": 0.0,
-"P_mech_muscle": 16.539579129302552,
-"P_mech_motor": 0.0,
-"hold_Nm": 90.48433892137423
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 1.5,
-"T": 1.5
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.23314661913497756,
-"P_metabolic": 32.95973685133277,
-"P_motor": 0.0,
-"P_mech_muscle": 15.897694917090117,
-"P_mech_motor": 0.0,
-"hold_Nm": 90.71650801266931
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 1.5,
-"T": 1.5
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.23152822479674093,
-"P_metabolic": 33.036097964741195,
-"P_motor": 0.0,
-"P_mech_muscle": 15.843788855276827,
-"P_mech_motor": 0.0,
-"hold_Nm": 91.28516094186328
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 1.5,
-"T": 2.0
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.231657324446529,
-"P_metabolic": 32.30989810397388,
-"P_motor": 0.0,
-"P_mech_muscle": 15.41563986576773,
-"P_mech_motor": 0.0,
-"hold_Nm": 90.65218144275751
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 1.5,
-"T": 2.0
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.23249862826183362,
-"P_metabolic": 32.978715438698295,
-"P_motor": 0.0,
-"P_mech_muscle": 15.752814261637488,
-"P_mech_motor": 0.0,
-"hold_Nm": 91.86807773055708
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 1.5,
-"T": 3.0
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.2756014461852698,
-"P_metabolic": 40.6974188547548,
-"P_motor": 0.0,
-"P_mech_muscle": 21.17424227842233,
-"P_mech_motor": 0.0,
-"hold_Nm": 97.59206601702333
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 1.5,
-"T": 3.0
-},
-"vx": 0.3,
-"fell": null,
-"mass": 7.23,
-"speed": 0.2591283282166935,
-"P_metabolic": 37.2752905451322,
-"P_motor": 0.0,
-"P_mech_muscle": 18.694689162476745,
-"P_mech_motor": 0.0,
-"hold_Nm": 96.09088671765909
+"hold_Nm": 49.07808670074619
 },
 {
 "kind": "muscle",
@@ -1323,7 +189,7 @@
 "T": 5.0
 },
 "vx": 0.3,
-"fell": 1.5639999999998833,
+"fell": 1.6959999999998687,
 "mass": 7.23
 },
 {
@@ -1336,7 +202,7 @@
 "T": 5.0
 },
 "vx": 0.3,
-"fell": 1.3619999999999055,
+"fell": 1.3699999999999046,
 "mass": 7.23
 },
 {
@@ -1349,7 +215,7 @@
 "T": 8.0
 },
 "vx": 0.3,
-"fell": 1.367499999999905,
+"fell": 1.4259999999998985,
 "mass": 7.23
 },
 {
@@ -1362,7 +228,205 @@
 "T": 8.0
 },
 "vx": 0.3,
-"fell": 1.3289999999999091,
+"fell": 1.3134999999999108,
+"mass": 7.23
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 0.35,
+"T": 0.25
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.17214574821745157,
+"P_metabolic": 75.45665013395012,
+"P_motor": 0.0,
+"P_mech_muscle": 15.820073303887806,
+"P_mech_motor": 0.0,
+"hold_Nm": 64.68397400808483
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 0.35,
+"T": 0.25
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.10875398329312537,
+"P_metabolic": 73.22025136015702,
+"P_motor": 0.0,
+"P_mech_muscle": 13.186216262809218,
+"P_mech_motor": 0.0,
+"hold_Nm": 64.66168971250261
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 0.35,
+"T": 0.5
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.285805787472193,
+"P_metabolic": 69.34098487859737,
+"P_motor": 0.0,
+"P_mech_muscle": 22.37489682998497,
+"P_mech_motor": 0.0,
+"hold_Nm": 54.82643231689812
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 0.35,
+"T": 0.5
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.27543411907062326,
+"P_metabolic": 68.95663758154397,
+"P_motor": 0.0,
+"P_mech_muscle": 22.07926603461558,
+"P_mech_motor": 0.0,
+"hold_Nm": 54.62645561278493
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 0.35,
+"T": 1.0
+},
+"vx": 0.3,
+"fell": 2.334999999999947,
+"mass": 7.23
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 0.35,
+"T": 1.0
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.2755989359665283,
+"P_metabolic": 75.68585535235431,
+"P_motor": 0.0,
+"P_mech_muscle": 18.647373961826656,
+"P_mech_motor": 0.0,
+"hold_Nm": 65.98461275706447
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 0.35,
+"T": 1.5
+},
+"vx": 0.3,
+"fell": 2.927500000000145,
+"mass": 7.23
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 0.35,
+"T": 1.5
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.31137893556205476,
+"P_metabolic": 77.43560144981944,
+"P_motor": 0.0,
+"P_mech_muscle": 21.597498094358144,
+"P_mech_motor": 0.0,
+"hold_Nm": 68.50249494364375
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 0.35,
+"T": 2.0
+},
+"vx": 0.3,
+"fell": 3.430500000000313,
+"mass": 7.23
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 0.35,
+"T": 2.0
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.04057645154421398,
+"P_metabolic": 70.43972174878027,
+"P_motor": 0.0,
+"P_mech_muscle": 9.265310249711495,
+"P_mech_motor": 0.0,
+"hold_Nm": 67.42574874500633
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 0.35,
+"T": 3.0
+},
+"vx": 0.3,
+"fell": 1.8514999999998516,
+"mass": 7.23
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 0.35,
+"T": 3.0
+},
+"vx": 0.3,
+"fell": 1.8364999999998532,
 "mass": 7.23
 },
 {
@@ -1375,7 +439,7 @@
 "T": 5.0
 },
 "vx": 0.3,
-"fell": 1.7704999999998605,
+"fell": 1.7604999999998616,
 "mass": 7.23
 },
 {
@@ -1388,7 +452,7 @@
 "T": 5.0
 },
 "vx": 0.3,
-"fell": 2.13399999999988,
+"fell": 1.966499999999839,
 "mass": 7.23
 },
 {
@@ -1401,7 +465,7 @@
 "T": 8.0
 },
 "vx": 0.3,
-"fell": 1.3269999999999094,
+"fell": 1.5529999999998845,
 "mass": 7.23
 },
 {
@@ -1411,6 +475,267 @@
 },
 "tech": {
 "sigma": 0.35,
+"T": 8.0
+},
+"vx": 0.3,
+"fell": 1.639999999999875,
+"mass": 7.23
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 0.5,
+"T": 0.25
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.316174294599844,
+"P_metabolic": 61.03813089761312,
+"P_motor": 0.0,
+"P_mech_muscle": 24.527889384295747,
+"P_mech_motor": 0.0,
+"hold_Nm": 57.036842814860066
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 0.5,
+"T": 0.25
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.3141957865425704,
+"P_metabolic": 61.269419199694156,
+"P_motor": 0.0,
+"P_mech_muscle": 24.538636511484007,
+"P_mech_motor": 0.0,
+"hold_Nm": 57.273491338243026
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 0.5,
+"T": 0.5
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.301467391342053,
+"P_metabolic": 64.7415382215025,
+"P_motor": 0.0,
+"P_mech_muscle": 25.57855115222938,
+"P_mech_motor": 0.0,
+"hold_Nm": 61.919255378289336
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 0.5,
+"T": 0.5
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.312452278735743,
+"P_metabolic": 67.13337266452058,
+"P_motor": 0.0,
+"P_mech_muscle": 26.845319064171957,
+"P_mech_motor": 0.0,
+"hold_Nm": 62.63931172846931
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 0.5,
+"T": 1.0
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.3018802638114324,
+"P_metabolic": 54.81971298942228,
+"P_motor": 0.0,
+"P_mech_muscle": 20.725616632114537,
+"P_mech_motor": 0.0,
+"hold_Nm": 57.51530116674443
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 0.5,
+"T": 1.0
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.30415035348251995,
+"P_metabolic": 56.951728389883264,
+"P_motor": 0.0,
+"P_mech_muscle": 21.570538043609478,
+"P_mech_motor": 0.0,
+"hold_Nm": 58.76428430166875
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 0.5,
+"T": 1.5
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.2959717810642191,
+"P_metabolic": 61.670134384022056,
+"P_motor": 0.0,
+"P_mech_muscle": 22.662019498995825,
+"P_mech_motor": 0.0,
+"hold_Nm": 66.74101222300705
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 0.5,
+"T": 1.5
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.3090941339522169,
+"P_metabolic": 59.87260129147122,
+"P_motor": 0.0,
+"P_mech_muscle": 22.063525457292595,
+"P_mech_motor": 0.0,
+"hold_Nm": 64.90714849095602
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 0.5,
+"T": 2.0
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.25170776735436107,
+"P_metabolic": 67.53030771655797,
+"P_motor": 0.0,
+"P_mech_muscle": 23.27083342963409,
+"P_mech_motor": 0.0,
+"hold_Nm": 78.1260915196213
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 0.5,
+"T": 2.0
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.3202165384714123,
+"P_metabolic": 55.83257625238954,
+"P_motor": 0.0,
+"P_mech_muscle": 19.65357848425523,
+"P_mech_motor": 0.0,
+"hold_Nm": 64.19333182682381
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 0.5,
+"T": 3.0
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.22565381468319756,
+"P_metabolic": 76.53635552605382,
+"P_motor": 0.0,
+"P_mech_muscle": 28.41606650751771,
+"P_mech_motor": 0.0,
+"hold_Nm": 81.1898221050691
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 0.5,
+"T": 3.0
+},
+"vx": 0.3,
+"fell": 1.8489999999998519,
+"mass": 7.23
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 0.5,
+"T": 5.0
+},
+"vx": 0.3,
+"fell": 2.6500000000000523,
+"mass": 7.23
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 0.5,
+"T": 5.0
+},
+"vx": 0.3,
+"fell": 1.8959999999998467,
+"mass": 7.23
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 0.5,
 "T": 8.0
 },
 "vx": 0.3,
@@ -1420,73 +745,262 @@
 {
 "kind": "muscle",
 "opts": {
-"seed": 0
+"seed": 1
 },
 "tech": {
 "sigma": 0.5,
+"T": 8.0
+},
+"vx": 0.3,
+"fell": 1.95649999999984,
+"mass": 7.23
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 0.75,
+"T": 0.25
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.2853349123295007,
+"P_metabolic": 45.83201067595903,
+"P_motor": 0.0,
+"P_mech_muscle": 20.555541019178335,
+"P_mech_motor": 0.0,
+"hold_Nm": 61.27007334026272
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 0.75,
+"T": 0.25
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.2837926535751389,
+"P_metabolic": 46.3659876201842,
+"P_motor": 0.0,
+"P_mech_muscle": 20.806687007827424,
+"P_mech_motor": 0.0,
+"hold_Nm": 61.530199021851885
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 0.75,
+"T": 0.5
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.3126399138675239,
+"P_metabolic": 60.10086908169646,
+"P_motor": 0.0,
+"P_mech_muscle": 29.01729034503383,
+"P_mech_motor": 0.0,
+"hold_Nm": 68.62732022034858
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 0.75,
+"T": 0.5
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.31600391256566224,
+"P_metabolic": 61.181051121768064,
+"P_motor": 0.0,
+"P_mech_muscle": 29.569674400563283,
+"P_mech_motor": 0.0,
+"hold_Nm": 69.10322906998837
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 0.75,
+"T": 1.0
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.2944358978495234,
+"P_metabolic": 43.37325182651954,
+"P_motor": 0.0,
+"P_mech_muscle": 19.017085370716064,
+"P_mech_motor": 0.0,
+"hold_Nm": 61.83594026224387
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 0.75,
+"T": 1.0
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.29669131014286115,
+"P_metabolic": 45.642589118128214,
+"P_motor": 0.0,
+"P_mech_muscle": 20.22347954201914,
+"P_mech_motor": 0.0,
+"hold_Nm": 63.385445403626754
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 0.75,
+"T": 1.5
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.2984724771990299,
+"P_metabolic": 52.006757847195146,
+"P_motor": 0.0,
+"P_mech_muscle": 23.381147908592308,
+"P_mech_motor": 0.0,
+"hold_Nm": 70.45156661939019
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 0.75,
+"T": 1.5
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.316458821099515,
+"P_metabolic": 50.85605992068908,
+"P_motor": 0.0,
+"P_mech_muscle": 22.598122952630128,
+"P_mech_motor": 0.0,
+"hold_Nm": 70.22415320909502
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 0.75,
+"T": 2.0
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.31145336453372474,
+"P_metabolic": 52.26054456836991,
+"P_motor": 0.0,
+"P_mech_muscle": 23.23773560927683,
+"P_mech_motor": 0.0,
+"hold_Nm": 72.56347696877498
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 0.75,
+"T": 2.0
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.2837920664356328,
+"P_metabolic": 52.97673135413546,
+"P_motor": 0.0,
+"P_mech_muscle": 23.457156987685764,
+"P_mech_motor": 0.0,
+"hold_Nm": 73.76593678708272
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 0.75,
+"T": 3.0
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.269099017384003,
+"P_metabolic": 66.84950035492064,
+"P_motor": 0.0,
+"P_mech_muscle": 30.691381515676692,
+"P_mech_motor": 0.0,
+"hold_Nm": 85.68325367673916
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 0.75,
+"T": 3.0
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.2401738310370504,
+"P_metabolic": 62.033037050120235,
+"P_motor": 0.0,
+"P_mech_muscle": 27.9044735695474,
+"P_mech_motor": 0.0,
+"hold_Nm": 82.97593748285361
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 0.75,
 "T": 5.0
 },
 "vx": 0.3,
 "fell": null,
 "mass": 7.23,
-"speed": 0.16042176331026378,
-"P_metabolic": 72.08406739375576,
+"speed": 0.24974723704372156,
+"P_metabolic": 77.23742305011255,
 "P_motor": 0.0,
-"P_mech_muscle": 24.193415333322516,
+"P_mech_muscle": 34.01279454938787,
 "P_mech_motor": 0.0,
-"hold_Nm": 87.64765403694432
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 0.5,
-"T": 5.0
-},
-"vx": 0.3,
-"fell": 1.7339999999998645,
-"mass": 7.23
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 0.5,
-"T": 8.0
-},
-"vx": 0.3,
-"fell": 1.6169999999998774,
-"mass": 7.23
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 1
-},
-"tech": {
-"sigma": 0.5,
-"T": 8.0
-},
-"vx": 0.3,
-"fell": 2.080499999999862,
-"mass": 7.23
-},
-{
-"kind": "muscle",
-"opts": {
-"seed": 0
-},
-"tech": {
-"sigma": 0.75,
-"T": 5.0
-},
-"vx": 0.3,
-"fell": 2.5935000000000334,
-"mass": 7.23
+"hold_Nm": 106.87572144503547
 },
 {
 "kind": "muscle",
@@ -1498,7 +1012,7 @@
 "T": 5.0
 },
 "vx": 0.3,
-"fell": 2.55350000000002,
+"fell": 2.3064999999999376,
 "mass": 7.23
 },
 {
@@ -1511,7 +1025,7 @@
 "T": 8.0
 },
 "vx": 0.3,
-"fell": 2.442499999999983,
+"fell": 2.497000000000001,
 "mass": 7.23
 },
 {
@@ -1524,8 +1038,236 @@
 "T": 8.0
 },
 "vx": 0.3,
-"fell": 2.0779999999998613,
+"fell": 2.077499999999861,
 "mass": 7.23
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 1.0,
+"T": 0.25
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.28051770777564944,
+"P_metabolic": 41.94562046607145,
+"P_motor": 0.0,
+"P_mech_muscle": 20.46718329829729,
+"P_mech_motor": 0.0,
+"hold_Nm": 69.06699240369821
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 1.0,
+"T": 0.25
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.2811365996497068,
+"P_metabolic": 41.1397690915361,
+"P_motor": 0.0,
+"P_mech_muscle": 19.877583547168978,
+"P_mech_motor": 0.0,
+"hold_Nm": 68.78334632775773
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 1.0,
+"T": 0.5
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.29167664375291286,
+"P_metabolic": 46.13643645446476,
+"P_motor": 0.0,
+"P_mech_muscle": 22.94899541205217,
+"P_mech_motor": 0.0,
+"hold_Nm": 73.24052730479183
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 1.0,
+"T": 0.5
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.2949603380858336,
+"P_metabolic": 47.83137154055741,
+"P_motor": 0.0,
+"P_mech_muscle": 23.98484512478825,
+"P_mech_motor": 0.0,
+"hold_Nm": 73.93033662546539
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 1.0,
+"T": 1.0
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.2915327440032151,
+"P_metabolic": 38.43777803049641,
+"P_motor": 0.0,
+"P_mech_muscle": 18.131136706032965,
+"P_mech_motor": 0.0,
+"hold_Nm": 69.15620191560262
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 1.0,
+"T": 1.0
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.2872139306226651,
+"P_metabolic": 38.3914892864698,
+"P_motor": 0.0,
+"P_mech_muscle": 18.072889288306555,
+"P_mech_motor": 0.0,
+"hold_Nm": 69.0525787362679
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 1.0,
+"T": 1.5
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.28906209167600216,
+"P_metabolic": 40.50624588136466,
+"P_motor": 0.0,
+"P_mech_muscle": 18.944762606143264,
+"P_mech_motor": 0.0,
+"hold_Nm": 73.4491613472388
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 1.0,
+"T": 1.5
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.28119446752987187,
+"P_metabolic": 42.72592417112773,
+"P_motor": 0.0,
+"P_mech_muscle": 20.26218691907431,
+"P_mech_motor": 0.0,
+"hold_Nm": 74.97532168865403
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 1.0,
+"T": 2.0
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.2881546337719161,
+"P_metabolic": 46.218263540384235,
+"P_motor": 0.0,
+"P_mech_muscle": 22.26253299354778,
+"P_mech_motor": 0.0,
+"hold_Nm": 79.29821113539653
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 1.0,
+"T": 2.0
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.28741028892959647,
+"P_metabolic": 43.74961582930089,
+"P_motor": 0.0,
+"P_mech_muscle": 20.568961185072645,
+"P_mech_motor": 0.0,
+"hold_Nm": 78.13601486584204
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 1.0,
+"T": 3.0
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.27955807182234027,
+"P_metabolic": 58.20304442335157,
+"P_motor": 0.0,
+"P_mech_muscle": 29.283939900003674,
+"P_mech_motor": 0.0,
+"hold_Nm": 90.07827851175149
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 1.0,
+"T": 3.0
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.3044448226939751,
+"P_metabolic": 50.18747932251313,
+"P_motor": 0.0,
+"P_mech_muscle": 24.527095127108144,
+"P_mech_motor": 0.0,
+"hold_Nm": 83.19963247495654
 },
 {
 "kind": "muscle",
@@ -1537,7 +1279,7 @@
 "T": 5.0
 },
 "vx": 0.3,
-"fell": 3.0460000000001846,
+"fell": 2.598000000000035,
 "mass": 7.23
 },
 {
@@ -1550,7 +1292,7 @@
 "T": 5.0
 },
 "vx": 0.3,
-"fell": 3.1655000000002245,
+"fell": 2.230499999999912,
 "mass": 7.23
 },
 {
@@ -1563,7 +1305,7 @@
 "T": 8.0
 },
 "vx": 0.3,
-"fell": 1.4009999999999012,
+"fell": 1.8244999999998546,
 "mass": 7.23
 },
 {
@@ -1576,8 +1318,236 @@
 "T": 8.0
 },
 "vx": 0.3,
-"fell": 1.974499999999838,
+"fell": 3.7350000000004147,
 "mass": 7.23
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 1.5,
+"T": 0.25
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.2399765304298858,
+"P_metabolic": 36.88913726981483,
+"P_motor": 0.0,
+"P_mech_muscle": 18.835649944041567,
+"P_mech_motor": 0.0,
+"hold_Nm": 91.06500236007653
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 1.5,
+"T": 0.25
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.24060060888643822,
+"P_metabolic": 37.12067278795207,
+"P_motor": 0.0,
+"P_mech_muscle": 18.92972347277584,
+"P_mech_motor": 0.0,
+"hold_Nm": 91.27970533860156
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 1.5,
+"T": 0.5
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.23971960893048785,
+"P_metabolic": 35.54539500030692,
+"P_motor": 0.0,
+"P_mech_muscle": 17.91260054581382,
+"P_mech_motor": 0.0,
+"hold_Nm": 90.34768687125745
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 1.5,
+"T": 0.5
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.24104546707602537,
+"P_metabolic": 35.44611271912398,
+"P_motor": 0.0,
+"P_mech_muscle": 17.79647930755231,
+"P_mech_motor": 0.0,
+"hold_Nm": 90.20013914882685
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 1.5,
+"T": 1.0
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.239194894356514,
+"P_metabolic": 34.077985897180376,
+"P_motor": 0.0,
+"P_mech_muscle": 16.842249090981298,
+"P_mech_motor": 0.0,
+"hold_Nm": 89.95024683826111
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 1.5,
+"T": 1.0
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.2392135349365633,
+"P_metabolic": 33.691261927639495,
+"P_motor": 0.0,
+"P_mech_muscle": 16.462353929790083,
+"P_mech_motor": 0.0,
+"hold_Nm": 90.26633260095043
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 1.5,
+"T": 1.5
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.23250726076536085,
+"P_metabolic": 32.97421783720029,
+"P_motor": 0.0,
+"P_mech_muscle": 15.910513930977007,
+"P_mech_motor": 0.0,
+"hold_Nm": 90.74286448203844
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 1.5,
+"T": 1.5
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.22987571066098966,
+"P_metabolic": 33.45102679301242,
+"P_motor": 0.0,
+"P_mech_muscle": 16.142022410957374,
+"P_mech_motor": 0.0,
+"hold_Nm": 91.41820091178529
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 1.5,
+"T": 2.0
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.24086478378918172,
+"P_metabolic": 33.4729599139276,
+"P_motor": 0.0,
+"P_mech_muscle": 16.262313825233022,
+"P_mech_motor": 0.0,
+"hold_Nm": 91.11533258556226
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 1.5,
+"T": 2.0
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.24090972955009204,
+"P_metabolic": 32.98897717491867,
+"P_motor": 0.0,
+"P_mech_muscle": 15.830878446225288,
+"P_mech_motor": 0.0,
+"hold_Nm": 91.24353946564668
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 0
+},
+"tech": {
+"sigma": 1.5,
+"T": 3.0
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.266746759441676,
+"P_metabolic": 38.27316996223157,
+"P_motor": 0.0,
+"P_mech_muscle": 19.530048391823865,
+"P_mech_motor": 0.0,
+"hold_Nm": 95.87669417233619
+},
+{
+"kind": "muscle",
+"opts": {
+"seed": 1
+},
+"tech": {
+"sigma": 1.5,
+"T": 3.0
+},
+"vx": 0.3,
+"fell": null,
+"mass": 7.23,
+"speed": 0.2524461202031296,
+"P_metabolic": 40.44653984513407,
+"P_motor": 0.0,
+"P_mech_muscle": 20.866298986868987,
+"P_mech_motor": 0.0,
+"hold_Nm": 97.75832428743391
 },
 {
 "kind": "muscle",
@@ -1591,12 +1561,12 @@
 "vx": 0.3,
 "fell": null,
 "mass": 7.23,
-"speed": 0.20496325988444175,
-"P_metabolic": 56.86016092532369,
+"speed": 0.2031547648162205,
+"P_metabolic": 46.06013106712182,
 "P_motor": 0.0,
-"P_mech_muscle": 30.69514061535694,
+"P_mech_muscle": 23.988586850598654,
 "P_mech_motor": 0.0,
-"hold_Nm": 123.09163244251563
+"hold_Nm": 109.82483843556928
 },
 {
 "kind": "muscle",
@@ -1608,8 +1578,14 @@
 "T": 5.0
 },
 "vx": 0.3,
-"fell": 3.4260000000003115,
-"mass": 7.23
+"fell": null,
+"mass": 7.23,
+"speed": 0.1748790972434146,
+"P_metabolic": 78.61235970320865,
+"P_motor": 0.0,
+"P_mech_muscle": 44.0659516293697,
+"P_mech_motor": 0.0,
+"hold_Nm": 148.99835501304554
 },
 {
 "kind": "muscle",
@@ -1621,7 +1597,7 @@
 "T": 8.0
 },
 "vx": 0.3,
-"fell": 1.5134999999998888,
+"fell": 1.5774999999998818,
 "mass": 7.23
 },
 {
@@ -1634,7 +1610,7 @@
 "T": 8.0
 },
 "vx": 0.3,
-"fell": 1.7159999999998665,
+"fell": 1.5789999999998816,
 "mass": 7.23
 }
 ]

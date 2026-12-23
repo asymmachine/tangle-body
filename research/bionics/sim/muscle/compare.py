@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 技術路線比較：同一套脊髓層、同樣的考題，只換致動器。
-  python compare.py push|energy|delay|delay_ablation|map|injury|drop|strain   → results/<名稱>.json
+  python compare.py push|energy|delay|delay_ablation|map|injury|adapt|drop|strain   → results/<名稱>.json
 """
 import json, os, sys, time
 import numpy as np
@@ -39,6 +39,22 @@ def walk(a):
         out |= dict(speed=(r.d.qpos[0] - e0[3]) / dt, P_metabolic=(en["muscle"] - e0[0]["muscle"]) / dt, P_motor=(en["motor"] - e0[0]["motor"]) / dt,
                     P_mech_muscle=((r.mu.work if r.nm else 0) - e0[1]) / dt, P_mech_motor=(r.w_mot - e0[2]) / dt, hold_Nm=hold / dt)
     return out
+
+
+def adapt(a):
+    """走之字路 14 秒：4 秒時某塊肌肉失去一部分運動單位，6 秒時側推 20 N。on：脊髓層是否從張力回饋學會哪塊肌肉壞了。"""
+    kind, leg, mus, loss, seed, on = a; r = Robot(kind, seed=seed, adapt={} if on else None); m = r.b.names.index(f"{leg}.{mus}"); order = np.random.default_rng(5).permutation(120); pk = p0 = 0.0
+    while r.d.time < 14 and r.fell is None:
+        if r.k % 500 == 0 and r.d.time > .5:
+            r.set_cmd(dict(gait="trot", vx=.35, yaw_rate=.6 * (-1) ** int(r.d.time / 2.5 + seed), step_height=.05))
+        if r.k == 8000:
+            r.mu.alive[m, order[np.cumsum(r.mu.P[order]) <= loss]] = 0
+        if r.k == 12000:
+            r.push = (r.d.time, 0, 20. * (-1) ** seed, .15)
+        r.step()
+        if r.k % 100 == 0 and r.k > 8000:
+            _, _, _, ro, pi = r.base(); pk = max(pk, abs(ro), abs(pi)); p0 += .05 * float(np.hypot(*r.d.qvel[:2]))
+    return dict(kind=kind, muscle=f"{leg}.{mus}", loss=loss, seed=seed, adapt=on, fell=r.fell, tilt_peak=round(float(np.degrees(pk)), 1), path=round(p0, 2), learned={r.b.names[i]: round(float(r.weak[i]), 2) for i in np.argsort(r.weak)[:4] if r.weak[i] < .9})
 
 
 def drop(a):
@@ -82,6 +98,8 @@ def jobs(name):
     if name == "injury":
         return walk, [(k, .3, 5.0, dict(seed=s, weak=(f"{L}.{m}", q))) for k in ("muscle", "hybrid") for L in ("FL", "RR") for m in ("VAS", "SOL", "GAS") for q in (.5, .8, 1.) for s in (0,)] + \
             [("motor", .3, 5.0, dict(seed=0, torque_loss=(l, j, q))) for l in (0, 3) for j in ("knee", "ankle") for q in (.5, .8, 1.)]
+    if name == "adapt":
+        return adapt, [(k, L, m, q, s, on) for k in ("muscle", "hybrid") for m, q in (("VAS", .75), ("VAS", .9), ("SOL", .9)) for L, s in (("FL", 0), ("RL", 1)) for on in (False, True)]
     if name == "drop":
         return drop, [(k, h) for k in KINDS for h in (.05, .1, .2, .3)]
 

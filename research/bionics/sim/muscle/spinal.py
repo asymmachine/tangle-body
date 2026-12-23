@@ -29,6 +29,8 @@ LIM = dict(vx=(-0.4, 0.8), vy=(-0.3, 0.3), yaw_rate=(-0.8, 0.8), height=(0.24, 0
 GAIN0 = dict(tl=1.0, lead=0.35, ia=0.35, ib=0.25, fvc=1.0, lam=4000.0, kp=330.0, kd=11.0, ma=0.16, hz=110.0, hd=14.0, rp=260.0, rd=26.0, kv=7.0, raib=0.10, jd=0.03, capf=0.5, tone=0.03, land=1.0, ramp=0.025, hipd=0.0)
 
 
+# 損傷適應：張力長期達不到預期的肌肉，把它的可用力調低，讓分擔層改找別的肌肉（adapt=None 時關閉）
+ADAPT0 = dict(tau=0.5, fmin=0.08, thr=0.75)
 SLEW = dict(vx=1.0, vy=0.8, yaw_rate=3.0, height=0.15, pitch=0.6, lean_x=0.15, lean_y=0.15)
 
 
@@ -111,7 +113,7 @@ def load_gains(kind):
 
 
 class Robot:
-    def __init__(self, kind="hybrid", seed=0, world="", tech=None, d_eff=0.008, d_aff=0.008, ctrl_every=4, pose=(0, 0, 0), payload=0.0, nf=None, motor_delay=0.001, motor_pred=0.0, gains=None):
+    def __init__(self, kind="hybrid", seed=0, world="", tech=None, d_eff=0.008, d_aff=0.008, ctrl_every=4, pose=(0, 0, 0), payload=0.0, nf=None, motor_delay=0.001, motor_pred=0.0, gains=None, adapt=None):
         kw = {} if nf is None else dict(nf=nf)
         self.g = {**GAIN0, **(load_gains(kind) if gains is None else gains)}
         self.b = Body(kind, world=world, payload=payload, **kw)
@@ -128,7 +130,8 @@ class Robot:
         if self.nm:
             self.x = np.zeros((4, self.nm)); self.E = np.zeros(self.b.nmus); self.a_prev = np.zeros((4, self.nm)); self.Fdes = np.zeros(self.b.nmus)
             self.tau_lead = 0.5 * float(np.mean(self.mu.T)); self.tl = d_eff + min(0.4 * float(np.mean(self.mu.T)), 0.06); self.tl *= self.g["tl"]; self.capf = None
-        self.e_mot = 0.0; self.w_mot = 0.0; self.ps = self.d.qpos[0:2].copy(); self.yaw_d = pose[2]; self.weak = np.ones(self.b.nmus)
+        self.e_mot = 0.0; self.w_mot = 0.0; self.ps = self.d.qpos[0:2].copy(); self.yaw_d = pose[2]; self.weak = np.ones(self.b.nmus)   # 學到的每塊肌肉剩餘能力（1 = 正常）
+        self.adapt = {**ADAPT0, **adapt} if adapt is not None else None; self.fr = np.ones(self.b.nmus); self.tl_sens = d_eff + d_aff + 0.02; self.Fd_buf = []
         self.pd = np.array(self.d.qpos[:2]); self.ramp = np.zeros((2, 4)); self.tau_des = np.zeros((4, 4)); self.tau_act = np.zeros((4, 4)); self.push = None
         self.v_f = np.zeros(3); self.fell = None; self.torque_err = [0.0, 0.0]
 
@@ -268,6 +271,8 @@ class Robot:
         fl = np.exp(-((mu.lmm - 1) / mu.tech["w"]) ** 2); vv = np.clip(mu.vm, -.6, 1)
         fv = 1 + self.g["fvc"] * (np.where(vv <= 0, (1 + vv) / (1 - vv / .25), 1 + .45 * vv / (np.abs(vv) + .06)) - 1)
         cap = (b.Fmax * mu.tech["sigma"] * np.maximum(fl * np.minimum(fv, 1.2), 0.12)).reshape(4, self.nm)
+        if self.adapt:
+            self.learn_damage(sF, dtc); cap = cap * self.weak.reshape(4, self.nm)
         self.capf = cap if self.capf is None else self.capf + self.g["capf"] * (cap - self.capf); cap = self.capf
         l1 = mu.lmm - 1                                             # 被拉長的肌肉有被動張力，先從力矩需求裡扣掉
         Fp = (b.Fmax * mu.tech["sigma"] * np.where(l1 > 0, np.expm1(4 * l1 / .6) / math.expm1(4), 0)).reshape(4, self.nm)
@@ -286,6 +291,17 @@ class Robot:
         for n, x in c["drive"].items():
             E[b.names.index(n)] += x
         self.E = np.clip(E, 0, 1)
+
+    def learn_damage(self, sF, dtc):
+        """只用機上訊號：延遲後的腱器官張力 ÷ 同一時刻想要的張力，再和另外三條腿的同名肌肉比（扣掉共同的追蹤誤差）。"""
+        A = self.adapt; F0 = self.b.Fmax * self.mu.tech["sigma"]
+        self.Fd_buf.append(self.Fdes / self.weak)       # 除回去：和「沒受傷時該有的張力」比，估計才不會自我抵消
+        n = max(1, round(self.tl_sens / dtc))
+        Fd = self.Fd_buf.pop(0) if len(self.Fd_buf) > n else self.Fd_buf[0]
+        on = Fd > A["fmin"] * F0
+        self.fr += np.where(on, dtc / A["tau"] * (np.clip(sF / np.maximum(Fd, 1e-6), 0, 1.5) - self.fr), 0)
+        q = self.fr.reshape(4, self.nm); w = np.clip(q / np.maximum(np.median(q, 0), .2), .08, 1)
+        self.weak += np.minimum(dtc / .2, 1) * (np.where(w < A["thr"], w, 1.0).ravel() - self.weak)
 
     # ---- 0.5 ms 物理 ----
     def step(self):

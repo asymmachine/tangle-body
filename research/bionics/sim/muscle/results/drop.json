@@ -3,7 +3,7 @@
 "kind": "muscle",
 "h": 0.05,
 "fell": null,
-"z_end": 0.355,
+"z_end": 0.354,
 "peak_acc_g": 3.7,
 "peak_gear_torque": 0.0
 },
@@ -11,7 +11,7 @@
 "kind": "muscle",
 "h": 0.1,
 "fell": null,
-"z_end": 0.357,
+"z_end": 0.355,
 "peak_acc_g": 6.0,
 "peak_gear_torque": 0.0
 },
@@ -20,7 +20,7 @@
 "h": 0.2,
 "fell": null,
 "z_end": 0.36,
-"peak_acc_g": 15.2,
+"peak_acc_g": 15.1,
 "peak_gear_torque": 0.0
 },
 {
@@ -35,24 +35,24 @@
 "kind": "hybrid",
 "h": 0.05,
 "fell": null,
-"z_end": 0.345,
-"peak_acc_g": 3.6,
-"peak_gear_torque": 5.1
+"z_end": 0.346,
+"peak_acc_g": 3.5,
+"peak_gear_torque": 5.0
 },
 {
 "kind": "hybrid",
 "h": 0.1,
 "fell": null,
 "z_end": 0.346,
-"peak_acc_g": 6.4,
-"peak_gear_torque": 8.4
+"peak_acc_g": 6.5,
+"peak_gear_torque": 8.1
 },
 {
 "kind": "hybrid",
 "h": 0.2,
 "fell": null,
-"z_end": 0.347,
-"peak_acc_g": 19.6,
+"z_end": 0.346,
+"peak_acc_g": 19.3,
 "peak_gear_torque": 14.5
 },
 {
@@ -60,8 +60,8 @@
 "h": 0.3,
 "fell": null,
 "z_end": 0.351,
-"peak_acc_g": 29.4,
-"peak_gear_torque": 19.9
+"peak_acc_g": 29.1,
+"peak_gear_torque": 19.3
 },
 {
 "kind": "motor",

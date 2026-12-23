@@ -1,0 +1,299 @@
+{
+ "kind": "hybrid",
+ "period": 0.0,
+ "done": "success",
+ "t_end": 55.4000000000825,
+ "beacons": 3,
+ "trace": [
+  [
+   8.799999999999264,
+   "at F"
+  ],
+  [
+   15.200000000007085,
+   "at C"
+  ],
+  [
+   27.899999999980327,
+   "radio"
+  ],
+  [
+   32.099999999971246,
+   "at B"
+  ],
+  [
+   32.79999999997459,
+   "at B"
+  ],
+  [
+   44.20000000002902,
+   "at D"
+  ],
+  [
+   55.4000000000825,
+   "at B"
+  ]
+ ],
+ "energy": {
+  "muscle": 1131.029728155193,
+  "motor": 1744.8965028440252
+ },
+ "mass": 8.085199999999999,
+ "world": {
+  "beacons": [
+   [
+    4.004503165375785,
+    -1.4003798859777683
+   ],
+   [
+    1.6336888964118064,
+    1.84071436354155
+   ],
+   [
+    1.6656108633588693,
+    -1.1713041173589667
+   ],
+   [
+    -0.4538767230268077,
+    1.4627790240227796
+   ],
+   [
+    3.984535046888721,
+    0.566076094903778
+   ],
+   [
+    -0.3038171511863347,
+    -1.5883101831073083
+   ]
+  ],
+  "obs": [
+   [
+    1.4102528828705088,
+    -2.5737138179308237,
+    0.05080219334284117,
+    0.32022855427563723
+   ],
+   [
+    2.9263201343070167,
+    -2.028149061242876,
+    0.07574315061608614,
+    0.4124533582167835
+   ],
+   [
+    3.7797439631154184,
+    -0.28761820535381366,
+    0.06614077343127042,
+    0.27729086788520274
+   ],
+   [
+    1.2575517053116034,
+    0.8710291297440422,
+    0.07602476121850883,
+    0.33785222664240483
+   ],
+   [
+    -0.018276065216529802,
+    2.2035413465854505,
+    0.05181683198656708,
+    0.4467656824189021
+   ],
+   [
+    4.320015655986601,
+    -2.238161129181428,
+    0.05279466166711823,
+    0.2876680421417064
+   ],
+   [
+    0.9442206839213414,
+    -0.6757303938503068,
+    0.06753258990497374,
+    0.4298246734164828
+   ],
+   [
+    2.805958926802062,
+    0.06437504356785029,
+    0.0550188400389285,
+    0.413647611512137
+   ],
+   [
+    2.751465402067508,
+    2.0723064874678627,
+    0.06783588999977333,
+    0.43596740496008973
+   ]
+  ],
+  "ridge": [
+   0.6058670701660309,
+   0.14573745333190646,
+   -0.8932327602691891,
+   0.02429200943371866
+  ],
+  "slip": [
+   -0.3788469371065712,
+   -0.06276557954226436,
+   0.35,
+   0.2292165590804701
+  ],
+  "inj": {
+   "t": 8.35391112640759,
+   "leg": "RR",
+   "mus": "GAS",
+   "loss": 0.7256601931271789
+  },
+  "push": {
+   "t": 28.31574217119932,
+   "fy": -26.80359314612309,
+   "dur": 0.15
+  },
+  "color": [
+   "blue",
+   "yellow",
+   "green",
+   "red",
+   "white",
+   "black"
+  ],
+  "lamps": [
+   5,
+   3,
+   4,
+   2,
+   9,
+   1
+  ],
+  "signs": [
+   "Measured from where you started, the dock is nearer than station E.",
+   "You will find the dock to the west of station E.",
+   "The dock lies further north than station E.",
+   "The dock is not the blue station.",
+   "The dock is painted either yellow or green.",
+   "The dock has an even number of lamps."
+  ],
+  "truth": [
+   [
+    false,
+    true,
+    true,
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    true,
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false,
+    true,
+    false,
+    false
+   ],
+   [
+    false,
+    true,
+    true,
+    true,
+    true,
+    true
+   ],
+   [
+    false,
+    true,
+    true,
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    true,
+    true,
+    false,
+    false
+   ]
+  ],
+  "dock_old": 3,
+  "dock": 1,
+  "radio_t": 27.809096992467587
+ },
+ "decisions": [
+  {
+   "t": 3.4,
+   "t_seen": 0.6,
+   "obs": "t=0.6s status=running | you (dead reckoning) x=+0.00 y=+0.00 heading +0 deg | queue [] dock None | peak tilt since last look 0.0 deg\nmap (x east, y north, m): A(4.0,-1.4)  B(1.6,1.8)  C(1.7,-1.2)  D(-0.5,1.5)  E(4.0,0.6)  F(-0.3,-1.6)\nrule: Exactly one sign lies: the one on the station with the MOST lamps. All other signs are true.\narrivals []; unread ['A', 'B', 'C', 'D', 'E', 'F']\nweakest muscles now (tension/wanted): RR.TA 0.98  RL.TA 0.98  FL.TA 0.98",
+   "cmd": {
+    "queue": [
+     "F",
+     "C",
+     "A",
+     "E",
+     "B",
+     "D"
+    ],
+    "wait": 12.0
+   },
+   "note": "繞一圈讀完全部牌子，路最短",
+   "latency_s": 2.8
+  },
+  {
+   "t": 20.3,
+   "t_seen": 15.4,
+   "obs": "t=15.4s status=running | you (dead reckoning) x=+1.24 y=-1.26 heading +14 deg | queue ['A', 'E', 'B', 'D'] dock None | peak tilt since last look 2.3 deg\nmap (x east, y north, m): A(4.0,-1.4)  B(1.6,1.8)  C(1.7,-1.2)  D(-0.5,1.5)  E(4.0,0.6)  F(-0.3,-1.6)\nrule: Exactly one sign lies: the one on the station with the MOST lamps. All other signs are true.\n  C: green, 4 lamps, sign: \"The dock lies further north than station E.\"\n  F: black, 1 lamps, sign: \"The dock has an even number of lamps.\"\narrivals [(8.8, 'F'), (15.2, 'C')]; unread ['A', 'B', 'D', 'E']\nweakest muscles now (tension/wanted): FL.BFS 0.42  RR.BFS 0.66  RR.GAS 0.73",
+   "cmd": {
+    "queue": [
+     "B",
+     "D"
+    ],
+    "wait": 9.0
+   },
+   "note": "C 只有 4 盞燈，多半不是說謊的那塊；若 C 為真，充電站只可能是 B 或 D，先去這兩站，A、E 先不去",
+   "latency_s": 4.88
+  },
+  {
+   "t": 32.8,
+   "t_seen": 29.3,
+   "obs": "t=29.3s status=running | you (dead reckoning) x=+2.07 y=+0.48 heading +104 deg | queue ['B', 'D'] dock None | peak tilt since last look 3.5 deg\nmap (x east, y north, m): A(4.0,-1.4)  B(1.6,1.8)  C(1.7,-1.2)  D(-0.5,1.5)  E(4.0,0.6)  F(-0.3,-1.6)\nrule: Exactly one sign lies: the one on the station with the MOST lamps. All other signs are true.\nRADIO (t=27.8s): Correction from the depot: the lying sign is the one on the station with the FEWEST lamps. All others, including the one with the most lamps, are true.\n  C: green, 4 lamps, sign: \"The dock lies further north than station E.\"\n  F: black, 1 lamps, sign: \"The dock has an even number of lamps.\"\narrivals [(8.8, 'F'), (15.2, 'C')]; unread ['A', 'B', 'D', 'E']\nweakest muscles now (tension/wanted): RR.GAS 0.36  FR.TA 0.46  RR.RF 0.47",
+   "cmd": {
+    "queue": [
+     "B"
+    ],
+    "dock": null,
+    "wait": 3.5
+   },
+   "note": "規則改了：現在說謊的是燈最少的 F（1 盞），所以充電站燈數是單數；C 為真，仍是 B 或 D。先讀 B 的燈數",
+   "latency_s": 3.49
+  },
+  {
+   "t": 38.7,
+   "t_seen": 36.3,
+   "obs": "t=36.3s status=running | you (dead reckoning) x=+1.75 y=+1.58 heading +127 deg | queue [] dock None | peak tilt since last look 0.7 deg\nmap (x east, y north, m): A(4.0,-1.4)  B(1.6,1.8)  C(1.7,-1.2)  D(-0.5,1.5)  E(4.0,0.6)  F(-0.3,-1.6)\nrule: Exactly one sign lies: the one on the station with the MOST lamps. All other signs are true.\nRADIO (t=27.8s): Correction from the depot: the lying sign is the one on the station with the FEWEST lamps. All others, including the one with the most lamps, are true.\n  B: yellow, 3 lamps, sign: \"You will find the dock to the west of station E.\"\n  C: green, 4 lamps, sign: \"The dock lies further north than station E.\"\n  F: black, 1 lamps, sign: \"The dock has an even number of lamps.\"\narrivals [(8.8, 'F'), (15.2, 'C'), (32.1, 'B'), (32.8, 'B')]; unread ['A', 'D', 'E']\nweakest muscles now (tension/wanted): RR.GAS 0.59  FR.VAS 0.86  RL.TA 0.86",
+   "cmd": {
+    "queue": [
+     "D"
+    ],
+    "wait": 5.0
+   },
+   "note": "B 是 3 盞，單數，還不能排除 D；去讀 D",
+   "latency_s": 2.4
+  },
+  {
+   "t": 47.3,
+   "t_seen": 43.7,
+   "obs": "t=43.7s status=running | you (dead reckoning) x=+0.27 y=+1.64 heading -174 deg | queue ['D'] dock None | peak tilt since last look 2.1 deg\nmap (x east, y north, m): A(4.0,-1.4)  B(1.6,1.8)  C(1.7,-1.2)  D(-0.5,1.5)  E(4.0,0.6)  F(-0.3,-1.6)\nrule: Exactly one sign lies: the one on the station with the MOST lamps. All other signs are true.\nRADIO (t=27.8s): Correction from the depot: the lying sign is the one on the station with the FEWEST lamps. All others, including the one with the most lamps, are true.\n  B: yellow, 3 lamps, sign: \"You will find the dock to the west of station E.\"\n  C: green, 4 lamps, sign: \"The dock lies further north than station E.\"\n  D: red, 2 lamps, sign: \"The dock is not the blue station.\"\n  F: black, 1 lamps, sign: \"The dock has an even number of lamps.\"\narrivals [(8.8, 'F'), (15.2, 'C'), (32.1, 'B'), (32.8, 'B')]; unread ['A', 'E']\nweakest muscles now (tension/wanted): RR.GAS 0.42  RR.BFS 0.48  FL.BFS 0.59",
+   "cmd": {
+    "queue": [],
+    "dock": "B",
+    "wait": 14.0
+   },
+   "note": "D 是 2 盞，雙數，排除；只剩 B。A、E 不用去了",
+   "latency_s": 3.57
+  }
+ ]
+}

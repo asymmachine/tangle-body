@@ -1,4 +1,5 @@
-{"9.1": "Something happened to the left-hind soleus (RL.SOL): it wants 51 N and gets 35 N, its drive has already risen by itself, and the gastrocnemius is covering for it. I judge that a batch of motor units dropped out. First step: 8% more drive to RL.SOL and 3% to the gastrocnemius. Also, from the previous scan the pillar should be about 0.7 m ahead, slightly right, sitting between two range rays, so I go around on the left.",
- "11.1": "Roll just spiked to 5.5° and I moved sideways faster than I asked for. It looks like a push, and the body has already settled by itself. The first pillar is 0.52 m directly to my right and there is another at (0.90, −0.19) ahead. The beacon lies between the two, so I turn right slowly and cut in.",
- "12.1": "There is a bar about 2 cm high 0.75 m ahead, with the beacon behind it. I can't go around, so I have to step over. I raise the foot lift from 5 to 6.5 cm to get used to it and keep turning right; the pillar at front-left (0.66, 0.14) will pass on my left.",
- "18.6": "The pillar is front-left at 40°, 0.67 m (0.51 ahead, 0.43 left). Heading straight for the beacon would leave only about 0.2 m, so I stop turning and walk straight to pass it on its right side."}
+["One loop past every sign, by the shortest path.",
+ "C has only 4 lamps, so it is probably not the liar. If C tells the truth, the dock can only be B or D, so I go to those two first and leave A and E.",
+ "The rule changed. The liar is now the sign with the fewest lamps, F (1 lamp), so the dock has an odd number of lamps. C is true, so it is still B or D. Read B’s lamps first.",
+ "B has 3 lamps, which is odd, but that does not rule out D yet. Go and read D.",
+ "D has 2 lamps, even, so it is out. Only B is left. No need to visit A or E."]
