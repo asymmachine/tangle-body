@@ -79,6 +79,29 @@ def test_one_motor_reads_but_wont_arm():
     assert abs(x['q'] - l.truth()['q']) < .01
     l.write(b.curve_packet(1, x['t'], b.FIT @ np.full(b.NS, x['q']), np.zeros(b.K))); l.write(b.pack(b.MODE, b'\x01')); l.wait(.05); assert off(l)
 
+FAST = dict(mgl=400., heat_speed=20.)                   # 熱加速 20 倍，控制照原速
+
+def test_heat_trips_at_70():
+    l = b.VirtualLink(1, **FAST); r = b.heat(l, 6., cool=5, speed=20.); on = [x for x in r['rows'] if x['on']]; t = l.truth()
+    assert r['end'] == '過熱', r['end']
+    peak = max(x['temp'] for x in r['rows']); assert 69 < peak < 71, peak
+    assert off(l) and t['coil'] < 55 and r['rows'][-1]['temp'] < 55                                     # 停下、降溫、沒有自己重啟
+    l.write(b.pack(b.MODE, b'\x01')); l.wait(.1); assert off(l)
+    assert .9 < r['force_left_end'] < 1 and abs(on[-1]['load_temp'] - 25) < 1                           # 兩個電機的溫度沒有混在一起
+
+def test_heat_settles():
+    l = b.VirtualLink(1, **FAST); r = b.heat(l, 3., cool=1, speed=20.); assert r['end'] == '溫度已穩定', r['end']
+    # 「2 分鐘內變化不到 0.5°C」比真正的終點早停，會低估約 2°C，低估不能更多
+    a = r['at_end']; assert 0 < 25 + .6 * 9 * 2.5 - a['temp'] < 2.5 and 0 < 25 + .6 * 9 * 1.5 - a['shell'] < 2.5 and abs(a['ambient'] - 25) < .5
+
+def test_shell_and_load_heat_trip():
+    l, s, _ = running(ambient=66.); assert off(l)
+    l, s, _ = running(); l.fault(load_hot=1); expect('過熱', l, s, 50)
+
+def test_heat_refuses_and_slips():
+    l = b.VirtualLink(1, **FAST); l.fault(shell_open=1); l.wait(.1); assert '熱敏電阻' in b.heat(l, 3.)['end'] and off(l)
+    l = b.VirtualLink(1, mgl=0.); r = b.heat(l, 3., cool=.02); assert r['end'] in ('擺臂滑脫', '超速', '超角度') and off(l), r['end']
+
 if __name__ == '__main__':
     bad = 0
     for k, f in list(globals().items()):
