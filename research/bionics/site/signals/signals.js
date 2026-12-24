@@ -102,7 +102,7 @@ let shown = -2;
 function llm() {
   const i = Math.max(0, cur()); if (i == shown) return; shown = i; const d = J.decisions[i]; $('see').textContent = SEE[i] || ''; $('why').textContent = d.note; $('cmd').textContent = JSON.stringify(Object.fromEntries(Object.entries(d.cmd).filter(([k]) => k != 'wait'))); $('lat').textContent = `第 ${d.seen} 秒看到，想了 ${d.think} 秒，第 ${d.t} 秒生效。想的時候身體照舊命令繼續走。`; $('obs').textContent = d.obs; document.querySelectorAll('#steps button').forEach((b, k) => b.setAttribute('aria-pressed', k == i));
 }
-function draw() { $('clock').textContent = t.toFixed(2) + ' 秒'; $('over').setAttribute('aria-valuenow', t.toFixed(1)); overview(); llm(); ladder(); grid(); joint(); }
+function draw() { $('clock').textContent = t.toFixed(2) + ' 秒'; $('over').setAttribute('aria-valuenow', t.toFixed(1)); overview(); llm(); ladder(); grid(); joint(); window.sync3d?.(t, sel, sel < 28 ? sel / 7 | 0 : (sel - 28) >> 1); }
 function loop(now) { const dt = Math.min(.1, (now - last) / 1e3); last = now; if (playing) { t += dt * +$('rate').value; if (t > J.t1) { t = J.t0; } dirty = true; } if (dirty) { dirty = false; draw(); } requestAnimationFrame(loop); }
 const go = x => { t = Math.max(J.t0, Math.min(J.t1, x)); dirty = true; }, toggle = v => { playing = v; $('play').textContent = v ? '暫停' : '播放'; };
 async function get(u, show) { const r = await fetch(u); if (!r.ok) throw Error(u); const rd = r.body.getReader(), P = []; let n = 0; for (;;) { const { done, value } = await rd.read(); if (done) break; P.push(value); n += value.length; if (show) $('clock').textContent = `讀取 ${(n / 1e6).toFixed(1)} MB`; } const o = new Uint8Array(n); let k = 0; P.forEach(p => { o.set(p, k); k += p.length; }); return o; }
@@ -117,7 +117,7 @@ async function start() {
   $('play').onclick = () => toggle(!playing); const o = $('over'), mv = e => { const r = o.getBoundingClientRect(); go(J.t0 + (e.clientX - r.left) / r.width * (J.t1 - J.t0)); }; o.style.touchAction = 'none'; o.onpointerdown = e => { o.setPointerCapture(e.pointerId); toggle(false); mv(e); }; o.onpointermove = e => { if (e.buttons) mv(e); }; o.onkeydown = e => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (s) { e.preventDefault(); go(t + s * Math.min(1, win / 20)); } };
   $('grid').onclick = e => { const r = $('grid').getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top, c = cells.find(c => x >= c[0] && x < c[0] + c[2] && y >= c[1] && y < c[1] + c[3]); if (c) { sel = c[4]; leg = c[5]; legBtn(); dirty = true; } };
   const ro = new ResizeObserver(() => { dirty = true; }); document.querySelectorAll('canvas').forEach(c => ro.observe(c)); document.fonts?.ready.then(() => { dirty = true; });
-  window.viewer = { go, zoom: v => { win = v; dirty = true; }, pick: s => { sel = s; dirty = true; } };
+  window.viewer = { go, toggle, redraw: () => { dirty = true; }, zoom: v => { win = v; dirty = true; }, pick: s => { sel = s; dirty = true; } };
   requestAnimationFrame(loop); SP = await get('data/spikes.bin'); dirty = true;
 }
 start().catch(e => { $('clock').textContent = '讀取失敗，請重新整理'; console.error(e); });
