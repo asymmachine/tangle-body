@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><title>離散命令到連續肌肉</title>
+<meta name="claude:search" content="四足仿生機器人一次實跑的信號檢視器：大語言模型的推理與命令、36 個肌肉與電機的連續波形、每塊肌肉 32 條肌束的受力與關節轉動，對齊同一條時間軸，可播放、縮放、點選。橙色是離散信號，藍色是連續信號。類似示波器。">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#191919);--ink:light-dark(#191919,#efefef);--dim:light-dark(#5e5e5e,#a6a6a6);--line:light-dark(#dcdcdc,#3a3a3a);--soft:light-dark(#f4f4f4,#232323);--dis:light-dark(#f47230,#e76624);--con:light-dark(#257de0,#338ced);--mot:light-dark(#00b894,#00a888);--sel:light-dark(#fff1e8,#33251d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:120px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+main,header,.bar>div{max-width:1240px;margin:auto;padding-inline:max(16px,3vw)}
+header{padding-block:28px 14px}h1{font-size:clamp(28px,4.4vw,42px);line-height:1.15;margin:0 0 8px}h2{font-size:22px;line-height:1.3;margin:0 0 4px}
+p{margin:0 0 10px;max-width:46em}.dim{color:var(--dim)}section{padding-block:26px}section+section{border-top:1px solid var(--line)}
+i.k{display:inline-block;width:14px;height:14px;border-radius:3px;vertical-align:-2px;margin-right:5px}
+.d{background:var(--dis)}.c{background:var(--con)}.m{background:var(--mot)}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line);padding-block:8px}
+.ctl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,select{font:inherit;font-size:15px;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 13px;cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:2px solid var(--con);outline-offset:2px}
+#clock{font-variant-numeric:tabular-nums;font-weight:700;min-width:5.2em}
+canvas{display:block;width:100%;touch-action:pan-y}#over{height:54px;cursor:pointer;margin-top:6px}
+.llm{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,1fr);gap:20px;margin-top:12px}
+.llm h3,.j h3{font-size:15px;margin:0 0 4px;color:var(--dim);font-weight:500}.llm p{font-size:17px;margin:0}
+#cmd{font:500 17px/1.5 ui-monospace,Menlo,monospace;background:var(--sel);border-radius:6px;padding:10px 12px;overflow-wrap:anywhere}
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+#ladder{height:560px}#grid{height:640px;cursor:pointer}
+.j{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:24px;margin-top:10px}#leg{height:430px}#bund{height:150px}#jt{height:430px}
+#now{font-size:17px;font-weight:500;min-height:3.2em}
+table{border-collapse:collapse;width:100%;margin-top:10px;font-size:15px}th,td{text-align:left;padding:9px 12px 9px 0;border-top:1px solid var(--line);vertical-align:top}th{color:var(--dim);font-weight:500}
+a{color:var(--con)}summary{cursor:pointer;min-height:44px;line-height:44px}pre{white-space:pre-wrap;font-size:13px;margin:0}
+.hold{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:4px 16px;margin-top:12px;align-items:center}
+.hold div.r{display:flex;gap:4px;flex-wrap:wrap}.hold span{font-size:14px;padding:4px 9px;border-radius:5px;border:1px solid var(--line);font-variant-numeric:tabular-nums}.hold .ok{background:var(--con);color:#fff;border-color:transparent}.hold .no{color:var(--dim)}
+#legs{display:none}@media(max-width:680px){#legs{display:flex}}
+@media(max-width:760px){.llm,.j{grid-template-columns:minmax(0,1fr)}.hold{grid-template-columns:minmax(0,1fr)}#grid{height:560px}
+.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{border:0;padding:2px 0}.stack td::before{content:attr(data-l) "　";color:var(--dim)}.stack td:first-child{font-weight:700}.stack td:first-child::before{content:""}}
+</style></head><body>
+<header><h1>離散命令怎樣變成連續的肌肉動作</h1>
+<p>一次 55 秒的模擬行走：大模型只發了 5 次命令，中間全靠下面幾層補成連續信號。<br><i class="k d"></i>離散信號　<i class="k c"></i>連續信號（肌肉）　<i class="k m"></i>連續信號（電機）</p></header>
+<div class="bar"><div><div class="ctl"><button id="play">播放</button><span id="clock">讀取中</span>
+<label>速度 <select id="rate"><option value="1">1×</option><option value="0.25" selected>0.25×</option><option value="0.05">0.05×</option></select></label>
+<span class="ctl" id="zoom" role="group" aria-label="時間窗"></span></div><canvas id="over" tabindex="0" role="slider" aria-label="時間" aria-valuemin="0" aria-valuemax="55"></canvas></div></div>
+<main>
+<section><h2>大模型：看到什麼、怎麼想、發出什麼</h2><div class="steps" id="steps"></div>
+<div class="llm"><div><h3>看到</h3><p id="see"></p></div><div><h3>推理</h3><p id="why"></p></div><div><h3>命令</h3><div id="cmd"></div><p class="dim" id="lat" style="font-size:15px;margin-top:6px"></p></div></div>
+<details><summary>大模型收到的原文</summary><pre id="obs" class="dim"></pre></details></section>
+<section><h2>同一刻，信號穿過每一層</h2><p class="dim">從上到下是一條命令走到關節的路。拉近時間窗就能看到：離散的階梯與脈衝，在下一層被抹成連續曲線。</p><canvas id="ladder" role="img" aria-label="各層信號"></canvas></section>
+<section><h2>28 塊肌肉與 8 個電機的輸出波形</h2><p class="dim">肌肉畫張力，電機畫力矩（中線為零）。同一列刻度相同。點任何一格，下方看它怎樣作用在關節上。</p><div class="steps" id="legs"></div><canvas id="grid" role="img" aria-label="36 個執行器的波形"></canvas></section>
+<section><h2 id="jh">關節受力</h2><p id="now"></p>
+<div class="j"><div><h3>腿的側面：線越粗，張力越大；黑線是選中的肌肉</h3><canvas id="leg" role="img" aria-label="腿部側視圖"></canvas></div><div><div id="bw"><h3 id="bh">32 條肌束各自的張力</h3><canvas id="bund" role="img" aria-label="肌束張力"></canvas></div><canvas id="jt" role="img" aria-label="受力與轉動"></canvas></div></div></section>
+<section><h2>怎樣用離散信號控制不同尺度</h2><p><b>離散信號不要去描述波形，只改下一層的目標或參數；波形由下一層自己的動力學連續地長出來，並且一直看著身體修正。</b>每一層只需要比它控制的東西更新得快一點，所以越靠近身體越快，越靠近大模型越慢。</p>
+<table class="stack"><thead><tr><th>層</th><th>發出的離散信號</th><th>下一層怎樣把它變連續</th><th>被控制的東西變化多快</th></tr></thead><tbody>
+<tr><td data-l="層">大模型</td><td data-l="離散信號">目標：去哪站。55 秒 5 次</td><td data-l="變連續">本地導航不停朝目標修正</td><td data-l="變化">路線，十秒級</td></tr>
+<tr><td data-l="層">本地導航</td><td data-l="離散信號">速度與轉向，每秒 10 次</td><td data-l="變連續">限制變化率，階梯抹成斜坡；步態相位連續轉</td><td data-l="變化">身體速度，約 1 Hz 以內</td></tr>
+<tr><td data-l="層">脊髓</td><td data-l="離散信號">每塊肌肉的驅動，每秒 500 次</td><td data-l="變連續">募集多少運動單位、每個放電多快</td><td data-l="變化">驅動，約 47 Hz 以內</td></tr>
+<tr><td data-l="層">運動單位</td><td data-l="離散信號">脈衝，全身每秒約 3 萬個</td><td data-l="變連續">每個脈衝引起一次 18 到 45 毫秒的抽動，上百個疊加就平滑了</td><td data-l="變化">張力，約 19 Hz 以內</td></tr>
+<tr><td data-l="層">肌束、肌腱、骨頭</td><td data-l="離散信號">沒有，全是連續物理</td><td data-l="變連續">彈性與慣性再濾一次</td><td data-l="變化">關節角度，約 7 Hz 以內</td></tr></tbody></table>
+<p class="dim" style="font-size:14px">「變化多快」取這次實跑裡 95% 變動能量所在的頻率上限，各通道的中位數。</p>
+<h2 style="margin-top:26px">每一層最慢能多慢</h2>
+<p>同一段彎路加一次側推，六個場地。每次只把一層改成「隔一段時間才更新，中間保持不變」，看幾次能走完。藍色是六次全過。</p>
+<div class="hold" id="hold"></div>
+<p style="margin-top:14px"><b>三個結論。</b>身體速度每 2 秒更新一次就夠。肌肉驅動要每秒 50 次；讓肌肉在兩次更新之間按自己的長度和速度做反射，每秒 25 次也能六次全過。只播放事先錄好的平均波形則一次都走不完：波形再連續，不看身體也沒用。</p>
+<p class="dim" style="font-size:14px">反射的兩個增益在另外兩個場地上挑選，再用這六個場地確認；增益換一組可能就會跌倒，還不穩健。力矩一列同時影響肌肉和電機，不能當作肌肉與電機的比較。全部是模擬。</p>
+<h2 style="margin-top:26px">2024 年以來可以參考的做法</h2>
+<table class="stack"><thead><tr><th>做法</th><th>怎樣連接離散與連續</th><th>我們借什麼</th></tr></thead><tbody id="refs"></tbody></table>
+<p style="margin-top:16px"><b>建議的接法。</b>大模型只發目標和模式。中間換成學出來的小模型，每秒 2 到 10 次發一小組「頻率係數」：低頻係數定大動作，高頻係數補細節，這就是用離散符號直接指定尺度。肌肉模組收到的是目標長度和驅動，每秒 25 到 50 次，模組內部以 500 Hz 做反射。中間這一層現在是手寫的，是下一個該做的實驗。</p>
+</section>
+</main>
+<script src="signals.js"></script></body></html>
