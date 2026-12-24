@@ -1,0 +1,181 @@
+{
+"gain": [
+1,
+0.5
+],
+"tried": {
+"(0, 0)": 7.7,
+"(0, 0.5)": 37.0,
+"(0, 1.5)": 11.7,
+"(1, 0)": 39.1,
+"(1, 0.5)": 60,
+"(1, 1.5)": 12.100000000000001,
+"(3, 0)": 8.399999999999999,
+"(3, 0.5)": 35.5,
+"(3, 1.5)": 60
+},
+"runs": [
+{
+"layer": "reflex",
+"f": 50,
+"seed": 0,
+"done": "success",
+"t": 12.2,
+"reached": 3,
+"tilt": 14.1
+},
+{
+"layer": "reflex",
+"f": 50,
+"seed": 1,
+"done": "success",
+"t": 12.0,
+"reached": 3,
+"tilt": 6.9
+},
+{
+"layer": "reflex",
+"f": 50,
+"seed": 2,
+"done": "success",
+"t": 12.5,
+"reached": 3,
+"tilt": 7.8
+},
+{
+"layer": "reflex",
+"f": 50,
+"seed": 3,
+"done": "success",
+"t": 12.4,
+"reached": 3,
+"tilt": 8.5
+},
+{
+"layer": "reflex",
+"f": 50,
+"seed": 4,
+"done": "success",
+"t": 12.3,
+"reached": 3,
+"tilt": 12.7
+},
+{
+"layer": "reflex",
+"f": 50,
+"seed": 5,
+"done": "success",
+"t": 13.0,
+"reached": 3,
+"tilt": 9.3
+},
+{
+"layer": "reflex",
+"f": 25,
+"seed": 0,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 19.5
+},
+{
+"layer": "reflex",
+"f": 25,
+"seed": 1,
+"done": "success",
+"t": 12.7,
+"reached": 3,
+"tilt": 10.3
+},
+{
+"layer": "reflex",
+"f": 25,
+"seed": 2,
+"done": "success",
+"t": 12.6,
+"reached": 3,
+"tilt": 8.1
+},
+{
+"layer": "reflex",
+"f": 25,
+"seed": 3,
+"done": "success",
+"t": 12.4,
+"reached": 3,
+"tilt": 7.5
+},
+{
+"layer": "reflex",
+"f": 25,
+"seed": 4,
+"done": "success",
+"t": 13.0,
+"reached": 3,
+"tilt": 23.5
+},
+{
+"layer": "reflex",
+"f": 25,
+"seed": 5,
+"done": "success",
+"t": 13.4,
+"reached": 3,
+"tilt": 9.7
+},
+{
+"layer": "reflex",
+"f": 12.5,
+"seed": 0,
+"done": "fell",
+"t": 10.0,
+"reached": 2,
+"tilt": 47.0
+},
+{
+"layer": "reflex",
+"f": 12.5,
+"seed": 1,
+"done": "fell",
+"t": 2.7,
+"reached": 0,
+"tilt": 47.6
+},
+{
+"layer": "reflex",
+"f": 12.5,
+"seed": 2,
+"done": "fell",
+"t": 5.5,
+"reached": 1,
+"tilt": 42.2
+},
+{
+"layer": "reflex",
+"f": 12.5,
+"seed": 3,
+"done": "fell",
+"t": 3.9,
+"reached": 0,
+"tilt": 47.8
+},
+{
+"layer": "reflex",
+"f": 12.5,
+"seed": 4,
+"done": "fell",
+"t": 4.7,
+"reached": 1,
+"tilt": 47.9
+},
+{
+"layer": "reflex",
+"f": 12.5,
+"seed": 5,
+"done": "fell",
+"t": 3.9,
+"reached": 1,
+"tilt": 46.7
+}
+]
+}
