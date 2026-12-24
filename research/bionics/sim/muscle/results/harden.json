@@ -1,0 +1,7202 @@
+[
+{
+"cond": "正常",
+"name": "手寫",
+"seed": 300,
+"done": "success",
+"t": 12.3,
+"reached": 3,
+"tilt": 4.5,
+"hurt": "RR.VAS"
+},
+{
+"cond": "正常",
+"name": "手寫",
+"seed": 301,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 2.4,
+"hurt": "RR.SOL"
+},
+{
+"cond": "正常",
+"name": "手寫",
+"seed": 302,
+"done": "success",
+"t": 14.0,
+"reached": 3,
+"tilt": 4.5,
+"hurt": "FL.VAS"
+},
+{
+"cond": "正常",
+"name": "手寫",
+"seed": 303,
+"done": "success",
+"t": 13.0,
+"reached": 3,
+"tilt": 3.1,
+"hurt": "FL.VAS"
+},
+{
+"cond": "正常",
+"name": "手寫",
+"seed": 304,
+"done": "success",
+"t": 13.9,
+"reached": 3,
+"tilt": 2.9,
+"hurt": "FR.SOL"
+},
+{
+"cond": "正常",
+"name": "手寫",
+"seed": 305,
+"done": "success",
+"t": 13.9,
+"reached": 3,
+"tilt": 5.1,
+"hurt": "FR.SOL"
+},
+{
+"cond": "正常",
+"name": "手寫",
+"seed": 306,
+"done": "success",
+"t": 12.8,
+"reached": 3,
+"tilt": 2.8,
+"hurt": "RL.VAS"
+},
+{
+"cond": "正常",
+"name": "手寫",
+"seed": 307,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 2.6,
+"hurt": "FL.SOL"
+},
+{
+"cond": "正常",
+"name": "手寫",
+"seed": 308,
+"done": "success",
+"t": 12.2,
+"reached": 3,
+"tilt": 4.4,
+"hurt": "FR.SOL"
+},
+{
+"cond": "正常",
+"name": "手寫",
+"seed": 309,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 2.8,
+"hurt": "RR.SOL"
+},
+{
+"cond": "正常",
+"name": "手寫",
+"seed": 310,
+"done": "success",
+"t": 14.1,
+"reached": 3,
+"tilt": 3.0,
+"hurt": "RL.VAS"
+},
+{
+"cond": "正常",
+"name": "手寫",
+"seed": 311,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 3.2,
+"hurt": "RR.VAS"
+},
+{
+"cond": "正常",
+"name": "手寫+反射",
+"seed": 300,
+"done": "success",
+"t": 12.3,
+"reached": 3,
+"tilt": 4.5,
+"hurt": "RR.VAS"
+},
+{
+"cond": "正常",
+"name": "手寫+反射",
+"seed": 301,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 2.4,
+"hurt": "RR.SOL"
+},
+{
+"cond": "正常",
+"name": "手寫+反射",
+"seed": 302,
+"done": "success",
+"t": 14.0,
+"reached": 3,
+"tilt": 4.5,
+"hurt": "FL.VAS"
+},
+{
+"cond": "正常",
+"name": "手寫+反射",
+"seed": 303,
+"done": "success",
+"t": 13.0,
+"reached": 3,
+"tilt": 3.1,
+"hurt": "FL.VAS"
+},
+{
+"cond": "正常",
+"name": "手寫+反射",
+"seed": 304,
+"done": "success",
+"t": 13.9,
+"reached": 3,
+"tilt": 2.9,
+"hurt": "FR.SOL"
+},
+{
+"cond": "正常",
+"name": "手寫+反射",
+"seed": 305,
+"done": "success",
+"t": 13.9,
+"reached": 3,
+"tilt": 5.1,
+"hurt": "FR.SOL"
+},
+{
+"cond": "正常",
+"name": "手寫+反射",
+"seed": 306,
+"done": "success",
+"t": 12.8,
+"reached": 3,
+"tilt": 2.8,
+"hurt": "RL.VAS"
+},
+{
+"cond": "正常",
+"name": "手寫+反射",
+"seed": 307,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 2.6,
+"hurt": "FL.SOL"
+},
+{
+"cond": "正常",
+"name": "手寫+反射",
+"seed": 308,
+"done": "success",
+"t": 12.2,
+"reached": 3,
+"tilt": 4.4,
+"hurt": "FR.SOL"
+},
+{
+"cond": "正常",
+"name": "手寫+反射",
+"seed": 309,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 2.8,
+"hurt": "RR.SOL"
+},
+{
+"cond": "正常",
+"name": "手寫+反射",
+"seed": 310,
+"done": "success",
+"t": 14.1,
+"reached": 3,
+"tilt": 3.0,
+"hurt": "RL.VAS"
+},
+{
+"cond": "正常",
+"name": "手寫+反射",
+"seed": 311,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 3.2,
+"hurt": "RR.VAS"
+},
+{
+"cond": "正常",
+"name": "上一輪網路",
+"seed": 300,
+"done": "success",
+"t": 12.3,
+"reached": 3,
+"tilt": 5.0,
+"hurt": "RR.VAS"
+},
+{
+"cond": "正常",
+"name": "上一輪網路",
+"seed": 301,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 2.7,
+"hurt": "RR.SOL"
+},
+{
+"cond": "正常",
+"name": "上一輪網路",
+"seed": 302,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 4.5,
+"hurt": "FL.VAS"
+},
+{
+"cond": "正常",
+"name": "上一輪網路",
+"seed": 303,
+"done": "success",
+"t": 12.9,
+"reached": 3,
+"tilt": 5.0,
+"hurt": "FL.VAS"
+},
+{
+"cond": "正常",
+"name": "上一輪網路",
+"seed": 304,
+"done": "success",
+"t": 14.0,
+"reached": 3,
+"tilt": 3.1,
+"hurt": "FR.SOL"
+},
+{
+"cond": "正常",
+"name": "上一輪網路",
+"seed": 305,
+"done": "success",
+"t": 13.9,
+"reached": 3,
+"tilt": 2.4,
+"hurt": "FR.SOL"
+},
+{
+"cond": "正常",
+"name": "上一輪網路",
+"seed": 306,
+"done": "success",
+"t": 12.7,
+"reached": 3,
+"tilt": 3.8,
+"hurt": "RL.VAS"
+},
+{
+"cond": "正常",
+"name": "上一輪網路",
+"seed": 307,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 3.3,
+"hurt": "FL.SOL"
+},
+{
+"cond": "正常",
+"name": "上一輪網路",
+"seed": 308,
+"done": "success",
+"t": 12.2,
+"reached": 3,
+"tilt": 5.3,
+"hurt": "FR.SOL"
+},
+{
+"cond": "正常",
+"name": "上一輪網路",
+"seed": 309,
+"done": "success",
+"t": 14.0,
+"reached": 3,
+"tilt": 3.8,
+"hurt": "RR.SOL"
+},
+{
+"cond": "正常",
+"name": "上一輪網路",
+"seed": 310,
+"done": "success",
+"t": 14.2,
+"reached": 3,
+"tilt": 4.8,
+"hurt": "RL.VAS"
+},
+{
+"cond": "正常",
+"name": "上一輪網路",
+"seed": 311,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 3.6,
+"hurt": "RR.VAS"
+},
+{
+"cond": "正常",
+"name": "重訓網路",
+"seed": 300,
+"done": "success",
+"t": 12.3,
+"reached": 3,
+"tilt": 4.9,
+"hurt": "RR.VAS"
+},
+{
+"cond": "正常",
+"name": "重訓網路",
+"seed": 301,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 4.4,
+"hurt": "RR.SOL"
+},
+{
+"cond": "正常",
+"name": "重訓網路",
+"seed": 302,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 3.4,
+"hurt": "FL.VAS"
+},
+{
+"cond": "正常",
+"name": "重訓網路",
+"seed": 303,
+"done": "success",
+"t": 12.9,
+"reached": 3,
+"tilt": 5.8,
+"hurt": "FL.VAS"
+},
+{
+"cond": "正常",
+"name": "重訓網路",
+"seed": 304,
+"done": "success",
+"t": 14.5,
+"reached": 3,
+"tilt": 3.9,
+"hurt": "FR.SOL"
+},
+{
+"cond": "正常",
+"name": "重訓網路",
+"seed": 305,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 3.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "正常",
+"name": "重訓網路",
+"seed": 306,
+"done": "success",
+"t": 12.6,
+"reached": 3,
+"tilt": 3.9,
+"hurt": "RL.VAS"
+},
+{
+"cond": "正常",
+"name": "重訓網路",
+"seed": 307,
+"done": "success",
+"t": 13.3,
+"reached": 3,
+"tilt": 5.1,
+"hurt": "FL.SOL"
+},
+{
+"cond": "正常",
+"name": "重訓網路",
+"seed": 308,
+"done": "success",
+"t": 12.3,
+"reached": 3,
+"tilt": 4.9,
+"hurt": "FR.SOL"
+},
+{
+"cond": "正常",
+"name": "重訓網路",
+"seed": 309,
+"done": "success",
+"t": 14.1,
+"reached": 3,
+"tilt": 5.1,
+"hurt": "RR.SOL"
+},
+{
+"cond": "正常",
+"name": "重訓網路",
+"seed": 310,
+"done": "success",
+"t": 14.0,
+"reached": 3,
+"tilt": 4.9,
+"hurt": "RL.VAS"
+},
+{
+"cond": "正常",
+"name": "重訓網路",
+"seed": 311,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 4.8,
+"hurt": "RR.VAS"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "手寫",
+"seed": 300,
+"done": "success",
+"t": 11.2,
+"reached": 3,
+"tilt": 7.3,
+"hurt": "RR.VAS"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "手寫",
+"seed": 301,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 3.4,
+"hurt": "RR.SOL"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "手寫",
+"seed": 302,
+"done": "success",
+"t": 11.9,
+"reached": 3,
+"tilt": 4.4,
+"hurt": "FL.VAS"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "手寫",
+"seed": 303,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 4.4,
+"hurt": "FL.VAS"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "手寫",
+"seed": 304,
+"done": "success",
+"t": 14.4,
+"reached": 3,
+"tilt": 2.9,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "手寫",
+"seed": 305,
+"done": "success",
+"t": 14.1,
+"reached": 3,
+"tilt": 4.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "手寫",
+"seed": 306,
+"done": "success",
+"t": 12.8,
+"reached": 3,
+"tilt": 3.6,
+"hurt": "RL.VAS"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "手寫",
+"seed": 307,
+"done": "success",
+"t": 14.0,
+"reached": 3,
+"tilt": 3.0,
+"hurt": "FL.SOL"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "手寫",
+"seed": 308,
+"done": "success",
+"t": 12.8,
+"reached": 3,
+"tilt": 3.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "手寫",
+"seed": 309,
+"done": "success",
+"t": 12.8,
+"reached": 3,
+"tilt": 3.7,
+"hurt": "RR.SOL"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "手寫",
+"seed": 310,
+"done": "success",
+"t": 14.0,
+"reached": 3,
+"tilt": 6.8,
+"hurt": "RL.VAS"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "手寫",
+"seed": 311,
+"done": "success",
+"t": 11.9,
+"reached": 3,
+"tilt": 4.0,
+"hurt": "RR.VAS"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "手寫+反射",
+"seed": 300,
+"done": "success",
+"t": 11.2,
+"reached": 3,
+"tilt": 7.3,
+"hurt": "RR.VAS"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "手寫+反射",
+"seed": 301,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 3.4,
+"hurt": "RR.SOL"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "手寫+反射",
+"seed": 302,
+"done": "success",
+"t": 11.9,
+"reached": 3,
+"tilt": 4.4,
+"hurt": "FL.VAS"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "手寫+反射",
+"seed": 303,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 4.4,
+"hurt": "FL.VAS"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "手寫+反射",
+"seed": 304,
+"done": "success",
+"t": 14.4,
+"reached": 3,
+"tilt": 2.9,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "手寫+反射",
+"seed": 305,
+"done": "success",
+"t": 14.1,
+"reached": 3,
+"tilt": 4.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "手寫+反射",
+"seed": 306,
+"done": "success",
+"t": 12.8,
+"reached": 3,
+"tilt": 3.6,
+"hurt": "RL.VAS"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "手寫+反射",
+"seed": 307,
+"done": "success",
+"t": 14.0,
+"reached": 3,
+"tilt": 3.0,
+"hurt": "FL.SOL"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "手寫+反射",
+"seed": 308,
+"done": "success",
+"t": 12.8,
+"reached": 3,
+"tilt": 3.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "手寫+反射",
+"seed": 309,
+"done": "success",
+"t": 12.8,
+"reached": 3,
+"tilt": 3.7,
+"hurt": "RR.SOL"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "手寫+反射",
+"seed": 310,
+"done": "success",
+"t": 14.0,
+"reached": 3,
+"tilt": 6.8,
+"hurt": "RL.VAS"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "手寫+反射",
+"seed": 311,
+"done": "success",
+"t": 11.9,
+"reached": 3,
+"tilt": 4.0,
+"hurt": "RR.VAS"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "上一輪網路",
+"seed": 300,
+"done": "fell",
+"t": 8.1,
+"reached": 1,
+"tilt": 47.9,
+"hurt": "RR.VAS"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "上一輪網路",
+"seed": 301,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 9.9,
+"hurt": "RR.SOL"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "上一輪網路",
+"seed": 302,
+"done": "success",
+"t": 14.3,
+"reached": 3,
+"tilt": 6.8,
+"hurt": "FL.VAS"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "上一輪網路",
+"seed": 303,
+"done": "success",
+"t": 16.2,
+"reached": 3,
+"tilt": 11.8,
+"hurt": "FL.VAS"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "上一輪網路",
+"seed": 304,
+"done": "success",
+"t": 16.7,
+"reached": 3,
+"tilt": 5.6,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "上一輪網路",
+"seed": 305,
+"done": "success",
+"t": 15.6,
+"reached": 3,
+"tilt": 6.5,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "上一輪網路",
+"seed": 306,
+"done": "fell",
+"t": 4.2,
+"reached": 0,
+"tilt": 47.3,
+"hurt": "RL.VAS"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "上一輪網路",
+"seed": 307,
+"done": "success",
+"t": 16.4,
+"reached": 3,
+"tilt": 6.6,
+"hurt": "FL.SOL"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "上一輪網路",
+"seed": 308,
+"done": "success",
+"t": 12.9,
+"reached": 3,
+"tilt": 5.1,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "上一輪網路",
+"seed": 309,
+"done": "fell",
+"t": 12.8,
+"reached": 2,
+"tilt": 47.0,
+"hurt": "RR.SOL"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "上一輪網路",
+"seed": 310,
+"done": "success",
+"t": 17.0,
+"reached": 3,
+"tilt": 9.3,
+"hurt": "RL.VAS"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "上一輪網路",
+"seed": 311,
+"done": "success",
+"t": 14.7,
+"reached": 3,
+"tilt": 9.8,
+"hurt": "RR.VAS"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "重訓網路",
+"seed": 300,
+"done": "success",
+"t": 11.6,
+"reached": 3,
+"tilt": 4.9,
+"hurt": "RR.VAS"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "重訓網路",
+"seed": 301,
+"done": "success",
+"t": 13.1,
+"reached": 3,
+"tilt": 5.9,
+"hurt": "RR.SOL"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "重訓網路",
+"seed": 302,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 5.2,
+"hurt": "FL.VAS"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "重訓網路",
+"seed": 303,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 4.6,
+"hurt": "FL.VAS"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "重訓網路",
+"seed": 304,
+"done": "success",
+"t": 15.2,
+"reached": 3,
+"tilt": 4.9,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "重訓網路",
+"seed": 305,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 4.1,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "重訓網路",
+"seed": 306,
+"done": "success",
+"t": 16.5,
+"reached": 3,
+"tilt": 5.7,
+"hurt": "RL.VAS"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "重訓網路",
+"seed": 307,
+"done": "success",
+"t": 15.2,
+"reached": 3,
+"tilt": 5.2,
+"hurt": "FL.SOL"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "重訓網路",
+"seed": 308,
+"done": "success",
+"t": 12.4,
+"reached": 3,
+"tilt": 5.1,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "重訓網路",
+"seed": 309,
+"done": "success",
+"t": 14.1,
+"reached": 3,
+"tilt": 6.4,
+"hurt": "RR.SOL"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "重訓網路",
+"seed": 310,
+"done": "success",
+"t": 15.4,
+"reached": 3,
+"tilt": 5.1,
+"hurt": "RL.VAS"
+},
+{
+"cond": "雜訊 1 倍",
+"name": "重訓網路",
+"seed": 311,
+"done": "success",
+"t": 13.0,
+"reached": 3,
+"tilt": 5.2,
+"hurt": "RR.VAS"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "手寫",
+"seed": 300,
+"done": "fell",
+"t": 2.8,
+"reached": 0,
+"tilt": 47.8,
+"hurt": "RR.VAS"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "手寫",
+"seed": 301,
+"done": "success",
+"t": 15.3,
+"reached": 3,
+"tilt": 5.8,
+"hurt": "RR.SOL"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "手寫",
+"seed": 302,
+"done": "fell",
+"t": 7.0,
+"reached": 1,
+"tilt": 40.2,
+"hurt": "FL.VAS"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "手寫",
+"seed": 303,
+"done": "success",
+"t": 14.5,
+"reached": 3,
+"tilt": 6.3,
+"hurt": "FL.VAS"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "手寫",
+"seed": 304,
+"done": "success",
+"t": 15.5,
+"reached": 3,
+"tilt": 4.4,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "手寫",
+"seed": 305,
+"done": "success",
+"t": 16.8,
+"reached": 3,
+"tilt": 6.3,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "手寫",
+"seed": 306,
+"done": "success",
+"t": 15.9,
+"reached": 3,
+"tilt": 4.6,
+"hurt": "RL.VAS"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "手寫",
+"seed": 307,
+"done": "success",
+"t": 15.2,
+"reached": 3,
+"tilt": 4.0,
+"hurt": "FL.SOL"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "手寫",
+"seed": 308,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 6.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "手寫",
+"seed": 309,
+"done": "fell",
+"t": 3.9,
+"reached": 1,
+"tilt": 46.9,
+"hurt": "RR.SOL"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "手寫",
+"seed": 310,
+"done": "fell",
+"t": 2.4,
+"reached": 0,
+"tilt": 47.4,
+"hurt": "RL.VAS"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "手寫",
+"seed": 311,
+"done": "success",
+"t": 12.7,
+"reached": 3,
+"tilt": 5.5,
+"hurt": "RR.VAS"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "手寫+反射",
+"seed": 300,
+"done": "fell",
+"t": 2.8,
+"reached": 0,
+"tilt": 47.8,
+"hurt": "RR.VAS"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "手寫+反射",
+"seed": 301,
+"done": "success",
+"t": 15.3,
+"reached": 3,
+"tilt": 5.8,
+"hurt": "RR.SOL"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "手寫+反射",
+"seed": 302,
+"done": "fell",
+"t": 7.0,
+"reached": 1,
+"tilt": 40.2,
+"hurt": "FL.VAS"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "手寫+反射",
+"seed": 303,
+"done": "success",
+"t": 14.5,
+"reached": 3,
+"tilt": 6.3,
+"hurt": "FL.VAS"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "手寫+反射",
+"seed": 304,
+"done": "success",
+"t": 15.5,
+"reached": 3,
+"tilt": 4.4,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "手寫+反射",
+"seed": 305,
+"done": "success",
+"t": 16.8,
+"reached": 3,
+"tilt": 6.3,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "手寫+反射",
+"seed": 306,
+"done": "success",
+"t": 15.9,
+"reached": 3,
+"tilt": 4.6,
+"hurt": "RL.VAS"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "手寫+反射",
+"seed": 307,
+"done": "success",
+"t": 15.2,
+"reached": 3,
+"tilt": 4.0,
+"hurt": "FL.SOL"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "手寫+反射",
+"seed": 308,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 6.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "手寫+反射",
+"seed": 309,
+"done": "fell",
+"t": 3.9,
+"reached": 1,
+"tilt": 46.9,
+"hurt": "RR.SOL"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "手寫+反射",
+"seed": 310,
+"done": "fell",
+"t": 2.4,
+"reached": 0,
+"tilt": 47.4,
+"hurt": "RL.VAS"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "手寫+反射",
+"seed": 311,
+"done": "success",
+"t": 12.7,
+"reached": 3,
+"tilt": 5.5,
+"hurt": "RR.VAS"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "上一輪網路",
+"seed": 300,
+"done": "fell",
+"t": 6.8,
+"reached": 1,
+"tilt": 46.6,
+"hurt": "RR.VAS"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "上一輪網路",
+"seed": 301,
+"done": "fell",
+"t": 6.2,
+"reached": 1,
+"tilt": 47.5,
+"hurt": "RR.SOL"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "上一輪網路",
+"seed": 302,
+"done": "fell",
+"t": 3.3,
+"reached": 0,
+"tilt": 46.4,
+"hurt": "FL.VAS"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "上一輪網路",
+"seed": 303,
+"done": "fell",
+"t": 2.6,
+"reached": 0,
+"tilt": 46.3,
+"hurt": "FL.VAS"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "上一輪網路",
+"seed": 304,
+"done": "fell",
+"t": 3.9,
+"reached": 0,
+"tilt": 47.9,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "上一輪網路",
+"seed": 305,
+"done": "fell",
+"t": 2.9,
+"reached": 0,
+"tilt": 47.3,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "上一輪網路",
+"seed": 306,
+"done": "fell",
+"t": 2.0,
+"reached": 0,
+"tilt": 46.4,
+"hurt": "RL.VAS"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "上一輪網路",
+"seed": 307,
+"done": "fell",
+"t": 4.2,
+"reached": 0,
+"tilt": 47.7,
+"hurt": "FL.SOL"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "上一輪網路",
+"seed": 308,
+"done": "fell",
+"t": 2.2,
+"reached": 0,
+"tilt": 46.1,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "上一輪網路",
+"seed": 309,
+"done": "fell",
+"t": 2.0,
+"reached": 0,
+"tilt": 47.4,
+"hurt": "RR.SOL"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "上一輪網路",
+"seed": 310,
+"done": "fell",
+"t": 3.4,
+"reached": 0,
+"tilt": 46.8,
+"hurt": "RL.VAS"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "上一輪網路",
+"seed": 311,
+"done": "fell",
+"t": 3.3,
+"reached": 0,
+"tilt": 47.0,
+"hurt": "RR.VAS"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "重訓網路",
+"seed": 300,
+"done": "success",
+"t": 11.4,
+"reached": 3,
+"tilt": 10.1,
+"hurt": "RR.VAS"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "重訓網路",
+"seed": 301,
+"done": "success",
+"t": 13.1,
+"reached": 3,
+"tilt": 8.3,
+"hurt": "RR.SOL"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "重訓網路",
+"seed": 302,
+"done": "success",
+"t": 14.4,
+"reached": 3,
+"tilt": 8.3,
+"hurt": "FL.VAS"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "重訓網路",
+"seed": 303,
+"done": "success",
+"t": 13.3,
+"reached": 3,
+"tilt": 26.9,
+"hurt": "FL.VAS"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "重訓網路",
+"seed": 304,
+"done": "success",
+"t": 16.7,
+"reached": 3,
+"tilt": 9.3,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "重訓網路",
+"seed": 305,
+"done": "success",
+"t": 13.1,
+"reached": 3,
+"tilt": 5.5,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "重訓網路",
+"seed": 306,
+"done": "timeout",
+"t": 26.1,
+"reached": 2,
+"tilt": 10.9,
+"hurt": "RL.VAS"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "重訓網路",
+"seed": 307,
+"done": "success",
+"t": 16.9,
+"reached": 3,
+"tilt": 6.0,
+"hurt": "FL.SOL"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "重訓網路",
+"seed": 308,
+"done": "success",
+"t": 14.0,
+"reached": 3,
+"tilt": 22.3,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "重訓網路",
+"seed": 309,
+"done": "success",
+"t": 18.0,
+"reached": 3,
+"tilt": 10.4,
+"hurt": "RR.SOL"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "重訓網路",
+"seed": 310,
+"done": "timeout",
+"t": 26.1,
+"reached": 2,
+"tilt": 16.4,
+"hurt": "RL.VAS"
+},
+{
+"cond": "雜訊 2 倍",
+"name": "重訓網路",
+"seed": 311,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 10.9,
+"hurt": "RR.VAS"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "手寫",
+"seed": 300,
+"done": "fell",
+"t": 2.0,
+"reached": 0,
+"tilt": 47.7,
+"hurt": "RR.VAS"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "手寫",
+"seed": 301,
+"done": "timeout",
+"t": 26.1,
+"reached": 1,
+"tilt": 26.5,
+"hurt": "RR.SOL"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "手寫",
+"seed": 302,
+"done": "fell",
+"t": 2.7,
+"reached": 0,
+"tilt": 41.3,
+"hurt": "FL.VAS"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "手寫",
+"seed": 303,
+"done": "success",
+"t": 17.6,
+"reached": 3,
+"tilt": 26.5,
+"hurt": "FL.VAS"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "手寫",
+"seed": 304,
+"done": "success",
+"t": 18.9,
+"reached": 3,
+"tilt": 5.4,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "手寫",
+"seed": 305,
+"done": "fell",
+"t": 3.9,
+"reached": 0,
+"tilt": 47.2,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "手寫",
+"seed": 306,
+"done": "fell",
+"t": 2.2,
+"reached": 0,
+"tilt": 47.2,
+"hurt": "RL.VAS"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "手寫",
+"seed": 307,
+"done": "fell",
+"t": 19.4,
+"reached": 1,
+"tilt": 40.2,
+"hurt": "FL.SOL"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "手寫",
+"seed": 308,
+"done": "success",
+"t": 22.1,
+"reached": 3,
+"tilt": 34.5,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "手寫",
+"seed": 309,
+"done": "fell",
+"t": 4.4,
+"reached": 1,
+"tilt": 45.7,
+"hurt": "RR.SOL"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "手寫",
+"seed": 310,
+"done": "fell",
+"t": 1.8,
+"reached": 0,
+"tilt": 47.2,
+"hurt": "RL.VAS"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "手寫",
+"seed": 311,
+"done": "fell",
+"t": 3.2,
+"reached": 1,
+"tilt": 41.8,
+"hurt": "RR.VAS"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "手寫+反射",
+"seed": 300,
+"done": "fell",
+"t": 2.0,
+"reached": 0,
+"tilt": 47.7,
+"hurt": "RR.VAS"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "手寫+反射",
+"seed": 301,
+"done": "timeout",
+"t": 26.1,
+"reached": 1,
+"tilt": 26.5,
+"hurt": "RR.SOL"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "手寫+反射",
+"seed": 302,
+"done": "fell",
+"t": 2.7,
+"reached": 0,
+"tilt": 41.3,
+"hurt": "FL.VAS"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "手寫+反射",
+"seed": 303,
+"done": "success",
+"t": 17.6,
+"reached": 3,
+"tilt": 26.5,
+"hurt": "FL.VAS"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "手寫+反射",
+"seed": 304,
+"done": "success",
+"t": 18.9,
+"reached": 3,
+"tilt": 5.4,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "手寫+反射",
+"seed": 305,
+"done": "fell",
+"t": 3.9,
+"reached": 0,
+"tilt": 47.2,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "手寫+反射",
+"seed": 306,
+"done": "fell",
+"t": 2.2,
+"reached": 0,
+"tilt": 47.2,
+"hurt": "RL.VAS"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "手寫+反射",
+"seed": 307,
+"done": "fell",
+"t": 19.4,
+"reached": 1,
+"tilt": 40.2,
+"hurt": "FL.SOL"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "手寫+反射",
+"seed": 308,
+"done": "success",
+"t": 22.1,
+"reached": 3,
+"tilt": 34.5,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "手寫+反射",
+"seed": 309,
+"done": "fell",
+"t": 4.4,
+"reached": 1,
+"tilt": 45.7,
+"hurt": "RR.SOL"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "手寫+反射",
+"seed": 310,
+"done": "fell",
+"t": 1.8,
+"reached": 0,
+"tilt": 47.2,
+"hurt": "RL.VAS"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "手寫+反射",
+"seed": 311,
+"done": "fell",
+"t": 3.2,
+"reached": 1,
+"tilt": 41.8,
+"hurt": "RR.VAS"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "上一輪網路",
+"seed": 300,
+"done": "fell",
+"t": 2.3,
+"reached": 0,
+"tilt": 47.5,
+"hurt": "RR.VAS"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "上一輪網路",
+"seed": 301,
+"done": "fell",
+"t": 1.9,
+"reached": 0,
+"tilt": 47.2,
+"hurt": "RR.SOL"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "上一輪網路",
+"seed": 302,
+"done": "fell",
+"t": 2.0,
+"reached": 0,
+"tilt": 47.4,
+"hurt": "FL.VAS"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "上一輪網路",
+"seed": 303,
+"done": "fell",
+"t": 2.3,
+"reached": 0,
+"tilt": 47.1,
+"hurt": "FL.VAS"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "上一輪網路",
+"seed": 304,
+"done": "fell",
+"t": 2.1,
+"reached": 0,
+"tilt": 47.1,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "上一輪網路",
+"seed": 305,
+"done": "fell",
+"t": 2.1,
+"reached": 0,
+"tilt": 47.9,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "上一輪網路",
+"seed": 306,
+"done": "fell",
+"t": 1.7,
+"reached": 0,
+"tilt": 46.0,
+"hurt": "RL.VAS"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "上一輪網路",
+"seed": 307,
+"done": "fell",
+"t": 2.5,
+"reached": 0,
+"tilt": 47.4,
+"hurt": "FL.SOL"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "上一輪網路",
+"seed": 308,
+"done": "fell",
+"t": 2.2,
+"reached": 0,
+"tilt": 46.4,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "上一輪網路",
+"seed": 309,
+"done": "fell",
+"t": 1.9,
+"reached": 0,
+"tilt": 47.2,
+"hurt": "RR.SOL"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "上一輪網路",
+"seed": 310,
+"done": "fell",
+"t": 2.3,
+"reached": 0,
+"tilt": 46.5,
+"hurt": "RL.VAS"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "上一輪網路",
+"seed": 311,
+"done": "fell",
+"t": 1.9,
+"reached": 0,
+"tilt": 46.2,
+"hurt": "RR.VAS"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "重訓網路",
+"seed": 300,
+"done": "fell",
+"t": 4.8,
+"reached": 1,
+"tilt": 47.3,
+"hurt": "RR.VAS"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "重訓網路",
+"seed": 301,
+"done": "fell",
+"t": 7.2,
+"reached": 1,
+"tilt": 47.6,
+"hurt": "RR.SOL"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "重訓網路",
+"seed": 302,
+"done": "fell",
+"t": 3.1,
+"reached": 0,
+"tilt": 47.8,
+"hurt": "FL.VAS"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "重訓網路",
+"seed": 303,
+"done": "fell",
+"t": 2.4,
+"reached": 0,
+"tilt": 47.4,
+"hurt": "FL.VAS"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "重訓網路",
+"seed": 304,
+"done": "fell",
+"t": 2.1,
+"reached": 0,
+"tilt": 47.9,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "重訓網路",
+"seed": 305,
+"done": "fell",
+"t": 4.3,
+"reached": 1,
+"tilt": 46.5,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "重訓網路",
+"seed": 306,
+"done": "fell",
+"t": 2.2,
+"reached": 0,
+"tilt": 47.3,
+"hurt": "RL.VAS"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "重訓網路",
+"seed": 307,
+"done": "fell",
+"t": 2.4,
+"reached": 0,
+"tilt": 47.5,
+"hurt": "FL.SOL"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "重訓網路",
+"seed": 308,
+"done": "fell",
+"t": 2.0,
+"reached": 0,
+"tilt": 47.0,
+"hurt": "FR.SOL"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "重訓網路",
+"seed": 309,
+"done": "fell",
+"t": 2.4,
+"reached": 0,
+"tilt": 47.8,
+"hurt": "RR.SOL"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "重訓網路",
+"seed": 310,
+"done": "fell",
+"t": 4.1,
+"reached": 0,
+"tilt": 46.4,
+"hurt": "RL.VAS"
+},
+{
+"cond": "雜訊 4 倍",
+"name": "重訓網路",
+"seed": 311,
+"done": "fell",
+"t": 1.9,
+"reached": 0,
+"tilt": 46.9,
+"hurt": "RR.VAS"
+},
+{
+"cond": "延遲 20 ms",
+"name": "手寫",
+"seed": 300,
+"done": "fell",
+"t": 1.8,
+"reached": 0,
+"tilt": 47.8,
+"hurt": "RR.VAS"
+},
+{
+"cond": "延遲 20 ms",
+"name": "手寫",
+"seed": 301,
+"done": "fell",
+"t": 2.2,
+"reached": 0,
+"tilt": 47.8,
+"hurt": "RR.SOL"
+},
+{
+"cond": "延遲 20 ms",
+"name": "手寫",
+"seed": 302,
+"done": "fell",
+"t": 1.8,
+"reached": 0,
+"tilt": 47.5,
+"hurt": "FL.VAS"
+},
+{
+"cond": "延遲 20 ms",
+"name": "手寫",
+"seed": 303,
+"done": "fell",
+"t": 1.9,
+"reached": 0,
+"tilt": 46.5,
+"hurt": "FL.VAS"
+},
+{
+"cond": "延遲 20 ms",
+"name": "手寫",
+"seed": 304,
+"done": "fell",
+"t": 2.1,
+"reached": 0,
+"tilt": 45.9,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 20 ms",
+"name": "手寫",
+"seed": 305,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 47.2,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 20 ms",
+"name": "手寫",
+"seed": 306,
+"done": "fell",
+"t": 1.6,
+"reached": 0,
+"tilt": 47.0,
+"hurt": "RL.VAS"
+},
+{
+"cond": "延遲 20 ms",
+"name": "手寫",
+"seed": 307,
+"done": "fell",
+"t": 1.9,
+"reached": 0,
+"tilt": 47.6,
+"hurt": "FL.SOL"
+},
+{
+"cond": "延遲 20 ms",
+"name": "手寫",
+"seed": 308,
+"done": "fell",
+"t": 3.1,
+"reached": 0,
+"tilt": 39.1,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 20 ms",
+"name": "手寫",
+"seed": 309,
+"done": "fell",
+"t": 2.2,
+"reached": 0,
+"tilt": 47.7,
+"hurt": "RR.SOL"
+},
+{
+"cond": "延遲 20 ms",
+"name": "手寫",
+"seed": 310,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 46.4,
+"hurt": "RL.VAS"
+},
+{
+"cond": "延遲 20 ms",
+"name": "手寫",
+"seed": 311,
+"done": "fell",
+"t": 2.2,
+"reached": 0,
+"tilt": 47.3,
+"hurt": "RR.VAS"
+},
+{
+"cond": "延遲 20 ms",
+"name": "手寫+反射",
+"seed": 300,
+"done": "fell",
+"t": 2.7,
+"reached": 0,
+"tilt": 47.7,
+"hurt": "RR.VAS"
+},
+{
+"cond": "延遲 20 ms",
+"name": "手寫+反射",
+"seed": 301,
+"done": "fell",
+"t": 6.8,
+"reached": 1,
+"tilt": 47.9,
+"hurt": "RR.SOL"
+},
+{
+"cond": "延遲 20 ms",
+"name": "手寫+反射",
+"seed": 302,
+"done": "fell",
+"t": 4.6,
+"reached": 1,
+"tilt": 41.8,
+"hurt": "FL.VAS"
+},
+{
+"cond": "延遲 20 ms",
+"name": "手寫+反射",
+"seed": 303,
+"done": "fell",
+"t": 3.4,
+"reached": 0,
+"tilt": 47.0,
+"hurt": "FL.VAS"
+},
+{
+"cond": "延遲 20 ms",
+"name": "手寫+反射",
+"seed": 304,
+"done": "fell",
+"t": 5.3,
+"reached": 0,
+"tilt": 47.4,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 20 ms",
+"name": "手寫+反射",
+"seed": 305,
+"done": "fell",
+"t": 2.2,
+"reached": 0,
+"tilt": 48.0,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 20 ms",
+"name": "手寫+反射",
+"seed": 306,
+"done": "fell",
+"t": 3.0,
+"reached": 0,
+"tilt": 47.0,
+"hurt": "RL.VAS"
+},
+{
+"cond": "延遲 20 ms",
+"name": "手寫+反射",
+"seed": 307,
+"done": "fell",
+"t": 3.2,
+"reached": 0,
+"tilt": 47.7,
+"hurt": "FL.SOL"
+},
+{
+"cond": "延遲 20 ms",
+"name": "手寫+反射",
+"seed": 308,
+"done": "fell",
+"t": 3.9,
+"reached": 0,
+"tilt": 47.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 20 ms",
+"name": "手寫+反射",
+"seed": 309,
+"done": "fell",
+"t": 5.1,
+"reached": 1,
+"tilt": 46.8,
+"hurt": "RR.SOL"
+},
+{
+"cond": "延遲 20 ms",
+"name": "手寫+反射",
+"seed": 310,
+"done": "fell",
+"t": 4.3,
+"reached": 0,
+"tilt": 47.4,
+"hurt": "RL.VAS"
+},
+{
+"cond": "延遲 20 ms",
+"name": "手寫+反射",
+"seed": 311,
+"done": "fell",
+"t": 4.2,
+"reached": 0,
+"tilt": 45.9,
+"hurt": "RR.VAS"
+},
+{
+"cond": "延遲 20 ms",
+"name": "上一輪網路",
+"seed": 300,
+"done": "success",
+"t": 12.0,
+"reached": 3,
+"tilt": 7.6,
+"hurt": "RR.VAS"
+},
+{
+"cond": "延遲 20 ms",
+"name": "上一輪網路",
+"seed": 301,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 3.7,
+"hurt": "RR.SOL"
+},
+{
+"cond": "延遲 20 ms",
+"name": "上一輪網路",
+"seed": 302,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 5.5,
+"hurt": "FL.VAS"
+},
+{
+"cond": "延遲 20 ms",
+"name": "上一輪網路",
+"seed": 303,
+"done": "success",
+"t": 12.8,
+"reached": 3,
+"tilt": 6.2,
+"hurt": "FL.VAS"
+},
+{
+"cond": "延遲 20 ms",
+"name": "上一輪網路",
+"seed": 304,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 4.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 20 ms",
+"name": "上一輪網路",
+"seed": 305,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 3.6,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 20 ms",
+"name": "上一輪網路",
+"seed": 306,
+"done": "success",
+"t": 12.6,
+"reached": 3,
+"tilt": 7.4,
+"hurt": "RL.VAS"
+},
+{
+"cond": "延遲 20 ms",
+"name": "上一輪網路",
+"seed": 307,
+"done": "success",
+"t": 13.3,
+"reached": 3,
+"tilt": 3.8,
+"hurt": "FL.SOL"
+},
+{
+"cond": "延遲 20 ms",
+"name": "上一輪網路",
+"seed": 308,
+"done": "success",
+"t": 12.1,
+"reached": 3,
+"tilt": 4.6,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 20 ms",
+"name": "上一輪網路",
+"seed": 309,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 5.0,
+"hurt": "RR.SOL"
+},
+{
+"cond": "延遲 20 ms",
+"name": "上一輪網路",
+"seed": 310,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 7.6,
+"hurt": "RL.VAS"
+},
+{
+"cond": "延遲 20 ms",
+"name": "上一輪網路",
+"seed": 311,
+"done": "fell",
+"t": 10.0,
+"reached": 2,
+"tilt": 46.6,
+"hurt": "RR.VAS"
+},
+{
+"cond": "延遲 20 ms",
+"name": "重訓網路",
+"seed": 300,
+"done": "success",
+"t": 11.9,
+"reached": 3,
+"tilt": 4.5,
+"hurt": "RR.VAS"
+},
+{
+"cond": "延遲 20 ms",
+"name": "重訓網路",
+"seed": 301,
+"done": "success",
+"t": 13.4,
+"reached": 3,
+"tilt": 4.5,
+"hurt": "RR.SOL"
+},
+{
+"cond": "延遲 20 ms",
+"name": "重訓網路",
+"seed": 302,
+"done": "success",
+"t": 13.4,
+"reached": 3,
+"tilt": 4.1,
+"hurt": "FL.VAS"
+},
+{
+"cond": "延遲 20 ms",
+"name": "重訓網路",
+"seed": 303,
+"done": "success",
+"t": 12.8,
+"reached": 3,
+"tilt": 6.3,
+"hurt": "FL.VAS"
+},
+{
+"cond": "延遲 20 ms",
+"name": "重訓網路",
+"seed": 304,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 5.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 20 ms",
+"name": "重訓網路",
+"seed": 305,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 5.0,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 20 ms",
+"name": "重訓網路",
+"seed": 306,
+"done": "success",
+"t": 13.0,
+"reached": 3,
+"tilt": 3.3,
+"hurt": "RL.VAS"
+},
+{
+"cond": "延遲 20 ms",
+"name": "重訓網路",
+"seed": 307,
+"done": "success",
+"t": 13.1,
+"reached": 3,
+"tilt": 5.8,
+"hurt": "FL.SOL"
+},
+{
+"cond": "延遲 20 ms",
+"name": "重訓網路",
+"seed": 308,
+"done": "success",
+"t": 12.2,
+"reached": 3,
+"tilt": 4.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 20 ms",
+"name": "重訓網路",
+"seed": 309,
+"done": "success",
+"t": 14.2,
+"reached": 3,
+"tilt": 5.2,
+"hurt": "RR.SOL"
+},
+{
+"cond": "延遲 20 ms",
+"name": "重訓網路",
+"seed": 310,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 6.3,
+"hurt": "RL.VAS"
+},
+{
+"cond": "延遲 20 ms",
+"name": "重訓網路",
+"seed": 311,
+"done": "success",
+"t": 13.3,
+"reached": 3,
+"tilt": 3.8,
+"hurt": "RR.VAS"
+},
+{
+"cond": "延遲 50 ms",
+"name": "手寫",
+"seed": 300,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 47.8,
+"hurt": "RR.VAS"
+},
+{
+"cond": "延遲 50 ms",
+"name": "手寫",
+"seed": 301,
+"done": "fell",
+"t": 1.8,
+"reached": 0,
+"tilt": 46.2,
+"hurt": "RR.SOL"
+},
+{
+"cond": "延遲 50 ms",
+"name": "手寫",
+"seed": 302,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 47.4,
+"hurt": "FL.VAS"
+},
+{
+"cond": "延遲 50 ms",
+"name": "手寫",
+"seed": 303,
+"done": "fell",
+"t": 1.6,
+"reached": 0,
+"tilt": 47.5,
+"hurt": "FL.VAS"
+},
+{
+"cond": "延遲 50 ms",
+"name": "手寫",
+"seed": 304,
+"done": "fell",
+"t": 1.9,
+"reached": 0,
+"tilt": 40.0,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 50 ms",
+"name": "手寫",
+"seed": 305,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 45.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 50 ms",
+"name": "手寫",
+"seed": 306,
+"done": "fell",
+"t": 1.8,
+"reached": 0,
+"tilt": 44.1,
+"hurt": "RL.VAS"
+},
+{
+"cond": "延遲 50 ms",
+"name": "手寫",
+"seed": 307,
+"done": "fell",
+"t": 1.7,
+"reached": 0,
+"tilt": 47.8,
+"hurt": "FL.SOL"
+},
+{
+"cond": "延遲 50 ms",
+"name": "手寫",
+"seed": 308,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 47.5,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 50 ms",
+"name": "手寫",
+"seed": 309,
+"done": "fell",
+"t": 1.7,
+"reached": 0,
+"tilt": 48.0,
+"hurt": "RR.SOL"
+},
+{
+"cond": "延遲 50 ms",
+"name": "手寫",
+"seed": 310,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 46.5,
+"hurt": "RL.VAS"
+},
+{
+"cond": "延遲 50 ms",
+"name": "手寫",
+"seed": 311,
+"done": "fell",
+"t": 1.9,
+"reached": 0,
+"tilt": 47.1,
+"hurt": "RR.VAS"
+},
+{
+"cond": "延遲 50 ms",
+"name": "手寫+反射",
+"seed": 300,
+"done": "fell",
+"t": 2.1,
+"reached": 0,
+"tilt": 45.1,
+"hurt": "RR.VAS"
+},
+{
+"cond": "延遲 50 ms",
+"name": "手寫+反射",
+"seed": 301,
+"done": "fell",
+"t": 4.7,
+"reached": 0,
+"tilt": 37.4,
+"hurt": "RR.SOL"
+},
+{
+"cond": "延遲 50 ms",
+"name": "手寫+反射",
+"seed": 302,
+"done": "fell",
+"t": 2.7,
+"reached": 0,
+"tilt": 46.7,
+"hurt": "FL.VAS"
+},
+{
+"cond": "延遲 50 ms",
+"name": "手寫+反射",
+"seed": 303,
+"done": "fell",
+"t": 2.6,
+"reached": 0,
+"tilt": 47.3,
+"hurt": "FL.VAS"
+},
+{
+"cond": "延遲 50 ms",
+"name": "手寫+反射",
+"seed": 304,
+"done": "fell",
+"t": 2.4,
+"reached": 0,
+"tilt": 45.8,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 50 ms",
+"name": "手寫+反射",
+"seed": 305,
+"done": "fell",
+"t": 3.9,
+"reached": 0,
+"tilt": 45.2,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 50 ms",
+"name": "手寫+反射",
+"seed": 306,
+"done": "fell",
+"t": 1.8,
+"reached": 0,
+"tilt": 47.4,
+"hurt": "RL.VAS"
+},
+{
+"cond": "延遲 50 ms",
+"name": "手寫+反射",
+"seed": 307,
+"done": "fell",
+"t": 2.6,
+"reached": 0,
+"tilt": 44.1,
+"hurt": "FL.SOL"
+},
+{
+"cond": "延遲 50 ms",
+"name": "手寫+反射",
+"seed": 308,
+"done": "fell",
+"t": 1.8,
+"reached": 0,
+"tilt": 46.0,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 50 ms",
+"name": "手寫+反射",
+"seed": 309,
+"done": "fell",
+"t": 2.6,
+"reached": 0,
+"tilt": 45.8,
+"hurt": "RR.SOL"
+},
+{
+"cond": "延遲 50 ms",
+"name": "手寫+反射",
+"seed": 310,
+"done": "fell",
+"t": 3.7,
+"reached": 0,
+"tilt": 44.6,
+"hurt": "RL.VAS"
+},
+{
+"cond": "延遲 50 ms",
+"name": "手寫+反射",
+"seed": 311,
+"done": "fell",
+"t": 3.8,
+"reached": 0,
+"tilt": 44.2,
+"hurt": "RR.VAS"
+},
+{
+"cond": "延遲 50 ms",
+"name": "上一輪網路",
+"seed": 300,
+"done": "success",
+"t": 12.2,
+"reached": 3,
+"tilt": 8.9,
+"hurt": "RR.VAS"
+},
+{
+"cond": "延遲 50 ms",
+"name": "上一輪網路",
+"seed": 301,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 4.6,
+"hurt": "RR.SOL"
+},
+{
+"cond": "延遲 50 ms",
+"name": "上一輪網路",
+"seed": 302,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 8.1,
+"hurt": "FL.VAS"
+},
+{
+"cond": "延遲 50 ms",
+"name": "上一輪網路",
+"seed": 303,
+"done": "success",
+"t": 12.6,
+"reached": 3,
+"tilt": 5.4,
+"hurt": "FL.VAS"
+},
+{
+"cond": "延遲 50 ms",
+"name": "上一輪網路",
+"seed": 304,
+"done": "success",
+"t": 14.3,
+"reached": 3,
+"tilt": 5.8,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 50 ms",
+"name": "上一輪網路",
+"seed": 305,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 4.5,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 50 ms",
+"name": "上一輪網路",
+"seed": 306,
+"done": "success",
+"t": 12.4,
+"reached": 3,
+"tilt": 5.9,
+"hurt": "RL.VAS"
+},
+{
+"cond": "延遲 50 ms",
+"name": "上一輪網路",
+"seed": 307,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 2.9,
+"hurt": "FL.SOL"
+},
+{
+"cond": "延遲 50 ms",
+"name": "上一輪網路",
+"seed": 308,
+"done": "success",
+"t": 12.2,
+"reached": 3,
+"tilt": 5.6,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 50 ms",
+"name": "上一輪網路",
+"seed": 309,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 3.0,
+"hurt": "RR.SOL"
+},
+{
+"cond": "延遲 50 ms",
+"name": "上一輪網路",
+"seed": 310,
+"done": "success",
+"t": 14.2,
+"reached": 3,
+"tilt": 8.1,
+"hurt": "RL.VAS"
+},
+{
+"cond": "延遲 50 ms",
+"name": "上一輪網路",
+"seed": 311,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 6.3,
+"hurt": "RR.VAS"
+},
+{
+"cond": "延遲 50 ms",
+"name": "重訓網路",
+"seed": 300,
+"done": "success",
+"t": 12.0,
+"reached": 3,
+"tilt": 5.3,
+"hurt": "RR.VAS"
+},
+{
+"cond": "延遲 50 ms",
+"name": "重訓網路",
+"seed": 301,
+"done": "success",
+"t": 13.2,
+"reached": 3,
+"tilt": 5.1,
+"hurt": "RR.SOL"
+},
+{
+"cond": "延遲 50 ms",
+"name": "重訓網路",
+"seed": 302,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 8.2,
+"hurt": "FL.VAS"
+},
+{
+"cond": "延遲 50 ms",
+"name": "重訓網路",
+"seed": 303,
+"done": "success",
+"t": 12.6,
+"reached": 3,
+"tilt": 5.4,
+"hurt": "FL.VAS"
+},
+{
+"cond": "延遲 50 ms",
+"name": "重訓網路",
+"seed": 304,
+"done": "success",
+"t": 14.0,
+"reached": 3,
+"tilt": 5.8,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 50 ms",
+"name": "重訓網路",
+"seed": 305,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 8.0,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 50 ms",
+"name": "重訓網路",
+"seed": 306,
+"done": "success",
+"t": 12.6,
+"reached": 3,
+"tilt": 5.7,
+"hurt": "RL.VAS"
+},
+{
+"cond": "延遲 50 ms",
+"name": "重訓網路",
+"seed": 307,
+"done": "success",
+"t": 12.9,
+"reached": 3,
+"tilt": 3.9,
+"hurt": "FL.SOL"
+},
+{
+"cond": "延遲 50 ms",
+"name": "重訓網路",
+"seed": 308,
+"done": "success",
+"t": 12.1,
+"reached": 3,
+"tilt": 5.2,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 50 ms",
+"name": "重訓網路",
+"seed": 309,
+"done": "success",
+"t": 14.0,
+"reached": 3,
+"tilt": 5.7,
+"hurt": "RR.SOL"
+},
+{
+"cond": "延遲 50 ms",
+"name": "重訓網路",
+"seed": 310,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 5.2,
+"hurt": "RL.VAS"
+},
+{
+"cond": "延遲 50 ms",
+"name": "重訓網路",
+"seed": 311,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 15.2,
+"hurt": "RR.VAS"
+},
+{
+"cond": "延遲 100 ms",
+"name": "手寫",
+"seed": 300,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 47.1,
+"hurt": "RR.VAS"
+},
+{
+"cond": "延遲 100 ms",
+"name": "手寫",
+"seed": 301,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 47.3,
+"hurt": "RR.SOL"
+},
+{
+"cond": "延遲 100 ms",
+"name": "手寫",
+"seed": 302,
+"done": "fell",
+"t": 1.3,
+"reached": 0,
+"tilt": 47.4,
+"hurt": "FL.VAS"
+},
+{
+"cond": "延遲 100 ms",
+"name": "手寫",
+"seed": 303,
+"done": "fell",
+"t": 1.7,
+"reached": 0,
+"tilt": 44.7,
+"hurt": "FL.VAS"
+},
+{
+"cond": "延遲 100 ms",
+"name": "手寫",
+"seed": 304,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 47.5,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 100 ms",
+"name": "手寫",
+"seed": 305,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 47.4,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 100 ms",
+"name": "手寫",
+"seed": 306,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 48.0,
+"hurt": "RL.VAS"
+},
+{
+"cond": "延遲 100 ms",
+"name": "手寫",
+"seed": 307,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 47.8,
+"hurt": "FL.SOL"
+},
+{
+"cond": "延遲 100 ms",
+"name": "手寫",
+"seed": 308,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 47.9,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 100 ms",
+"name": "手寫",
+"seed": 309,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 47.3,
+"hurt": "RR.SOL"
+},
+{
+"cond": "延遲 100 ms",
+"name": "手寫",
+"seed": 310,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 48.0,
+"hurt": "RL.VAS"
+},
+{
+"cond": "延遲 100 ms",
+"name": "手寫",
+"seed": 311,
+"done": "fell",
+"t": 1.7,
+"reached": 0,
+"tilt": 46.4,
+"hurt": "RR.VAS"
+},
+{
+"cond": "延遲 100 ms",
+"name": "手寫+反射",
+"seed": 300,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 47.6,
+"hurt": "RR.VAS"
+},
+{
+"cond": "延遲 100 ms",
+"name": "手寫+反射",
+"seed": 301,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 47.7,
+"hurt": "RR.SOL"
+},
+{
+"cond": "延遲 100 ms",
+"name": "手寫+反射",
+"seed": 302,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 47.3,
+"hurt": "FL.VAS"
+},
+{
+"cond": "延遲 100 ms",
+"name": "手寫+反射",
+"seed": 303,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 46.9,
+"hurt": "FL.VAS"
+},
+{
+"cond": "延遲 100 ms",
+"name": "手寫+反射",
+"seed": 304,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 46.3,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 100 ms",
+"name": "手寫+反射",
+"seed": 305,
+"done": "fell",
+"t": 1.8,
+"reached": 0,
+"tilt": 46.8,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 100 ms",
+"name": "手寫+反射",
+"seed": 306,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 47.2,
+"hurt": "RL.VAS"
+},
+{
+"cond": "延遲 100 ms",
+"name": "手寫+反射",
+"seed": 307,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 47.3,
+"hurt": "FL.SOL"
+},
+{
+"cond": "延遲 100 ms",
+"name": "手寫+反射",
+"seed": 308,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 46.8,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 100 ms",
+"name": "手寫+反射",
+"seed": 309,
+"done": "fell",
+"t": 1.9,
+"reached": 0,
+"tilt": 47.2,
+"hurt": "RR.SOL"
+},
+{
+"cond": "延遲 100 ms",
+"name": "手寫+反射",
+"seed": 310,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 46.9,
+"hurt": "RL.VAS"
+},
+{
+"cond": "延遲 100 ms",
+"name": "手寫+反射",
+"seed": 311,
+"done": "fell",
+"t": 1.9,
+"reached": 0,
+"tilt": 46.7,
+"hurt": "RR.VAS"
+},
+{
+"cond": "延遲 100 ms",
+"name": "上一輪網路",
+"seed": 300,
+"done": "fell",
+"t": 8.2,
+"reached": 2,
+"tilt": 47.6,
+"hurt": "RR.VAS"
+},
+{
+"cond": "延遲 100 ms",
+"name": "上一輪網路",
+"seed": 301,
+"done": "success",
+"t": 12.9,
+"reached": 3,
+"tilt": 9.3,
+"hurt": "RR.SOL"
+},
+{
+"cond": "延遲 100 ms",
+"name": "上一輪網路",
+"seed": 302,
+"done": "success",
+"t": 13.3,
+"reached": 3,
+"tilt": 10.3,
+"hurt": "FL.VAS"
+},
+{
+"cond": "延遲 100 ms",
+"name": "上一輪網路",
+"seed": 303,
+"done": "success",
+"t": 12.5,
+"reached": 3,
+"tilt": 10.1,
+"hurt": "FL.VAS"
+},
+{
+"cond": "延遲 100 ms",
+"name": "上一輪網路",
+"seed": 304,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 10.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 100 ms",
+"name": "上一輪網路",
+"seed": 305,
+"done": "fell",
+"t": 8.3,
+"reached": 2,
+"tilt": 47.6,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 100 ms",
+"name": "上一輪網路",
+"seed": 306,
+"done": "fell",
+"t": 11.3,
+"reached": 2,
+"tilt": 47.2,
+"hurt": "RL.VAS"
+},
+{
+"cond": "延遲 100 ms",
+"name": "上一輪網路",
+"seed": 307,
+"done": "fell",
+"t": 10.5,
+"reached": 2,
+"tilt": 47.4,
+"hurt": "FL.SOL"
+},
+{
+"cond": "延遲 100 ms",
+"name": "上一輪網路",
+"seed": 308,
+"done": "success",
+"t": 11.6,
+"reached": 3,
+"tilt": 16.5,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 100 ms",
+"name": "上一輪網路",
+"seed": 309,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 7.4,
+"hurt": "RR.SOL"
+},
+{
+"cond": "延遲 100 ms",
+"name": "上一輪網路",
+"seed": 310,
+"done": "fell",
+"t": 10.1,
+"reached": 2,
+"tilt": 47.8,
+"hurt": "RL.VAS"
+},
+{
+"cond": "延遲 100 ms",
+"name": "上一輪網路",
+"seed": 311,
+"done": "fell",
+"t": 9.9,
+"reached": 2,
+"tilt": 47.6,
+"hurt": "RR.VAS"
+},
+{
+"cond": "延遲 100 ms",
+"name": "重訓網路",
+"seed": 300,
+"done": "success",
+"t": 12.7,
+"reached": 3,
+"tilt": 21.4,
+"hurt": "RR.VAS"
+},
+{
+"cond": "延遲 100 ms",
+"name": "重訓網路",
+"seed": 301,
+"done": "success",
+"t": 11.8,
+"reached": 3,
+"tilt": 17.8,
+"hurt": "RR.SOL"
+},
+{
+"cond": "延遲 100 ms",
+"name": "重訓網路",
+"seed": 302,
+"done": "fell",
+"t": 9.7,
+"reached": 2,
+"tilt": 46.3,
+"hurt": "FL.VAS"
+},
+{
+"cond": "延遲 100 ms",
+"name": "重訓網路",
+"seed": 303,
+"done": "fell",
+"t": 7.8,
+"reached": 2,
+"tilt": 47.1,
+"hurt": "FL.VAS"
+},
+{
+"cond": "延遲 100 ms",
+"name": "重訓網路",
+"seed": 304,
+"done": "success",
+"t": 14.0,
+"reached": 3,
+"tilt": 7.8,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 100 ms",
+"name": "重訓網路",
+"seed": 305,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 8.5,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 100 ms",
+"name": "重訓網路",
+"seed": 306,
+"done": "success",
+"t": 11.6,
+"reached": 3,
+"tilt": 17.7,
+"hurt": "RL.VAS"
+},
+{
+"cond": "延遲 100 ms",
+"name": "重訓網路",
+"seed": 307,
+"done": "success",
+"t": 12.9,
+"reached": 3,
+"tilt": 9.1,
+"hurt": "FL.SOL"
+},
+{
+"cond": "延遲 100 ms",
+"name": "重訓網路",
+"seed": 308,
+"done": "success",
+"t": 12.3,
+"reached": 3,
+"tilt": 6.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "延遲 100 ms",
+"name": "重訓網路",
+"seed": 309,
+"done": "success",
+"t": 14.1,
+"reached": 3,
+"tilt": 8.3,
+"hurt": "RR.SOL"
+},
+{
+"cond": "延遲 100 ms",
+"name": "重訓網路",
+"seed": 310,
+"done": "success",
+"t": 14.4,
+"reached": 3,
+"tilt": 8.4,
+"hurt": "RL.VAS"
+},
+{
+"cond": "延遲 100 ms",
+"name": "重訓網路",
+"seed": 311,
+"done": "success",
+"t": 13.0,
+"reached": 3,
+"tilt": 13.2,
+"hurt": "RR.VAS"
+},
+{
+"cond": "受傷 50%",
+"name": "手寫",
+"seed": 300,
+"done": "success",
+"t": 12.5,
+"reached": 3,
+"tilt": 4.4,
+"hurt": "RR.VAS"
+},
+{
+"cond": "受傷 50%",
+"name": "手寫",
+"seed": 301,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 2.8,
+"hurt": "RR.SOL"
+},
+{
+"cond": "受傷 50%",
+"name": "手寫",
+"seed": 302,
+"done": "success",
+"t": 13.0,
+"reached": 3,
+"tilt": 5.2,
+"hurt": "FL.VAS"
+},
+{
+"cond": "受傷 50%",
+"name": "手寫",
+"seed": 303,
+"done": "success",
+"t": 12.1,
+"reached": 3,
+"tilt": 4.5,
+"hurt": "FL.VAS"
+},
+{
+"cond": "受傷 50%",
+"name": "手寫",
+"seed": 304,
+"done": "success",
+"t": 13.9,
+"reached": 3,
+"tilt": 2.5,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 50%",
+"name": "手寫",
+"seed": 305,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 3.0,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 50%",
+"name": "手寫",
+"seed": 306,
+"done": "success",
+"t": 13.3,
+"reached": 3,
+"tilt": 5.8,
+"hurt": "RL.VAS"
+},
+{
+"cond": "受傷 50%",
+"name": "手寫",
+"seed": 307,
+"done": "success",
+"t": 13.4,
+"reached": 3,
+"tilt": 3.3,
+"hurt": "FL.SOL"
+},
+{
+"cond": "受傷 50%",
+"name": "手寫",
+"seed": 308,
+"done": "success",
+"t": 12.1,
+"reached": 3,
+"tilt": 5.3,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 50%",
+"name": "手寫",
+"seed": 309,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 2.3,
+"hurt": "RR.SOL"
+},
+{
+"cond": "受傷 50%",
+"name": "手寫",
+"seed": 310,
+"done": "success",
+"t": 14.4,
+"reached": 3,
+"tilt": 5.3,
+"hurt": "RL.VAS"
+},
+{
+"cond": "受傷 50%",
+"name": "手寫",
+"seed": 311,
+"done": "success",
+"t": 13.9,
+"reached": 3,
+"tilt": 5.4,
+"hurt": "RR.VAS"
+},
+{
+"cond": "受傷 50%",
+"name": "手寫+反射",
+"seed": 300,
+"done": "success",
+"t": 12.5,
+"reached": 3,
+"tilt": 4.4,
+"hurt": "RR.VAS"
+},
+{
+"cond": "受傷 50%",
+"name": "手寫+反射",
+"seed": 301,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 2.8,
+"hurt": "RR.SOL"
+},
+{
+"cond": "受傷 50%",
+"name": "手寫+反射",
+"seed": 302,
+"done": "success",
+"t": 13.0,
+"reached": 3,
+"tilt": 5.2,
+"hurt": "FL.VAS"
+},
+{
+"cond": "受傷 50%",
+"name": "手寫+反射",
+"seed": 303,
+"done": "success",
+"t": 12.1,
+"reached": 3,
+"tilt": 4.5,
+"hurt": "FL.VAS"
+},
+{
+"cond": "受傷 50%",
+"name": "手寫+反射",
+"seed": 304,
+"done": "success",
+"t": 13.9,
+"reached": 3,
+"tilt": 2.5,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 50%",
+"name": "手寫+反射",
+"seed": 305,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 3.0,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 50%",
+"name": "手寫+反射",
+"seed": 306,
+"done": "success",
+"t": 13.3,
+"reached": 3,
+"tilt": 5.8,
+"hurt": "RL.VAS"
+},
+{
+"cond": "受傷 50%",
+"name": "手寫+反射",
+"seed": 307,
+"done": "success",
+"t": 13.4,
+"reached": 3,
+"tilt": 3.3,
+"hurt": "FL.SOL"
+},
+{
+"cond": "受傷 50%",
+"name": "手寫+反射",
+"seed": 308,
+"done": "success",
+"t": 12.1,
+"reached": 3,
+"tilt": 5.3,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 50%",
+"name": "手寫+反射",
+"seed": 309,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 2.3,
+"hurt": "RR.SOL"
+},
+{
+"cond": "受傷 50%",
+"name": "手寫+反射",
+"seed": 310,
+"done": "success",
+"t": 14.4,
+"reached": 3,
+"tilt": 5.3,
+"hurt": "RL.VAS"
+},
+{
+"cond": "受傷 50%",
+"name": "手寫+反射",
+"seed": 311,
+"done": "success",
+"t": 13.9,
+"reached": 3,
+"tilt": 5.4,
+"hurt": "RR.VAS"
+},
+{
+"cond": "受傷 50%",
+"name": "上一輪網路",
+"seed": 300,
+"done": "success",
+"t": 12.7,
+"reached": 3,
+"tilt": 6.0,
+"hurt": "RR.VAS"
+},
+{
+"cond": "受傷 50%",
+"name": "上一輪網路",
+"seed": 301,
+"done": "success",
+"t": 14.0,
+"reached": 3,
+"tilt": 3.0,
+"hurt": "RR.SOL"
+},
+{
+"cond": "受傷 50%",
+"name": "上一輪網路",
+"seed": 302,
+"done": "success",
+"t": 12.5,
+"reached": 3,
+"tilt": 6.8,
+"hurt": "FL.VAS"
+},
+{
+"cond": "受傷 50%",
+"name": "上一輪網路",
+"seed": 303,
+"done": "success",
+"t": 11.5,
+"reached": 3,
+"tilt": 6.7,
+"hurt": "FL.VAS"
+},
+{
+"cond": "受傷 50%",
+"name": "上一輪網路",
+"seed": 304,
+"done": "success",
+"t": 14.4,
+"reached": 3,
+"tilt": 3.1,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 50%",
+"name": "上一輪網路",
+"seed": 305,
+"done": "success",
+"t": 14.1,
+"reached": 3,
+"tilt": 2.4,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 50%",
+"name": "上一輪網路",
+"seed": 306,
+"done": "success",
+"t": 13.4,
+"reached": 3,
+"tilt": 6.2,
+"hurt": "RL.VAS"
+},
+{
+"cond": "受傷 50%",
+"name": "上一輪網路",
+"seed": 307,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 3.7,
+"hurt": "FL.SOL"
+},
+{
+"cond": "受傷 50%",
+"name": "上一輪網路",
+"seed": 308,
+"done": "success",
+"t": 12.0,
+"reached": 3,
+"tilt": 5.6,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 50%",
+"name": "上一輪網路",
+"seed": 309,
+"done": "success",
+"t": 14.4,
+"reached": 3,
+"tilt": 4.8,
+"hurt": "RR.SOL"
+},
+{
+"cond": "受傷 50%",
+"name": "上一輪網路",
+"seed": 310,
+"done": "success",
+"t": 14.7,
+"reached": 3,
+"tilt": 6.6,
+"hurt": "RL.VAS"
+},
+{
+"cond": "受傷 50%",
+"name": "上一輪網路",
+"seed": 311,
+"done": "success",
+"t": 13.9,
+"reached": 3,
+"tilt": 10.6,
+"hurt": "RR.VAS"
+},
+{
+"cond": "受傷 50%",
+"name": "重訓網路",
+"seed": 300,
+"done": "success",
+"t": 12.9,
+"reached": 3,
+"tilt": 5.6,
+"hurt": "RR.VAS"
+},
+{
+"cond": "受傷 50%",
+"name": "重訓網路",
+"seed": 301,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 4.4,
+"hurt": "RR.SOL"
+},
+{
+"cond": "受傷 50%",
+"name": "重訓網路",
+"seed": 302,
+"done": "success",
+"t": 12.4,
+"reached": 3,
+"tilt": 6.9,
+"hurt": "FL.VAS"
+},
+{
+"cond": "受傷 50%",
+"name": "重訓網路",
+"seed": 303,
+"done": "success",
+"t": 12.1,
+"reached": 3,
+"tilt": 7.9,
+"hurt": "FL.VAS"
+},
+{
+"cond": "受傷 50%",
+"name": "重訓網路",
+"seed": 304,
+"done": "success",
+"t": 15.0,
+"reached": 3,
+"tilt": 3.8,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 50%",
+"name": "重訓網路",
+"seed": 305,
+"done": "success",
+"t": 14.1,
+"reached": 3,
+"tilt": 4.1,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 50%",
+"name": "重訓網路",
+"seed": 306,
+"done": "success",
+"t": 12.2,
+"reached": 3,
+"tilt": 5.3,
+"hurt": "RL.VAS"
+},
+{
+"cond": "受傷 50%",
+"name": "重訓網路",
+"seed": 307,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 4.1,
+"hurt": "FL.SOL"
+},
+{
+"cond": "受傷 50%",
+"name": "重訓網路",
+"seed": 308,
+"done": "success",
+"t": 12.4,
+"reached": 3,
+"tilt": 4.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 50%",
+"name": "重訓網路",
+"seed": 309,
+"done": "success",
+"t": 14.8,
+"reached": 3,
+"tilt": 5.0,
+"hurt": "RR.SOL"
+},
+{
+"cond": "受傷 50%",
+"name": "重訓網路",
+"seed": 310,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 5.0,
+"hurt": "RL.VAS"
+},
+{
+"cond": "受傷 50%",
+"name": "重訓網路",
+"seed": 311,
+"done": "success",
+"t": 14.9,
+"reached": 3,
+"tilt": 5.5,
+"hurt": "RR.VAS"
+},
+{
+"cond": "受傷 75%",
+"name": "手寫",
+"seed": 300,
+"done": "success",
+"t": 12.4,
+"reached": 3,
+"tilt": 5.6,
+"hurt": "RR.VAS"
+},
+{
+"cond": "受傷 75%",
+"name": "手寫",
+"seed": 301,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 2.7,
+"hurt": "RR.SOL"
+},
+{
+"cond": "受傷 75%",
+"name": "手寫",
+"seed": 302,
+"done": "success",
+"t": 12.4,
+"reached": 3,
+"tilt": 6.7,
+"hurt": "FL.VAS"
+},
+{
+"cond": "受傷 75%",
+"name": "手寫",
+"seed": 303,
+"done": "success",
+"t": 11.7,
+"reached": 3,
+"tilt": 8.2,
+"hurt": "FL.VAS"
+},
+{
+"cond": "受傷 75%",
+"name": "手寫",
+"seed": 304,
+"done": "success",
+"t": 13.9,
+"reached": 3,
+"tilt": 2.5,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 75%",
+"name": "手寫",
+"seed": 305,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 2.4,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 75%",
+"name": "手寫",
+"seed": 306,
+"done": "success",
+"t": 13.0,
+"reached": 3,
+"tilt": 6.1,
+"hurt": "RL.VAS"
+},
+{
+"cond": "受傷 75%",
+"name": "手寫",
+"seed": 307,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 2.5,
+"hurt": "FL.SOL"
+},
+{
+"cond": "受傷 75%",
+"name": "手寫",
+"seed": 308,
+"done": "success",
+"t": 12.1,
+"reached": 3,
+"tilt": 4.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 75%",
+"name": "手寫",
+"seed": 309,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 3.0,
+"hurt": "RR.SOL"
+},
+{
+"cond": "受傷 75%",
+"name": "手寫",
+"seed": 310,
+"done": "success",
+"t": 14.4,
+"reached": 3,
+"tilt": 6.8,
+"hurt": "RL.VAS"
+},
+{
+"cond": "受傷 75%",
+"name": "手寫",
+"seed": 311,
+"done": "success",
+"t": 13.9,
+"reached": 3,
+"tilt": 6.9,
+"hurt": "RR.VAS"
+},
+{
+"cond": "受傷 75%",
+"name": "手寫+反射",
+"seed": 300,
+"done": "success",
+"t": 12.4,
+"reached": 3,
+"tilt": 5.6,
+"hurt": "RR.VAS"
+},
+{
+"cond": "受傷 75%",
+"name": "手寫+反射",
+"seed": 301,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 2.7,
+"hurt": "RR.SOL"
+},
+{
+"cond": "受傷 75%",
+"name": "手寫+反射",
+"seed": 302,
+"done": "success",
+"t": 12.4,
+"reached": 3,
+"tilt": 6.7,
+"hurt": "FL.VAS"
+},
+{
+"cond": "受傷 75%",
+"name": "手寫+反射",
+"seed": 303,
+"done": "success",
+"t": 11.7,
+"reached": 3,
+"tilt": 8.2,
+"hurt": "FL.VAS"
+},
+{
+"cond": "受傷 75%",
+"name": "手寫+反射",
+"seed": 304,
+"done": "success",
+"t": 13.9,
+"reached": 3,
+"tilt": 2.5,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 75%",
+"name": "手寫+反射",
+"seed": 305,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 2.4,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 75%",
+"name": "手寫+反射",
+"seed": 306,
+"done": "success",
+"t": 13.0,
+"reached": 3,
+"tilt": 6.1,
+"hurt": "RL.VAS"
+},
+{
+"cond": "受傷 75%",
+"name": "手寫+反射",
+"seed": 307,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 2.5,
+"hurt": "FL.SOL"
+},
+{
+"cond": "受傷 75%",
+"name": "手寫+反射",
+"seed": 308,
+"done": "success",
+"t": 12.1,
+"reached": 3,
+"tilt": 4.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 75%",
+"name": "手寫+反射",
+"seed": 309,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 3.0,
+"hurt": "RR.SOL"
+},
+{
+"cond": "受傷 75%",
+"name": "手寫+反射",
+"seed": 310,
+"done": "success",
+"t": 14.4,
+"reached": 3,
+"tilt": 6.8,
+"hurt": "RL.VAS"
+},
+{
+"cond": "受傷 75%",
+"name": "手寫+反射",
+"seed": 311,
+"done": "success",
+"t": 13.9,
+"reached": 3,
+"tilt": 6.9,
+"hurt": "RR.VAS"
+},
+{
+"cond": "受傷 75%",
+"name": "上一輪網路",
+"seed": 300,
+"done": "success",
+"t": 15.3,
+"reached": 3,
+"tilt": 11.0,
+"hurt": "RR.VAS"
+},
+{
+"cond": "受傷 75%",
+"name": "上一輪網路",
+"seed": 301,
+"done": "success",
+"t": 14.1,
+"reached": 3,
+"tilt": 3.4,
+"hurt": "RR.SOL"
+},
+{
+"cond": "受傷 75%",
+"name": "上一輪網路",
+"seed": 302,
+"done": "success",
+"t": 12.5,
+"reached": 3,
+"tilt": 12.1,
+"hurt": "FL.VAS"
+},
+{
+"cond": "受傷 75%",
+"name": "上一輪網路",
+"seed": 303,
+"done": "success",
+"t": 11.1,
+"reached": 3,
+"tilt": 10.5,
+"hurt": "FL.VAS"
+},
+{
+"cond": "受傷 75%",
+"name": "上一輪網路",
+"seed": 304,
+"done": "success",
+"t": 14.3,
+"reached": 3,
+"tilt": 4.1,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 75%",
+"name": "上一輪網路",
+"seed": 305,
+"done": "success",
+"t": 14.1,
+"reached": 3,
+"tilt": 4.3,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 75%",
+"name": "上一輪網路",
+"seed": 306,
+"done": "fell",
+"t": 8.0,
+"reached": 1,
+"tilt": 47.2,
+"hurt": "RL.VAS"
+},
+{
+"cond": "受傷 75%",
+"name": "上一輪網路",
+"seed": 307,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 3.4,
+"hurt": "FL.SOL"
+},
+{
+"cond": "受傷 75%",
+"name": "上一輪網路",
+"seed": 308,
+"done": "success",
+"t": 12.1,
+"reached": 3,
+"tilt": 5.2,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 75%",
+"name": "上一輪網路",
+"seed": 309,
+"done": "success",
+"t": 14.5,
+"reached": 3,
+"tilt": 6.1,
+"hurt": "RR.SOL"
+},
+{
+"cond": "受傷 75%",
+"name": "上一輪網路",
+"seed": 310,
+"done": "fell",
+"t": 8.4,
+"reached": 1,
+"tilt": 47.4,
+"hurt": "RL.VAS"
+},
+{
+"cond": "受傷 75%",
+"name": "上一輪網路",
+"seed": 311,
+"done": "success",
+"t": 16.1,
+"reached": 3,
+"tilt": 10.8,
+"hurt": "RR.VAS"
+},
+{
+"cond": "受傷 75%",
+"name": "重訓網路",
+"seed": 300,
+"done": "success",
+"t": 15.9,
+"reached": 3,
+"tilt": 8.1,
+"hurt": "RR.VAS"
+},
+{
+"cond": "受傷 75%",
+"name": "重訓網路",
+"seed": 301,
+"done": "success",
+"t": 14.0,
+"reached": 3,
+"tilt": 4.6,
+"hurt": "RR.SOL"
+},
+{
+"cond": "受傷 75%",
+"name": "重訓網路",
+"seed": 302,
+"done": "success",
+"t": 14.7,
+"reached": 3,
+"tilt": 19.3,
+"hurt": "FL.VAS"
+},
+{
+"cond": "受傷 75%",
+"name": "重訓網路",
+"seed": 303,
+"done": "success",
+"t": 11.6,
+"reached": 3,
+"tilt": 11.1,
+"hurt": "FL.VAS"
+},
+{
+"cond": "受傷 75%",
+"name": "重訓網路",
+"seed": 304,
+"done": "success",
+"t": 14.9,
+"reached": 3,
+"tilt": 4.5,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 75%",
+"name": "重訓網路",
+"seed": 305,
+"done": "success",
+"t": 14.0,
+"reached": 3,
+"tilt": 4.3,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 75%",
+"name": "重訓網路",
+"seed": 306,
+"done": "success",
+"t": 12.2,
+"reached": 3,
+"tilt": 8.9,
+"hurt": "RL.VAS"
+},
+{
+"cond": "受傷 75%",
+"name": "重訓網路",
+"seed": 307,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 4.9,
+"hurt": "FL.SOL"
+},
+{
+"cond": "受傷 75%",
+"name": "重訓網路",
+"seed": 308,
+"done": "success",
+"t": 12.4,
+"reached": 3,
+"tilt": 4.6,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 75%",
+"name": "重訓網路",
+"seed": 309,
+"done": "success",
+"t": 14.4,
+"reached": 3,
+"tilt": 4.5,
+"hurt": "RR.SOL"
+},
+{
+"cond": "受傷 75%",
+"name": "重訓網路",
+"seed": 310,
+"done": "success",
+"t": 13.4,
+"reached": 3,
+"tilt": 10.9,
+"hurt": "RL.VAS"
+},
+{
+"cond": "受傷 75%",
+"name": "重訓網路",
+"seed": 311,
+"done": "success",
+"t": 18.0,
+"reached": 3,
+"tilt": 7.7,
+"hurt": "RR.VAS"
+},
+{
+"cond": "受傷 100%",
+"name": "手寫",
+"seed": 300,
+"done": "success",
+"t": 12.0,
+"reached": 3,
+"tilt": 9.5,
+"hurt": "RR.VAS"
+},
+{
+"cond": "受傷 100%",
+"name": "手寫",
+"seed": 301,
+"done": "success",
+"t": 13.4,
+"reached": 3,
+"tilt": 3.4,
+"hurt": "RR.SOL"
+},
+{
+"cond": "受傷 100%",
+"name": "手寫",
+"seed": 302,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 8.0,
+"hurt": "FL.VAS"
+},
+{
+"cond": "受傷 100%",
+"name": "手寫",
+"seed": 303,
+"done": "success",
+"t": 11.6,
+"reached": 3,
+"tilt": 11.6,
+"hurt": "FL.VAS"
+},
+{
+"cond": "受傷 100%",
+"name": "手寫",
+"seed": 304,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 2.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 100%",
+"name": "手寫",
+"seed": 305,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 2.3,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 100%",
+"name": "手寫",
+"seed": 306,
+"done": "success",
+"t": 12.4,
+"reached": 3,
+"tilt": 9.0,
+"hurt": "RL.VAS"
+},
+{
+"cond": "受傷 100%",
+"name": "手寫",
+"seed": 307,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 2.2,
+"hurt": "FL.SOL"
+},
+{
+"cond": "受傷 100%",
+"name": "手寫",
+"seed": 308,
+"done": "success",
+"t": 12.1,
+"reached": 3,
+"tilt": 5.8,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 100%",
+"name": "手寫",
+"seed": 309,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 2.7,
+"hurt": "RR.SOL"
+},
+{
+"cond": "受傷 100%",
+"name": "手寫",
+"seed": 310,
+"done": "success",
+"t": 13.9,
+"reached": 3,
+"tilt": 8.9,
+"hurt": "RL.VAS"
+},
+{
+"cond": "受傷 100%",
+"name": "手寫",
+"seed": 311,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 8.1,
+"hurt": "RR.VAS"
+},
+{
+"cond": "受傷 100%",
+"name": "手寫+反射",
+"seed": 300,
+"done": "success",
+"t": 12.0,
+"reached": 3,
+"tilt": 9.5,
+"hurt": "RR.VAS"
+},
+{
+"cond": "受傷 100%",
+"name": "手寫+反射",
+"seed": 301,
+"done": "success",
+"t": 13.4,
+"reached": 3,
+"tilt": 3.4,
+"hurt": "RR.SOL"
+},
+{
+"cond": "受傷 100%",
+"name": "手寫+反射",
+"seed": 302,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 8.0,
+"hurt": "FL.VAS"
+},
+{
+"cond": "受傷 100%",
+"name": "手寫+反射",
+"seed": 303,
+"done": "success",
+"t": 11.6,
+"reached": 3,
+"tilt": 11.6,
+"hurt": "FL.VAS"
+},
+{
+"cond": "受傷 100%",
+"name": "手寫+反射",
+"seed": 304,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 2.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 100%",
+"name": "手寫+反射",
+"seed": 305,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 2.3,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 100%",
+"name": "手寫+反射",
+"seed": 306,
+"done": "success",
+"t": 12.4,
+"reached": 3,
+"tilt": 9.0,
+"hurt": "RL.VAS"
+},
+{
+"cond": "受傷 100%",
+"name": "手寫+反射",
+"seed": 307,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 2.2,
+"hurt": "FL.SOL"
+},
+{
+"cond": "受傷 100%",
+"name": "手寫+反射",
+"seed": 308,
+"done": "success",
+"t": 12.1,
+"reached": 3,
+"tilt": 5.8,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 100%",
+"name": "手寫+反射",
+"seed": 309,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 2.7,
+"hurt": "RR.SOL"
+},
+{
+"cond": "受傷 100%",
+"name": "手寫+反射",
+"seed": 310,
+"done": "success",
+"t": 13.9,
+"reached": 3,
+"tilt": 8.9,
+"hurt": "RL.VAS"
+},
+{
+"cond": "受傷 100%",
+"name": "手寫+反射",
+"seed": 311,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 8.1,
+"hurt": "RR.VAS"
+},
+{
+"cond": "受傷 100%",
+"name": "上一輪網路",
+"seed": 300,
+"done": "fell",
+"t": 5.9,
+"reached": 1,
+"tilt": 47.7,
+"hurt": "RR.VAS"
+},
+{
+"cond": "受傷 100%",
+"name": "上一輪網路",
+"seed": 301,
+"done": "success",
+"t": 14.5,
+"reached": 3,
+"tilt": 3.7,
+"hurt": "RR.SOL"
+},
+{
+"cond": "受傷 100%",
+"name": "上一輪網路",
+"seed": 302,
+"done": "fell",
+"t": 4.7,
+"reached": 1,
+"tilt": 46.1,
+"hurt": "FL.VAS"
+},
+{
+"cond": "受傷 100%",
+"name": "上一輪網路",
+"seed": 303,
+"done": "fell",
+"t": 4.8,
+"reached": 1,
+"tilt": 45.1,
+"hurt": "FL.VAS"
+},
+{
+"cond": "受傷 100%",
+"name": "上一輪網路",
+"seed": 304,
+"done": "success",
+"t": 15.3,
+"reached": 3,
+"tilt": 7.4,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 100%",
+"name": "上一輪網路",
+"seed": 305,
+"done": "success",
+"t": 14.2,
+"reached": 3,
+"tilt": 4.2,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 100%",
+"name": "上一輪網路",
+"seed": 306,
+"done": "fell",
+"t": 5.3,
+"reached": 1,
+"tilt": 47.7,
+"hurt": "RL.VAS"
+},
+{
+"cond": "受傷 100%",
+"name": "上一輪網路",
+"seed": 307,
+"done": "success",
+"t": 13.9,
+"reached": 3,
+"tilt": 4.5,
+"hurt": "FL.SOL"
+},
+{
+"cond": "受傷 100%",
+"name": "上一輪網路",
+"seed": 308,
+"done": "success",
+"t": 12.1,
+"reached": 3,
+"tilt": 4.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 100%",
+"name": "上一輪網路",
+"seed": 309,
+"done": "success",
+"t": 15.0,
+"reached": 3,
+"tilt": 7.1,
+"hurt": "RR.SOL"
+},
+{
+"cond": "受傷 100%",
+"name": "上一輪網路",
+"seed": 310,
+"done": "fell",
+"t": 5.5,
+"reached": 1,
+"tilt": 47.3,
+"hurt": "RL.VAS"
+},
+{
+"cond": "受傷 100%",
+"name": "上一輪網路",
+"seed": 311,
+"done": "fell",
+"t": 5.7,
+"reached": 1,
+"tilt": 47.5,
+"hurt": "RR.VAS"
+},
+{
+"cond": "受傷 100%",
+"name": "重訓網路",
+"seed": 300,
+"done": "fell",
+"t": 11.3,
+"reached": 1,
+"tilt": 47.4,
+"hurt": "RR.VAS"
+},
+{
+"cond": "受傷 100%",
+"name": "重訓網路",
+"seed": 301,
+"done": "success",
+"t": 14.4,
+"reached": 3,
+"tilt": 4.9,
+"hurt": "RR.SOL"
+},
+{
+"cond": "受傷 100%",
+"name": "重訓網路",
+"seed": 302,
+"done": "timeout",
+"t": 26.1,
+"reached": 1,
+"tilt": 17.8,
+"hurt": "FL.VAS"
+},
+{
+"cond": "受傷 100%",
+"name": "重訓網路",
+"seed": 303,
+"done": "fell",
+"t": 5.5,
+"reached": 1,
+"tilt": 47.0,
+"hurt": "FL.VAS"
+},
+{
+"cond": "受傷 100%",
+"name": "重訓網路",
+"seed": 304,
+"done": "success",
+"t": 15.1,
+"reached": 3,
+"tilt": 4.6,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 100%",
+"name": "重訓網路",
+"seed": 305,
+"done": "success",
+"t": 14.5,
+"reached": 3,
+"tilt": 5.2,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 100%",
+"name": "重訓網路",
+"seed": 306,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 9.9,
+"hurt": "RL.VAS"
+},
+{
+"cond": "受傷 100%",
+"name": "重訓網路",
+"seed": 307,
+"done": "success",
+"t": 14.2,
+"reached": 3,
+"tilt": 4.5,
+"hurt": "FL.SOL"
+},
+{
+"cond": "受傷 100%",
+"name": "重訓網路",
+"seed": 308,
+"done": "success",
+"t": 12.7,
+"reached": 3,
+"tilt": 5.6,
+"hurt": "FR.SOL"
+},
+{
+"cond": "受傷 100%",
+"name": "重訓網路",
+"seed": 309,
+"done": "success",
+"t": 15.1,
+"reached": 3,
+"tilt": 5.6,
+"hurt": "RR.SOL"
+},
+{
+"cond": "受傷 100%",
+"name": "重訓網路",
+"seed": 310,
+"done": "fell",
+"t": 10.7,
+"reached": 2,
+"tilt": 47.9,
+"hurt": "RL.VAS"
+},
+{
+"cond": "受傷 100%",
+"name": "重訓網路",
+"seed": 311,
+"done": "fell",
+"t": 20.8,
+"reached": 1,
+"tilt": 47.8,
+"hurt": "RR.VAS"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "手寫",
+"seed": 300,
+"done": "success",
+"t": 12.2,
+"reached": 3,
+"tilt": 6.4,
+"hurt": "RR.VAS"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "手寫",
+"seed": 301,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 4.1,
+"hurt": "RR.SOL"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "手寫",
+"seed": 302,
+"done": "success",
+"t": 14.2,
+"reached": 3,
+"tilt": 6.7,
+"hurt": "FL.VAS"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "手寫",
+"seed": 303,
+"done": "success",
+"t": 12.9,
+"reached": 3,
+"tilt": 3.2,
+"hurt": "FL.VAS"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "手寫",
+"seed": 304,
+"done": "success",
+"t": 14.1,
+"reached": 3,
+"tilt": 3.0,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "手寫",
+"seed": 305,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 4.3,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "手寫",
+"seed": 306,
+"done": "success",
+"t": 12.9,
+"reached": 3,
+"tilt": 2.5,
+"hurt": "RL.VAS"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "手寫",
+"seed": 307,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 2.6,
+"hurt": "FL.SOL"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "手寫",
+"seed": 308,
+"done": "success",
+"t": 12.3,
+"reached": 3,
+"tilt": 8.6,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "手寫",
+"seed": 309,
+"done": "success",
+"t": 14.0,
+"reached": 3,
+"tilt": 2.8,
+"hurt": "RR.SOL"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "手寫",
+"seed": 310,
+"done": "success",
+"t": 14.1,
+"reached": 3,
+"tilt": 4.8,
+"hurt": "RL.VAS"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "手寫",
+"seed": 311,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 3.5,
+"hurt": "RR.VAS"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "手寫+反射",
+"seed": 300,
+"done": "success",
+"t": 12.2,
+"reached": 3,
+"tilt": 6.4,
+"hurt": "RR.VAS"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "手寫+反射",
+"seed": 301,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 4.1,
+"hurt": "RR.SOL"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "手寫+反射",
+"seed": 302,
+"done": "success",
+"t": 14.2,
+"reached": 3,
+"tilt": 6.7,
+"hurt": "FL.VAS"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "手寫+反射",
+"seed": 303,
+"done": "success",
+"t": 12.9,
+"reached": 3,
+"tilt": 3.2,
+"hurt": "FL.VAS"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "手寫+反射",
+"seed": 304,
+"done": "success",
+"t": 14.1,
+"reached": 3,
+"tilt": 3.0,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "手寫+反射",
+"seed": 305,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 4.3,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "手寫+反射",
+"seed": 306,
+"done": "success",
+"t": 12.9,
+"reached": 3,
+"tilt": 2.5,
+"hurt": "RL.VAS"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "手寫+反射",
+"seed": 307,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 2.6,
+"hurt": "FL.SOL"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "手寫+反射",
+"seed": 308,
+"done": "success",
+"t": 12.3,
+"reached": 3,
+"tilt": 8.6,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "手寫+反射",
+"seed": 309,
+"done": "success",
+"t": 14.0,
+"reached": 3,
+"tilt": 2.8,
+"hurt": "RR.SOL"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "手寫+反射",
+"seed": 310,
+"done": "success",
+"t": 14.1,
+"reached": 3,
+"tilt": 4.8,
+"hurt": "RL.VAS"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "手寫+反射",
+"seed": 311,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 3.5,
+"hurt": "RR.VAS"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "上一輪網路",
+"seed": 300,
+"done": "success",
+"t": 12.2,
+"reached": 3,
+"tilt": 9.4,
+"hurt": "RR.VAS"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "上一輪網路",
+"seed": 301,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 5.1,
+"hurt": "RR.SOL"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "上一輪網路",
+"seed": 302,
+"done": "success",
+"t": 14.6,
+"reached": 3,
+"tilt": 6.7,
+"hurt": "FL.VAS"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "上一輪網路",
+"seed": 303,
+"done": "success",
+"t": 12.8,
+"reached": 3,
+"tilt": 6.6,
+"hurt": "FL.VAS"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "上一輪網路",
+"seed": 304,
+"done": "success",
+"t": 14.1,
+"reached": 3,
+"tilt": 5.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "上一輪網路",
+"seed": 305,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 3.1,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "上一輪網路",
+"seed": 306,
+"done": "success",
+"t": 12.7,
+"reached": 3,
+"tilt": 5.7,
+"hurt": "RL.VAS"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "上一輪網路",
+"seed": 307,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 5.1,
+"hurt": "FL.SOL"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "上一輪網路",
+"seed": 308,
+"done": "success",
+"t": 12.4,
+"reached": 3,
+"tilt": 7.4,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "上一輪網路",
+"seed": 309,
+"done": "success",
+"t": 14.1,
+"reached": 3,
+"tilt": 6.0,
+"hurt": "RR.SOL"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "上一輪網路",
+"seed": 310,
+"done": "success",
+"t": 14.3,
+"reached": 3,
+"tilt": 6.4,
+"hurt": "RL.VAS"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "上一輪網路",
+"seed": 311,
+"done": "success",
+"t": 13.3,
+"reached": 3,
+"tilt": 12.8,
+"hurt": "RR.VAS"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "重訓網路",
+"seed": 300,
+"done": "success",
+"t": 12.3,
+"reached": 3,
+"tilt": 9.0,
+"hurt": "RR.VAS"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "重訓網路",
+"seed": 301,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 4.6,
+"hurt": "RR.SOL"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "重訓網路",
+"seed": 302,
+"done": "success",
+"t": 14.3,
+"reached": 3,
+"tilt": 6.6,
+"hurt": "FL.VAS"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "重訓網路",
+"seed": 303,
+"done": "success",
+"t": 13.1,
+"reached": 3,
+"tilt": 7.9,
+"hurt": "FL.VAS"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "重訓網路",
+"seed": 304,
+"done": "success",
+"t": 14.4,
+"reached": 3,
+"tilt": 6.3,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "重訓網路",
+"seed": 305,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 7.2,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "重訓網路",
+"seed": 306,
+"done": "success",
+"t": 12.7,
+"reached": 3,
+"tilt": 6.5,
+"hurt": "RL.VAS"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "重訓網路",
+"seed": 307,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 4.8,
+"hurt": "FL.SOL"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "重訓網路",
+"seed": 308,
+"done": "success",
+"t": 12.4,
+"reached": 3,
+"tilt": 6.4,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "重訓網路",
+"seed": 309,
+"done": "success",
+"t": 14.1,
+"reached": 3,
+"tilt": 7.4,
+"hurt": "RR.SOL"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "重訓網路",
+"seed": 310,
+"done": "success",
+"t": 14.0,
+"reached": 3,
+"tilt": 6.9,
+"hurt": "RL.VAS"
+},
+{
+"cond": "側推 1.5 倍",
+"name": "重訓網路",
+"seed": 311,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 5.2,
+"hurt": "RR.VAS"
+},
+{
+"cond": "側推 2 倍",
+"name": "手寫",
+"seed": 300,
+"done": "success",
+"t": 12.1,
+"reached": 3,
+"tilt": 7.5,
+"hurt": "RR.VAS"
+},
+{
+"cond": "側推 2 倍",
+"name": "手寫",
+"seed": 301,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 6.2,
+"hurt": "RR.SOL"
+},
+{
+"cond": "側推 2 倍",
+"name": "手寫",
+"seed": 302,
+"done": "success",
+"t": 14.3,
+"reached": 3,
+"tilt": 9.7,
+"hurt": "FL.VAS"
+},
+{
+"cond": "側推 2 倍",
+"name": "手寫",
+"seed": 303,
+"done": "success",
+"t": 12.9,
+"reached": 3,
+"tilt": 5.5,
+"hurt": "FL.VAS"
+},
+{
+"cond": "側推 2 倍",
+"name": "手寫",
+"seed": 304,
+"done": "success",
+"t": 14.2,
+"reached": 3,
+"tilt": 3.3,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 2 倍",
+"name": "手寫",
+"seed": 305,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 4.5,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 2 倍",
+"name": "手寫",
+"seed": 306,
+"done": "success",
+"t": 12.8,
+"reached": 3,
+"tilt": 3.6,
+"hurt": "RL.VAS"
+},
+{
+"cond": "側推 2 倍",
+"name": "手寫",
+"seed": 307,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 3.1,
+"hurt": "FL.SOL"
+},
+{
+"cond": "側推 2 倍",
+"name": "手寫",
+"seed": 308,
+"done": "success",
+"t": 12.5,
+"reached": 3,
+"tilt": 10.1,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 2 倍",
+"name": "手寫",
+"seed": 309,
+"done": "success",
+"t": 14.1,
+"reached": 3,
+"tilt": 3.9,
+"hurt": "RR.SOL"
+},
+{
+"cond": "側推 2 倍",
+"name": "手寫",
+"seed": 310,
+"done": "success",
+"t": 14.1,
+"reached": 3,
+"tilt": 6.8,
+"hurt": "RL.VAS"
+},
+{
+"cond": "側推 2 倍",
+"name": "手寫",
+"seed": 311,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 4.1,
+"hurt": "RR.VAS"
+},
+{
+"cond": "側推 2 倍",
+"name": "手寫+反射",
+"seed": 300,
+"done": "success",
+"t": 12.1,
+"reached": 3,
+"tilt": 7.5,
+"hurt": "RR.VAS"
+},
+{
+"cond": "側推 2 倍",
+"name": "手寫+反射",
+"seed": 301,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 6.2,
+"hurt": "RR.SOL"
+},
+{
+"cond": "側推 2 倍",
+"name": "手寫+反射",
+"seed": 302,
+"done": "success",
+"t": 14.3,
+"reached": 3,
+"tilt": 9.7,
+"hurt": "FL.VAS"
+},
+{
+"cond": "側推 2 倍",
+"name": "手寫+反射",
+"seed": 303,
+"done": "success",
+"t": 12.9,
+"reached": 3,
+"tilt": 5.5,
+"hurt": "FL.VAS"
+},
+{
+"cond": "側推 2 倍",
+"name": "手寫+反射",
+"seed": 304,
+"done": "success",
+"t": 14.2,
+"reached": 3,
+"tilt": 3.3,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 2 倍",
+"name": "手寫+反射",
+"seed": 305,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 4.5,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 2 倍",
+"name": "手寫+反射",
+"seed": 306,
+"done": "success",
+"t": 12.8,
+"reached": 3,
+"tilt": 3.6,
+"hurt": "RL.VAS"
+},
+{
+"cond": "側推 2 倍",
+"name": "手寫+反射",
+"seed": 307,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 3.1,
+"hurt": "FL.SOL"
+},
+{
+"cond": "側推 2 倍",
+"name": "手寫+反射",
+"seed": 308,
+"done": "success",
+"t": 12.5,
+"reached": 3,
+"tilt": 10.1,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 2 倍",
+"name": "手寫+反射",
+"seed": 309,
+"done": "success",
+"t": 14.1,
+"reached": 3,
+"tilt": 3.9,
+"hurt": "RR.SOL"
+},
+{
+"cond": "側推 2 倍",
+"name": "手寫+反射",
+"seed": 310,
+"done": "success",
+"t": 14.1,
+"reached": 3,
+"tilt": 6.8,
+"hurt": "RL.VAS"
+},
+{
+"cond": "側推 2 倍",
+"name": "手寫+反射",
+"seed": 311,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 4.1,
+"hurt": "RR.VAS"
+},
+{
+"cond": "側推 2 倍",
+"name": "上一輪網路",
+"seed": 300,
+"done": "fell",
+"t": 7.3,
+"reached": 1,
+"tilt": 46.7,
+"hurt": "RR.VAS"
+},
+{
+"cond": "側推 2 倍",
+"name": "上一輪網路",
+"seed": 301,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 7.0,
+"hurt": "RR.SOL"
+},
+{
+"cond": "側推 2 倍",
+"name": "上一輪網路",
+"seed": 302,
+"done": "success",
+"t": 18.0,
+"reached": 3,
+"tilt": 15.8,
+"hurt": "FL.VAS"
+},
+{
+"cond": "側推 2 倍",
+"name": "上一輪網路",
+"seed": 303,
+"done": "success",
+"t": 12.7,
+"reached": 3,
+"tilt": 9.7,
+"hurt": "FL.VAS"
+},
+{
+"cond": "側推 2 倍",
+"name": "上一輪網路",
+"seed": 304,
+"done": "success",
+"t": 14.6,
+"reached": 3,
+"tilt": 9.8,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 2 倍",
+"name": "上一輪網路",
+"seed": 305,
+"done": "success",
+"t": 13.7,
+"reached": 3,
+"tilt": 6.6,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 2 倍",
+"name": "上一輪網路",
+"seed": 306,
+"done": "success",
+"t": 13.0,
+"reached": 3,
+"tilt": 7.7,
+"hurt": "RL.VAS"
+},
+{
+"cond": "側推 2 倍",
+"name": "上一輪網路",
+"seed": 307,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 6.6,
+"hurt": "FL.SOL"
+},
+{
+"cond": "側推 2 倍",
+"name": "上一輪網路",
+"seed": 308,
+"done": "success",
+"t": 12.6,
+"reached": 3,
+"tilt": 10.8,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 2 倍",
+"name": "上一輪網路",
+"seed": 309,
+"done": "success",
+"t": 15.6,
+"reached": 3,
+"tilt": 16.0,
+"hurt": "RR.SOL"
+},
+{
+"cond": "側推 2 倍",
+"name": "上一輪網路",
+"seed": 310,
+"done": "success",
+"t": 14.5,
+"reached": 3,
+"tilt": 7.9,
+"hurt": "RL.VAS"
+},
+{
+"cond": "側推 2 倍",
+"name": "上一輪網路",
+"seed": 311,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 6.7,
+"hurt": "RR.VAS"
+},
+{
+"cond": "側推 2 倍",
+"name": "重訓網路",
+"seed": 300,
+"done": "success",
+"t": 12.2,
+"reached": 3,
+"tilt": 9.7,
+"hurt": "RR.VAS"
+},
+{
+"cond": "側推 2 倍",
+"name": "重訓網路",
+"seed": 301,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 9.8,
+"hurt": "RR.SOL"
+},
+{
+"cond": "側推 2 倍",
+"name": "重訓網路",
+"seed": 302,
+"done": "success",
+"t": 15.2,
+"reached": 3,
+"tilt": 11.0,
+"hurt": "FL.VAS"
+},
+{
+"cond": "側推 2 倍",
+"name": "重訓網路",
+"seed": 303,
+"done": "success",
+"t": 12.8,
+"reached": 3,
+"tilt": 12.6,
+"hurt": "FL.VAS"
+},
+{
+"cond": "側推 2 倍",
+"name": "重訓網路",
+"seed": 304,
+"done": "success",
+"t": 14.9,
+"reached": 3,
+"tilt": 9.5,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 2 倍",
+"name": "重訓網路",
+"seed": 305,
+"done": "success",
+"t": 13.9,
+"reached": 3,
+"tilt": 11.3,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 2 倍",
+"name": "重訓網路",
+"seed": 306,
+"done": "success",
+"t": 14.6,
+"reached": 3,
+"tilt": 10.1,
+"hurt": "RL.VAS"
+},
+{
+"cond": "側推 2 倍",
+"name": "重訓網路",
+"seed": 307,
+"done": "success",
+"t": 13.8,
+"reached": 3,
+"tilt": 6.6,
+"hurt": "FL.SOL"
+},
+{
+"cond": "側推 2 倍",
+"name": "重訓網路",
+"seed": 308,
+"done": "success",
+"t": 12.6,
+"reached": 3,
+"tilt": 9.8,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 2 倍",
+"name": "重訓網路",
+"seed": 309,
+"done": "success",
+"t": 15.0,
+"reached": 3,
+"tilt": 11.9,
+"hurt": "RR.SOL"
+},
+{
+"cond": "側推 2 倍",
+"name": "重訓網路",
+"seed": 310,
+"done": "success",
+"t": 14.1,
+"reached": 3,
+"tilt": 9.8,
+"hurt": "RL.VAS"
+},
+{
+"cond": "側推 2 倍",
+"name": "重訓網路",
+"seed": 311,
+"done": "success",
+"t": 14.2,
+"reached": 3,
+"tilt": 12.4,
+"hurt": "RR.VAS"
+},
+{
+"cond": "側推 3 倍",
+"name": "手寫",
+"seed": 300,
+"done": "fell",
+"t": 7.3,
+"reached": 1,
+"tilt": 47.0,
+"hurt": "RR.VAS"
+},
+{
+"cond": "側推 3 倍",
+"name": "手寫",
+"seed": 301,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 11.2,
+"hurt": "RR.SOL"
+},
+{
+"cond": "側推 3 倍",
+"name": "手寫",
+"seed": 302,
+"done": "success",
+"t": 14.6,
+"reached": 3,
+"tilt": 11.6,
+"hurt": "FL.VAS"
+},
+{
+"cond": "側推 3 倍",
+"name": "手寫",
+"seed": 303,
+"done": "success",
+"t": 12.5,
+"reached": 3,
+"tilt": 17.7,
+"hurt": "FL.VAS"
+},
+{
+"cond": "側推 3 倍",
+"name": "手寫",
+"seed": 304,
+"done": "success",
+"t": 14.4,
+"reached": 3,
+"tilt": 7.5,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 3 倍",
+"name": "手寫",
+"seed": 305,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 11.6,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 3 倍",
+"name": "手寫",
+"seed": 306,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 6.2,
+"hurt": "RL.VAS"
+},
+{
+"cond": "側推 3 倍",
+"name": "手寫",
+"seed": 307,
+"done": "success",
+"t": 14.0,
+"reached": 3,
+"tilt": 4.4,
+"hurt": "FL.SOL"
+},
+{
+"cond": "側推 3 倍",
+"name": "手寫",
+"seed": 308,
+"done": "success",
+"t": 12.6,
+"reached": 3,
+"tilt": 11.5,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 3 倍",
+"name": "手寫",
+"seed": 309,
+"done": "success",
+"t": 14.2,
+"reached": 3,
+"tilt": 5.2,
+"hurt": "RR.SOL"
+},
+{
+"cond": "側推 3 倍",
+"name": "手寫",
+"seed": 310,
+"done": "fell",
+"t": 9.7,
+"reached": 2,
+"tilt": 46.9,
+"hurt": "RL.VAS"
+},
+{
+"cond": "側推 3 倍",
+"name": "手寫",
+"seed": 311,
+"done": "success",
+"t": 14.0,
+"reached": 3,
+"tilt": 6.3,
+"hurt": "RR.VAS"
+},
+{
+"cond": "側推 3 倍",
+"name": "手寫+反射",
+"seed": 300,
+"done": "fell",
+"t": 7.3,
+"reached": 1,
+"tilt": 47.0,
+"hurt": "RR.VAS"
+},
+{
+"cond": "側推 3 倍",
+"name": "手寫+反射",
+"seed": 301,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 11.2,
+"hurt": "RR.SOL"
+},
+{
+"cond": "側推 3 倍",
+"name": "手寫+反射",
+"seed": 302,
+"done": "success",
+"t": 14.6,
+"reached": 3,
+"tilt": 11.6,
+"hurt": "FL.VAS"
+},
+{
+"cond": "側推 3 倍",
+"name": "手寫+反射",
+"seed": 303,
+"done": "success",
+"t": 12.5,
+"reached": 3,
+"tilt": 17.7,
+"hurt": "FL.VAS"
+},
+{
+"cond": "側推 3 倍",
+"name": "手寫+反射",
+"seed": 304,
+"done": "success",
+"t": 14.4,
+"reached": 3,
+"tilt": 7.5,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 3 倍",
+"name": "手寫+反射",
+"seed": 305,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 11.6,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 3 倍",
+"name": "手寫+反射",
+"seed": 306,
+"done": "success",
+"t": 13.5,
+"reached": 3,
+"tilt": 6.2,
+"hurt": "RL.VAS"
+},
+{
+"cond": "側推 3 倍",
+"name": "手寫+反射",
+"seed": 307,
+"done": "success",
+"t": 14.0,
+"reached": 3,
+"tilt": 4.4,
+"hurt": "FL.SOL"
+},
+{
+"cond": "側推 3 倍",
+"name": "手寫+反射",
+"seed": 308,
+"done": "success",
+"t": 12.6,
+"reached": 3,
+"tilt": 11.5,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 3 倍",
+"name": "手寫+反射",
+"seed": 309,
+"done": "success",
+"t": 14.2,
+"reached": 3,
+"tilt": 5.2,
+"hurt": "RR.SOL"
+},
+{
+"cond": "側推 3 倍",
+"name": "手寫+反射",
+"seed": 310,
+"done": "fell",
+"t": 9.7,
+"reached": 2,
+"tilt": 46.9,
+"hurt": "RL.VAS"
+},
+{
+"cond": "側推 3 倍",
+"name": "手寫+反射",
+"seed": 311,
+"done": "success",
+"t": 14.0,
+"reached": 3,
+"tilt": 6.3,
+"hurt": "RR.VAS"
+},
+{
+"cond": "側推 3 倍",
+"name": "上一輪網路",
+"seed": 300,
+"done": "fell",
+"t": 6.8,
+"reached": 1,
+"tilt": 47.0,
+"hurt": "RR.VAS"
+},
+{
+"cond": "側推 3 倍",
+"name": "上一輪網路",
+"seed": 301,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 10.0,
+"hurt": "RR.SOL"
+},
+{
+"cond": "側推 3 倍",
+"name": "上一輪網路",
+"seed": 302,
+"done": "fell",
+"t": 8.1,
+"reached": 1,
+"tilt": 47.5,
+"hurt": "FL.VAS"
+},
+{
+"cond": "側推 3 倍",
+"name": "上一輪網路",
+"seed": 303,
+"done": "fell",
+"t": 7.3,
+"reached": 1,
+"tilt": 46.7,
+"hurt": "FL.VAS"
+},
+{
+"cond": "側推 3 倍",
+"name": "上一輪網路",
+"seed": 304,
+"done": "fell",
+"t": 6.6,
+"reached": 1,
+"tilt": 47.9,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 3 倍",
+"name": "上一輪網路",
+"seed": 305,
+"done": "fell",
+"t": 8.1,
+"reached": 1,
+"tilt": 47.1,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 3 倍",
+"name": "上一輪網路",
+"seed": 306,
+"done": "fell",
+"t": 8.7,
+"reached": 1,
+"tilt": 47.1,
+"hurt": "RL.VAS"
+},
+{
+"cond": "側推 3 倍",
+"name": "上一輪網路",
+"seed": 307,
+"done": "fell",
+"t": 8.6,
+"reached": 1,
+"tilt": 47.5,
+"hurt": "FL.SOL"
+},
+{
+"cond": "側推 3 倍",
+"name": "上一輪網路",
+"seed": 308,
+"done": "fell",
+"t": 8.0,
+"reached": 2,
+"tilt": 47.1,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 3 倍",
+"name": "上一輪網路",
+"seed": 309,
+"done": "fell",
+"t": 7.1,
+"reached": 1,
+"tilt": 47.7,
+"hurt": "RR.SOL"
+},
+{
+"cond": "側推 3 倍",
+"name": "上一輪網路",
+"seed": 310,
+"done": "fell",
+"t": 9.3,
+"reached": 2,
+"tilt": 46.7,
+"hurt": "RL.VAS"
+},
+{
+"cond": "側推 3 倍",
+"name": "上一輪網路",
+"seed": 311,
+"done": "fell",
+"t": 9.4,
+"reached": 2,
+"tilt": 47.8,
+"hurt": "RR.VAS"
+},
+{
+"cond": "側推 3 倍",
+"name": "重訓網路",
+"seed": 300,
+"done": "success",
+"t": 11.9,
+"reached": 3,
+"tilt": 18.6,
+"hurt": "RR.VAS"
+},
+{
+"cond": "側推 3 倍",
+"name": "重訓網路",
+"seed": 301,
+"done": "success",
+"t": 13.4,
+"reached": 3,
+"tilt": 22.4,
+"hurt": "RR.SOL"
+},
+{
+"cond": "側推 3 倍",
+"name": "重訓網路",
+"seed": 302,
+"done": "fell",
+"t": 8.2,
+"reached": 1,
+"tilt": 47.6,
+"hurt": "FL.VAS"
+},
+{
+"cond": "側推 3 倍",
+"name": "重訓網路",
+"seed": 303,
+"done": "fell",
+"t": 7.2,
+"reached": 1,
+"tilt": 47.4,
+"hurt": "FL.VAS"
+},
+{
+"cond": "側推 3 倍",
+"name": "重訓網路",
+"seed": 304,
+"done": "success",
+"t": 19.0,
+"reached": 3,
+"tilt": 23.3,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 3 倍",
+"name": "重訓網路",
+"seed": 305,
+"done": "fell",
+"t": 8.0,
+"reached": 1,
+"tilt": 47.6,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 3 倍",
+"name": "重訓網路",
+"seed": 306,
+"done": "fell",
+"t": 8.8,
+"reached": 1,
+"tilt": 47.7,
+"hurt": "RL.VAS"
+},
+{
+"cond": "側推 3 倍",
+"name": "重訓網路",
+"seed": 307,
+"done": "success",
+"t": 15.0,
+"reached": 3,
+"tilt": 12.5,
+"hurt": "FL.SOL"
+},
+{
+"cond": "側推 3 倍",
+"name": "重訓網路",
+"seed": 308,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 19.1,
+"hurt": "FR.SOL"
+},
+{
+"cond": "側推 3 倍",
+"name": "重訓網路",
+"seed": 309,
+"done": "fell",
+"t": 7.1,
+"reached": 1,
+"tilt": 47.9,
+"hurt": "RR.SOL"
+},
+{
+"cond": "側推 3 倍",
+"name": "重訓網路",
+"seed": 310,
+"done": "success",
+"t": 15.0,
+"reached": 3,
+"tilt": 20.9,
+"hurt": "RL.VAS"
+},
+{
+"cond": "側推 3 倍",
+"name": "重訓網路",
+"seed": 311,
+"done": "success",
+"t": 14.1,
+"reached": 3,
+"tilt": 8.9,
+"hurt": "RR.VAS"
+},
+{
+"cond": "合併一級",
+"name": "手寫",
+"seed": 300,
+"done": "fell",
+"t": 1.8,
+"reached": 0,
+"tilt": 47.9,
+"hurt": "RR.VAS"
+},
+{
+"cond": "合併一級",
+"name": "手寫",
+"seed": 301,
+"done": "fell",
+"t": 3.5,
+"reached": 0,
+"tilt": 47.4,
+"hurt": "RR.SOL"
+},
+{
+"cond": "合併一級",
+"name": "手寫",
+"seed": 302,
+"done": "fell",
+"t": 1.8,
+"reached": 0,
+"tilt": 47.8,
+"hurt": "FL.VAS"
+},
+{
+"cond": "合併一級",
+"name": "手寫",
+"seed": 303,
+"done": "fell",
+"t": 2.3,
+"reached": 0,
+"tilt": 43.4,
+"hurt": "FL.VAS"
+},
+{
+"cond": "合併一級",
+"name": "手寫",
+"seed": 304,
+"done": "fell",
+"t": 3.2,
+"reached": 0,
+"tilt": 47.1,
+"hurt": "FR.SOL"
+},
+{
+"cond": "合併一級",
+"name": "手寫",
+"seed": 305,
+"done": "fell",
+"t": 1.8,
+"reached": 0,
+"tilt": 47.3,
+"hurt": "FR.SOL"
+},
+{
+"cond": "合併一級",
+"name": "手寫",
+"seed": 306,
+"done": "fell",
+"t": 3.7,
+"reached": 0,
+"tilt": 47.9,
+"hurt": "RL.VAS"
+},
+{
+"cond": "合併一級",
+"name": "手寫",
+"seed": 307,
+"done": "fell",
+"t": 2.8,
+"reached": 0,
+"tilt": 47.6,
+"hurt": "FL.SOL"
+},
+{
+"cond": "合併一級",
+"name": "手寫",
+"seed": 308,
+"done": "fell",
+"t": 1.7,
+"reached": 0,
+"tilt": 47.8,
+"hurt": "FR.SOL"
+},
+{
+"cond": "合併一級",
+"name": "手寫",
+"seed": 309,
+"done": "fell",
+"t": 1.6,
+"reached": 0,
+"tilt": 43.2,
+"hurt": "RR.SOL"
+},
+{
+"cond": "合併一級",
+"name": "手寫",
+"seed": 310,
+"done": "fell",
+"t": 1.9,
+"reached": 0,
+"tilt": 47.5,
+"hurt": "RL.VAS"
+},
+{
+"cond": "合併一級",
+"name": "手寫",
+"seed": 311,
+"done": "fell",
+"t": 1.8,
+"reached": 0,
+"tilt": 47.8,
+"hurt": "RR.VAS"
+},
+{
+"cond": "合併一級",
+"name": "手寫+反射",
+"seed": 300,
+"done": "fell",
+"t": 4.5,
+"reached": 0,
+"tilt": 47.7,
+"hurt": "RR.VAS"
+},
+{
+"cond": "合併一級",
+"name": "手寫+反射",
+"seed": 301,
+"done": "fell",
+"t": 4.3,
+"reached": 0,
+"tilt": 47.7,
+"hurt": "RR.SOL"
+},
+{
+"cond": "合併一級",
+"name": "手寫+反射",
+"seed": 302,
+"done": "fell",
+"t": 3.2,
+"reached": 0,
+"tilt": 45.9,
+"hurt": "FL.VAS"
+},
+{
+"cond": "合併一級",
+"name": "手寫+反射",
+"seed": 303,
+"done": "fell",
+"t": 2.4,
+"reached": 0,
+"tilt": 47.4,
+"hurt": "FL.VAS"
+},
+{
+"cond": "合併一級",
+"name": "手寫+反射",
+"seed": 304,
+"done": "fell",
+"t": 3.8,
+"reached": 0,
+"tilt": 46.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "合併一級",
+"name": "手寫+反射",
+"seed": 305,
+"done": "fell",
+"t": 4.5,
+"reached": 0,
+"tilt": 46.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "合併一級",
+"name": "手寫+反射",
+"seed": 306,
+"done": "fell",
+"t": 4.6,
+"reached": 0,
+"tilt": 47.4,
+"hurt": "RL.VAS"
+},
+{
+"cond": "合併一級",
+"name": "手寫+反射",
+"seed": 307,
+"done": "fell",
+"t": 3.3,
+"reached": 0,
+"tilt": 46.6,
+"hurt": "FL.SOL"
+},
+{
+"cond": "合併一級",
+"name": "手寫+反射",
+"seed": 308,
+"done": "fell",
+"t": 2.3,
+"reached": 0,
+"tilt": 47.8,
+"hurt": "FR.SOL"
+},
+{
+"cond": "合併一級",
+"name": "手寫+反射",
+"seed": 309,
+"done": "fell",
+"t": 2.2,
+"reached": 0,
+"tilt": 47.2,
+"hurt": "RR.SOL"
+},
+{
+"cond": "合併一級",
+"name": "手寫+反射",
+"seed": 310,
+"done": "fell",
+"t": 2.7,
+"reached": 0,
+"tilt": 47.4,
+"hurt": "RL.VAS"
+},
+{
+"cond": "合併一級",
+"name": "手寫+反射",
+"seed": 311,
+"done": "fell",
+"t": 3.2,
+"reached": 0,
+"tilt": 45.3,
+"hurt": "RR.VAS"
+},
+{
+"cond": "合併一級",
+"name": "上一輪網路",
+"seed": 300,
+"done": "success",
+"t": 14.0,
+"reached": 3,
+"tilt": 13.5,
+"hurt": "RR.VAS"
+},
+{
+"cond": "合併一級",
+"name": "上一輪網路",
+"seed": 301,
+"done": "success",
+"t": 13.9,
+"reached": 3,
+"tilt": 6.0,
+"hurt": "RR.SOL"
+},
+{
+"cond": "合併一級",
+"name": "上一輪網路",
+"seed": 302,
+"done": "fell",
+"t": 5.9,
+"reached": 1,
+"tilt": 46.5,
+"hurt": "FL.VAS"
+},
+{
+"cond": "合併一級",
+"name": "上一輪網路",
+"seed": 303,
+"done": "fell",
+"t": 5.0,
+"reached": 1,
+"tilt": 47.4,
+"hurt": "FL.VAS"
+},
+{
+"cond": "合併一級",
+"name": "上一輪網路",
+"seed": 304,
+"done": "fell",
+"t": 7.1,
+"reached": 1,
+"tilt": 47.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "合併一級",
+"name": "上一輪網路",
+"seed": 305,
+"done": "success",
+"t": 16.2,
+"reached": 3,
+"tilt": 6.2,
+"hurt": "FR.SOL"
+},
+{
+"cond": "合併一級",
+"name": "上一輪網路",
+"seed": 306,
+"done": "fell",
+"t": 7.5,
+"reached": 0,
+"tilt": 47.5,
+"hurt": "RL.VAS"
+},
+{
+"cond": "合併一級",
+"name": "上一輪網路",
+"seed": 307,
+"done": "success",
+"t": 16.0,
+"reached": 3,
+"tilt": 8.9,
+"hurt": "FL.SOL"
+},
+{
+"cond": "合併一級",
+"name": "上一輪網路",
+"seed": 308,
+"done": "fell",
+"t": 8.0,
+"reached": 2,
+"tilt": 46.4,
+"hurt": "FR.SOL"
+},
+{
+"cond": "合併一級",
+"name": "上一輪網路",
+"seed": 309,
+"done": "fell",
+"t": 7.2,
+"reached": 1,
+"tilt": 47.8,
+"hurt": "RR.SOL"
+},
+{
+"cond": "合併一級",
+"name": "上一輪網路",
+"seed": 310,
+"done": "fell",
+"t": 8.2,
+"reached": 1,
+"tilt": 47.4,
+"hurt": "RL.VAS"
+},
+{
+"cond": "合併一級",
+"name": "上一輪網路",
+"seed": 311,
+"done": "fell",
+"t": 6.8,
+"reached": 1,
+"tilt": 45.9,
+"hurt": "RR.VAS"
+},
+{
+"cond": "合併一級",
+"name": "重訓網路",
+"seed": 300,
+"done": "success",
+"t": 12.5,
+"reached": 3,
+"tilt": 7.6,
+"hurt": "RR.VAS"
+},
+{
+"cond": "合併一級",
+"name": "重訓網路",
+"seed": 301,
+"done": "success",
+"t": 12.5,
+"reached": 3,
+"tilt": 6.1,
+"hurt": "RR.SOL"
+},
+{
+"cond": "合併一級",
+"name": "重訓網路",
+"seed": 302,
+"done": "success",
+"t": 14.1,
+"reached": 3,
+"tilt": 7.3,
+"hurt": "FL.VAS"
+},
+{
+"cond": "合併一級",
+"name": "重訓網路",
+"seed": 303,
+"done": "success",
+"t": 14.4,
+"reached": 3,
+"tilt": 12.0,
+"hurt": "FL.VAS"
+},
+{
+"cond": "合併一級",
+"name": "重訓網路",
+"seed": 304,
+"done": "success",
+"t": 16.4,
+"reached": 3,
+"tilt": 8.8,
+"hurt": "FR.SOL"
+},
+{
+"cond": "合併一級",
+"name": "重訓網路",
+"seed": 305,
+"done": "success",
+"t": 13.3,
+"reached": 3,
+"tilt": 11.0,
+"hurt": "FR.SOL"
+},
+{
+"cond": "合併一級",
+"name": "重訓網路",
+"seed": 306,
+"done": "success",
+"t": 16.2,
+"reached": 3,
+"tilt": 15.6,
+"hurt": "RL.VAS"
+},
+{
+"cond": "合併一級",
+"name": "重訓網路",
+"seed": 307,
+"done": "success",
+"t": 15.4,
+"reached": 3,
+"tilt": 8.9,
+"hurt": "FL.SOL"
+},
+{
+"cond": "合併一級",
+"name": "重訓網路",
+"seed": 308,
+"done": "success",
+"t": 12.9,
+"reached": 3,
+"tilt": 12.3,
+"hurt": "FR.SOL"
+},
+{
+"cond": "合併一級",
+"name": "重訓網路",
+"seed": 309,
+"done": "success",
+"t": 16.4,
+"reached": 3,
+"tilt": 15.1,
+"hurt": "RR.SOL"
+},
+{
+"cond": "合併一級",
+"name": "重訓網路",
+"seed": 310,
+"done": "success",
+"t": 15.3,
+"reached": 3,
+"tilt": 7.0,
+"hurt": "RL.VAS"
+},
+{
+"cond": "合併一級",
+"name": "重訓網路",
+"seed": 311,
+"done": "success",
+"t": 13.3,
+"reached": 3,
+"tilt": 7.9,
+"hurt": "RR.VAS"
+},
+{
+"cond": "合併二級",
+"name": "手寫",
+"seed": 300,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 47.2,
+"hurt": "RR.VAS"
+},
+{
+"cond": "合併二級",
+"name": "手寫",
+"seed": 301,
+"done": "fell",
+"t": 1.4,
+"reached": 0,
+"tilt": 47.8,
+"hurt": "RR.SOL"
+},
+{
+"cond": "合併二級",
+"name": "手寫",
+"seed": 302,
+"done": "fell",
+"t": 1.6,
+"reached": 0,
+"tilt": 47.5,
+"hurt": "FL.VAS"
+},
+{
+"cond": "合併二級",
+"name": "手寫",
+"seed": 303,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 47.3,
+"hurt": "FL.VAS"
+},
+{
+"cond": "合併二級",
+"name": "手寫",
+"seed": 304,
+"done": "fell",
+"t": 1.8,
+"reached": 0,
+"tilt": 47.4,
+"hurt": "FR.SOL"
+},
+{
+"cond": "合併二級",
+"name": "手寫",
+"seed": 305,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 47.4,
+"hurt": "FR.SOL"
+},
+{
+"cond": "合併二級",
+"name": "手寫",
+"seed": 306,
+"done": "fell",
+"t": 1.4,
+"reached": 0,
+"tilt": 45.2,
+"hurt": "RL.VAS"
+},
+{
+"cond": "合併二級",
+"name": "手寫",
+"seed": 307,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 47.6,
+"hurt": "FL.SOL"
+},
+{
+"cond": "合併二級",
+"name": "手寫",
+"seed": 308,
+"done": "fell",
+"t": 1.5,
+"reached": 0,
+"tilt": 46.9,
+"hurt": "FR.SOL"
+},
+{
+"cond": "合併二級",
+"name": "手寫",
+"seed": 309,
+"done": "fell",
+"t": 1.4,
+"reached": 0,
+"tilt": 46.8,
+"hurt": "RR.SOL"
+},
+{
+"cond": "合併二級",
+"name": "手寫",
+"seed": 310,
+"done": "fell",
+"t": 1.6,
+"reached": 0,
+"tilt": 46.8,
+"hurt": "RL.VAS"
+},
+{
+"cond": "合併二級",
+"name": "手寫",
+"seed": 311,
+"done": "fell",
+"t": 1.7,
+"reached": 0,
+"tilt": 47.4,
+"hurt": "RR.VAS"
+},
+{
+"cond": "合併二級",
+"name": "手寫+反射",
+"seed": 300,
+"done": "fell",
+"t": 3.8,
+"reached": 1,
+"tilt": 37.8,
+"hurt": "RR.VAS"
+},
+{
+"cond": "合併二級",
+"name": "手寫+反射",
+"seed": 301,
+"done": "fell",
+"t": 1.8,
+"reached": 0,
+"tilt": 45.7,
+"hurt": "RR.SOL"
+},
+{
+"cond": "合併二級",
+"name": "手寫+反射",
+"seed": 302,
+"done": "fell",
+"t": 2.0,
+"reached": 0,
+"tilt": 47.4,
+"hurt": "FL.VAS"
+},
+{
+"cond": "合併二級",
+"name": "手寫+反射",
+"seed": 303,
+"done": "fell",
+"t": 2.5,
+"reached": 0,
+"tilt": 42.7,
+"hurt": "FL.VAS"
+},
+{
+"cond": "合併二級",
+"name": "手寫+反射",
+"seed": 304,
+"done": "fell",
+"t": 9.1,
+"reached": 0,
+"tilt": 43.4,
+"hurt": "FR.SOL"
+},
+{
+"cond": "合併二級",
+"name": "手寫+反射",
+"seed": 305,
+"done": "fell",
+"t": 1.6,
+"reached": 0,
+"tilt": 46.8,
+"hurt": "FR.SOL"
+},
+{
+"cond": "合併二級",
+"name": "手寫+反射",
+"seed": 306,
+"done": "fell",
+"t": 1.6,
+"reached": 0,
+"tilt": 47.2,
+"hurt": "RL.VAS"
+},
+{
+"cond": "合併二級",
+"name": "手寫+反射",
+"seed": 307,
+"done": "fell",
+"t": 1.6,
+"reached": 0,
+"tilt": 47.7,
+"hurt": "FL.SOL"
+},
+{
+"cond": "合併二級",
+"name": "手寫+反射",
+"seed": 308,
+"done": "fell",
+"t": 2.4,
+"reached": 0,
+"tilt": 43.2,
+"hurt": "FR.SOL"
+},
+{
+"cond": "合併二級",
+"name": "手寫+反射",
+"seed": 309,
+"done": "fell",
+"t": 2.0,
+"reached": 0,
+"tilt": 45.5,
+"hurt": "RR.SOL"
+},
+{
+"cond": "合併二級",
+"name": "手寫+反射",
+"seed": 310,
+"done": "fell",
+"t": 1.6,
+"reached": 0,
+"tilt": 46.9,
+"hurt": "RL.VAS"
+},
+{
+"cond": "合併二級",
+"name": "手寫+反射",
+"seed": 311,
+"done": "fell",
+"t": 3.6,
+"reached": 0,
+"tilt": 47.6,
+"hurt": "RR.VAS"
+},
+{
+"cond": "合併二級",
+"name": "上一輪網路",
+"seed": 300,
+"done": "fell",
+"t": 5.8,
+"reached": 0,
+"tilt": 47.6,
+"hurt": "RR.VAS"
+},
+{
+"cond": "合併二級",
+"name": "上一輪網路",
+"seed": 301,
+"done": "fell",
+"t": 2.5,
+"reached": 0,
+"tilt": 46.5,
+"hurt": "RR.SOL"
+},
+{
+"cond": "合併二級",
+"name": "上一輪網路",
+"seed": 302,
+"done": "fell",
+"t": 2.9,
+"reached": 0,
+"tilt": 46.9,
+"hurt": "FL.VAS"
+},
+{
+"cond": "合併二級",
+"name": "上一輪網路",
+"seed": 303,
+"done": "fell",
+"t": 3.9,
+"reached": 0,
+"tilt": 46.4,
+"hurt": "FL.VAS"
+},
+{
+"cond": "合併二級",
+"name": "上一輪網路",
+"seed": 304,
+"done": "fell",
+"t": 3.5,
+"reached": 0,
+"tilt": 46.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "合併二級",
+"name": "上一輪網路",
+"seed": 305,
+"done": "fell",
+"t": 3.1,
+"reached": 0,
+"tilt": 45.7,
+"hurt": "FR.SOL"
+},
+{
+"cond": "合併二級",
+"name": "上一輪網路",
+"seed": 306,
+"done": "fell",
+"t": 1.8,
+"reached": 0,
+"tilt": 46.9,
+"hurt": "RL.VAS"
+},
+{
+"cond": "合併二級",
+"name": "上一輪網路",
+"seed": 307,
+"done": "fell",
+"t": 4.4,
+"reached": 0,
+"tilt": 46.8,
+"hurt": "FL.SOL"
+},
+{
+"cond": "合併二級",
+"name": "上一輪網路",
+"seed": 308,
+"done": "fell",
+"t": 3.3,
+"reached": 0,
+"tilt": 47.2,
+"hurt": "FR.SOL"
+},
+{
+"cond": "合併二級",
+"name": "上一輪網路",
+"seed": 309,
+"done": "fell",
+"t": 2.3,
+"reached": 0,
+"tilt": 47.7,
+"hurt": "RR.SOL"
+},
+{
+"cond": "合併二級",
+"name": "上一輪網路",
+"seed": 310,
+"done": "fell",
+"t": 2.5,
+"reached": 0,
+"tilt": 47.1,
+"hurt": "RL.VAS"
+},
+{
+"cond": "合併二級",
+"name": "上一輪網路",
+"seed": 311,
+"done": "fell",
+"t": 2.0,
+"reached": 0,
+"tilt": 47.2,
+"hurt": "RR.VAS"
+},
+{
+"cond": "合併二級",
+"name": "重訓網路",
+"seed": 300,
+"done": "fell",
+"t": 6.5,
+"reached": 1,
+"tilt": 47.5,
+"hurt": "RR.VAS"
+},
+{
+"cond": "合併二級",
+"name": "重訓網路",
+"seed": 301,
+"done": "fell",
+"t": 10.5,
+"reached": 2,
+"tilt": 47.6,
+"hurt": "RR.SOL"
+},
+{
+"cond": "合併二級",
+"name": "重訓網路",
+"seed": 302,
+"done": "fell",
+"t": 6.5,
+"reached": 1,
+"tilt": 47.3,
+"hurt": "FL.VAS"
+},
+{
+"cond": "合併二級",
+"name": "重訓網路",
+"seed": 303,
+"done": "fell",
+"t": 7.1,
+"reached": 2,
+"tilt": 47.5,
+"hurt": "FL.VAS"
+},
+{
+"cond": "合併二級",
+"name": "重訓網路",
+"seed": 304,
+"done": "fell",
+"t": 7.6,
+"reached": 1,
+"tilt": 47.6,
+"hurt": "FR.SOL"
+},
+{
+"cond": "合併二級",
+"name": "重訓網路",
+"seed": 305,
+"done": "success",
+"t": 13.6,
+"reached": 3,
+"tilt": 27.0,
+"hurt": "FR.SOL"
+},
+{
+"cond": "合併二級",
+"name": "重訓網路",
+"seed": 306,
+"done": "fell",
+"t": 8.8,
+"reached": 0,
+"tilt": 47.4,
+"hurt": "RL.VAS"
+},
+{
+"cond": "合併二級",
+"name": "重訓網路",
+"seed": 307,
+"done": "success",
+"t": 15.6,
+"reached": 3,
+"tilt": 13.7,
+"hurt": "FL.SOL"
+},
+{
+"cond": "合併二級",
+"name": "重訓網路",
+"seed": 308,
+"done": "fell",
+"t": 7.7,
+"reached": 1,
+"tilt": 46.9,
+"hurt": "FR.SOL"
+},
+{
+"cond": "合併二級",
+"name": "重訓網路",
+"seed": 309,
+"done": "fell",
+"t": 7.9,
+"reached": 0,
+"tilt": 47.8,
+"hurt": "RR.SOL"
+},
+{
+"cond": "合併二級",
+"name": "重訓網路",
+"seed": 310,
+"done": "fell",
+"t": 11.1,
+"reached": 2,
+"tilt": 47.2,
+"hurt": "RL.VAS"
+},
+{
+"cond": "合併二級",
+"name": "重訓網路",
+"seed": 311,
+"done": "fell",
+"t": 9.3,
+"reached": 1,
+"tilt": 47.9,
+"hurt": "RR.VAS"
+}
+]
