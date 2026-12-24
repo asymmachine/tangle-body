@@ -9,11 +9,11 @@ void delay(uint32_t ms);
 void delayMicroseconds(uint32_t us);
 int analogRead(int pin);
 int digitalReadFast(int pin);
-inline void digitalWriteFast(int, int) {}
+void digitalWriteFast(int pin, int v);
 inline void pinMode(int, int) {}
 inline void analogReadResolution(int) {}
 inline void analogReadAveraging(int) {}
-constexpr int A0 = 14, A1 = 15, INPUT = 0, OUTPUT = 1, HIGH = 1, LOW = 0;
+constexpr int A0 = 14, A1 = 15, A2 = 16, A3 = 17, INPUT = 0, OUTPUT = 1, HIGH = 1, LOW = 0;
 struct SerialStub {
   std::deque<uint8_t> in, out;
   void begin(int) {}

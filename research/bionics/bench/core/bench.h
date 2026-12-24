@@ -16,7 +16,7 @@ constexpr float PI_F = 3.14159265358979f;
 struct Limits {                          // 遠低於電機極限（17 N·m、44 rad/s）
   float tau = 6.0f, tauLoad = 4.0f;      // N·m
   float q = 1.2f, w = 12.0f;             // rad, rad/s
-  float temp = 70.0f;                    // °C
+  float temp = 70.0f, shell = 65.0f;     // °C：電機自報、外殼
   float vmin = 24.5f, vmax = 34.0f;      // V；電源調到 28 V，洩放板 33 V
   uint32_t feedbackUs = 10000;           // 電機超過這段時間沒回覆就停
   uint32_t coastUs = 1000000;            // 沒有新曲線、滑行超過這段時間就停
@@ -70,7 +70,7 @@ struct Pulse { uint32_t at, dur; float tau; };                   // ms, ms, N·m
 struct Load { float bias, amp, freq, phase; Pulse p[8]; };
 struct Mode { uint8_t cmd; };                                     // 0 停、1 啟動、2 清除故障
 struct Gains { float kp, kd; };
-struct Tele { uint32_t t; float q, w, tau, cmd, loadCmd, loadTau, vbus, temp; int32_t force; uint32_t seq, maxGap; uint8_t state, fault; };
+struct Tele { uint32_t t; float q, w, tau, cmd, loadCmd, loadTau, vbus, temp, loadTemp, shell, ambient; int32_t force; uint32_t seq, maxGap; uint8_t state, fault; };
 #pragma pack(pop)
 
 inline uint16_t crc16(const uint8_t* p, int n, uint16_t c = 0xFFFF) {
@@ -103,6 +103,7 @@ enum Fault : uint8_t { F_NONE = 0, F_ESTOP, F_FEEDBACK, F_HOST, F_ANGLE, F_SPEED
 struct Core {
   Limits lim;
   Motor joint, load;
+  float shell = NAN, ambient = NAN;        // 熱敏電阻；沒接時是 NaN
   float vbus = 0, kp = 20, kd = 0.5f;
   State state = IDLE; Fault fault = F_NONE;
   bool have = false, haveLoad = false;
@@ -166,7 +167,7 @@ struct Core {
       else if (!(vbus > lim.vmin && vbus < lim.vmax)) trip(F_VOLT);
       else if (fabsf(joint.q) > lim.q) trip(F_ANGLE);
       else if (fabsf(joint.w) > lim.w) trip(F_SPEED);
-      else if (joint.temp > lim.temp || load.temp > lim.temp) trip(F_TEMP);
+      else if (joint.temp > lim.temp || load.temp > lim.temp || shell > lim.shell) trip(F_TEMP);
       else if (slow >= 5) trip(F_LOOP);
     }
     if (state != RUN && state != COAST) return false;
@@ -188,7 +189,12 @@ struct Core {
     return true;
   }
   Tele tele(uint32_t now, int32_t force) const {
-    return {now, joint.q, joint.w, joint.tau, cmd, loadCmd, load.tau, vbus, joint.temp > load.temp ? joint.temp : load.temp, force, c.seq, maxGap, (uint8_t)state, (uint8_t)fault};
+    return {now, joint.q, joint.w, joint.tau, cmd, loadCmd, load.tau, vbus, joint.temp, load.temp, shell, ambient, force, c.seq, maxGap, (uint8_t)state, (uint8_t)fault};
   }
 };
+// 10 kΩ NTC（B=3950）接地，10 kΩ 上拉到 3.3 V。斷線或短路回傳 NaN
+inline float ntc(float ratio) {
+  if (!(ratio > 0.02f && ratio < 0.98f)) return NAN;
+  return 1.0f / (1.0f / 298.15f + logf(ratio / (1 - ratio)) / 3950.0f) - 273.15f;
+}
 }  // namespace bench

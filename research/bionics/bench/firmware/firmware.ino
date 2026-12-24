@@ -4,7 +4,7 @@
 #include "bench.h"
 using namespace bench;
 
-constexpr int PIN_VBUS = A0, PIN_ESTOP = A1, PIN_HX_DT = 4, PIN_HX_SCK = 5;
+constexpr int PIN_VBUS = A0, PIN_ESTOP = A1, PIN_SHELL = A2, PIN_AMBIENT = A3, PIN_HX_DT = 4, PIN_HX_SCK = 5;
 constexpr float VBUS_SCALE = 3.3f / 4095 * 11.0f;   // 100 kΩ : 10 kΩ 分壓；33 V 對應 3.0 V
 constexpr float ESTOP_CUT = 15.0f;                  // A1 量繼電器線圈端；按下急停就立刻變 0，不必等母線放電
 
@@ -73,6 +73,7 @@ void loop() {
   if ((int32_t)(now - nextTick) > (int32_t)TICK_US) nextTick = now + TICK_US;   // 落後太多就重新對齊
 
   core.vbus = analogRead(PIN_VBUS) * VBUS_SCALE;
+  if (n % 50 == 0) { core.shell = ntc(analogRead(PIN_SHELL) / 4095.0f); core.ambient = ntc(analogRead(PIN_AMBIENT) / 4095.0f); }
   bool run = core.tick(now, analogRead(PIN_ESTOP) * VBUS_SCALE < ESTOP_CUT);
   // 不在運轉時才掃描，掃描會佔用迴圈。電機斷過電就要重新設定，所以失聯 0.2 秒後從頭找
   if (!run && core.vbus > core.lim.vmin && n % 500 == 0) {

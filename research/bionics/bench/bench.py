@@ -9,7 +9,7 @@ import numpy as np
 HERE = os.path.dirname(os.path.abspath(__file__))
 K, NS, H = 12, 40, .4
 CURVE, LOAD, MODE, GAINS, TELE = 1, 2, 3, 4, 10
-TELE_FMT, TELE_KEYS = '<I8fi2I2B', 't q w tau cmd load_cmd load_tau vbus temp force seq max_gap state fault'.split()
+TELE_FMT, TELE_KEYS = '<I11fi2I2B', 't q w tau cmd load_cmd load_tau vbus temp load_temp shell ambient force seq max_gap state fault'.split()
 STATES = ['IDLE', 'RUN', 'COAST', 'FAULT']
 FAULTS = ['無', '急停', '電機失聯', '上層失聯', '超角度', '超速', '過熱', '電壓異常', '電機自報故障', '迴圈太慢']
 
@@ -44,8 +44,8 @@ class TeleParser:
 # ---------- 連線 ----------
 class VirtualLink:
     lib = None
-    PARAMS = 'J mgl visc coul lag gain loss can_delay w_noise q_noise q0 drop t0'.split()
-    NOMINAL = dict(J=.035, mgl=1., visc=.05, coul=.15, lag=.002, gain=1., loss=.6, can_delay=250., w_noise=.03, q_noise=.0005, q0=0., drop=0., t0=1000.)
+    PARAMS = 'J mgl visc coul lag gain loss can_delay w_noise q_noise q0 drop heat_speed ambient t0'.split()
+    NOMINAL = dict(J=.035, mgl=1., visc=.05, coul=.15, lag=.002, gain=1., loss=.6, can_delay=250., w_noise=.03, q_noise=.0005, q0=0., drop=0., heat_speed=1., ambient=25., t0=1000.)
     @classmethod
     def build(cls):
         if cls.lib: return
@@ -53,13 +53,13 @@ class VirtualLink:
         subprocess.run(['g++', '-O2', '-Wall', '-shared', '-fPIC', f'-I{HERE}/core', f'-I{HERE}/virtual/stub', '-o', so, src], check=True)
         cls.lib = ctypes.CDLL(so); os.unlink(so); cls.lib.bench_run.argtypes = [ctypes.c_double]; cls.lib.bench_freeze.argtypes = cls.lib.bench_kick.argtypes = [ctypes.c_double]
     def __init__(self, seed=0, **kw):
-        self.build(); self.p = self.NOMINAL | kw; self.f = [0, 0, 0, 0, 0, 28.]
-        self.lib.bench_reset((ctypes.c_double * 13)(*[self.p[k] for k in self.PARAMS]), seed)
+        self.build(); self.p = self.NOMINAL | kw; self.f = [0] * 7 + [28.]
+        self.lib.bench_reset((ctypes.c_double * 15)(*[self.p[k] for k in self.PARAMS]), seed)
     def fault(self, **kw):
-        names = 'estop joint_dead load_dead joint_hot motor_fault vsupply'.split()
+        names = 'estop joint_dead load_dead joint_hot motor_fault shell_open load_hot vsupply'.split()
         for k, v in kw.items(): self.f[names.index(k)] = v
-        class F(ctypes.Structure): _fields_ = [(n, ctypes.c_int) for n in names[:5]] + [('v', ctypes.c_double)]
-        self.lib.bench_faults(ctypes.byref(F(*[int(x) for x in self.f[:5]], self.f[5])))
+        class F(ctypes.Structure): _fields_ = [(n, ctypes.c_int) for n in names[:7]] + [('v', ctypes.c_double)]
+        self.lib.bench_faults(ctypes.byref(F(*[int(x) for x in self.f[:7]], self.f[7])))
     def write(self, b): self.lib.bench_send(b, len(b))
     def read(self):
         buf = ctypes.create_string_buffer(65536); n = self.lib.bench_recv(buf, 65536); return buf.raw[:n]
@@ -67,8 +67,8 @@ class VirtualLink:
     def freeze(self, s): self.lib.bench_freeze(s * 1e6)
     def kick(self, dw): self.lib.bench_kick(dw)
     def truth(self):
-        o = (ctypes.c_double * 10)(); self.lib.bench_state(o)
-        return dict(zip('t q w tau load_tau vbus max_vbus joint_on load_on rejected'.split(), o))
+        o = (ctypes.c_double * 13)(); self.lib.bench_state(o)
+        return dict(zip('t q w tau load_tau vbus max_vbus joint_on load_on rejected coil load_coil shell'.split(), o))
 
 class SerialLink:
     def __init__(self, port):
@@ -157,7 +157,7 @@ def check(link, seconds=10.):
     if not x: raise SystemExit('控制板沒有回傳')
     q, w = np.array([r['q'] for r in x]), np.array([r['w'] for r in x]); tt = np.unwrap(np.array([r['t'] for r in x], float), period=2 ** 32) * 1e-6
     g = np.gradient(q, tt); moved = np.ptp(q) > .3
-    return dict(rate_hz=float((len(x) - 1) / (tt[-1] - tt[0])), vbus=x[-1]['vbus'], q=x[-1]['q'], temp=x[-1]['temp'],
+    return dict(rate_hz=float((len(x) - 1) / (tt[-1] - tt[0])), vbus=x[-1]['vbus'], q=x[-1]['q'], temp=x[-1]['temp'], load_temp=x[-1]['load_temp'], shell=x[-1]['shell'], ambient=x[-1]['ambient'],
                 speed_scale=float(np.dot(w, g) / np.dot(g, g)) if moved else None, fault=FAULTS[x[-1]['fault']])
 
 def push(link, steps=(0, 1, 2, 3, 4, 5)):
@@ -178,12 +178,56 @@ def push(link, steps=(0, 1, 2, 3, 4, 5)):
         out.append(dict(cmd=tau, reported=float(np.mean([r['tau'] for r in got])), raw=float(np.mean([r['force'] for r in got]))))
     link.write(pack(MODE, b'\x00')); return dict(steps=out, fault=FAULTS[last['fault']])
 
+def heat(link, tau, minutes=30., cool=10., speed=1.):
+    """擺臂頂住感測器長時間出力，記錄溫升與剩餘力量。方法見 HEAT_PLAN.md。speed 只給虛擬台架用。"""
+    tp, seq, last, rows, buf = TeleParser(), 0, None, [], []
+    link.write(pack(MODE, b'\x00')); link.write(pack(MODE, b'\x02')); link.write(pack(GAINS, struct.pack('<2f', 0, .5)))
+    link.write(load_packet(dict(bias=0, amp=0, freq=1, phase=0, pulses=[(0, 0, 0.)] * 8)))
+    for _ in range(35): link.wait(.05); buf += tp.feed(link.read())
+    if not buf: raise SystemExit('控制板沒有回傳')
+    last = buf[-1]; zero = float(np.mean([r['force'] for r in buf[-200:]])); q0 = last['q']; buf = []
+    if not (np.isfinite(last['shell']) and np.isfinite(last['ambient'])): return dict(end='沒接熱敏電阻，不開始', rows=[])
+    if abs(last['shell'] - last['ambient']) > 3: return dict(end='外殼還沒降到室溫，不開始', rows=[])
+    clock, prev, end, on, next_row = 0., last['t'], None, True, 1.
+    stop_at = None; keys = 'temp load_temp shell ambient cmd tau force q'.split()
+    while True:
+        if on:
+            ramp = min(1., clock / speed / 2)
+            seq += 1; link.write(curve_packet(seq, last['t'], FIT @ np.full(NS, last['q']), FIT @ np.full(NS, tau * ramp)))
+            if seq == 2: link.write(pack(MODE, b'\x01'))
+        link.wait(.05); x = tp.feed(link.read())
+        if x: clock += ((x[-1]['t'] - prev) & 0xFFFFFFFF) * 1e-6 * speed; prev = x[-1]['t']; last = x[-1]; buf += x
+        if on:
+            if last['state'] == 3: end = FAULTS[last['fault']]
+            elif seq > 10 and last['state'] == 0: end = '沒有啟動'
+            elif abs(last['q'] - q0) > .1: end = '擺臂滑脫'
+            elif clock > minutes * 60: end = '時間到'
+            elif rows and rows[-1]['t'] > 180:
+                w = [r for r in rows if r['t'] > rows[-1]['t'] - 120]
+                if all(np.ptp([r[k] for r in w]) < .5 for k in ('temp', 'shell')): end = '溫度已穩定'
+            if end: link.write(pack(MODE, b'\x00')); on = False; stop_at = clock
+        if clock >= next_row and buf:
+            m = {k: float(np.mean([r[k] for r in buf])) for k in keys}; m['force'] -= zero
+            rows.append(dict(t=clock, on=on, **m)); buf = []; next_row = clock + 1
+        if not on and clock > stop_at + cool * 60: break
+    hot = [r for r in rows if r['on']]; ref = [r['force'] for r in hot if 5 * speed <= r['t'] <= 15 * speed]; base = np.mean(ref) if ref else np.nan
+    left = lambda t: next((float(np.mean([z['force'] for z in hot if abs(z['t'] - t) <= 5]) / base) for r in hot if r['t'] >= t), None)
+    pick = lambda t: next(({k: r[k] for k in ('temp', 'shell', 'ambient')} for r in hot if r['t'] >= t), None)
+    return dict(tau=tau, end=end, on_seconds=stop_at, at_3min=pick(180), force_left_3min=left(180), at_end=pick(hot[-1]['t']) if hot else None,
+                force_left_end=left(hot[-1]['t'] - 5) if hot else None, rows=rows)
+
 if __name__ == '__main__':
     a = argparse.ArgumentParser(); a.add_argument('--port'); a.add_argument('--delay', type=float, default=0, help='ms')
     a.add_argument('--seed', type=int, default=0); a.add_argument('--seconds', type=float, default=20); a.add_argument('--no-load', action='store_true'); a.add_argument('--out')
     a.add_argument('--check', action='store_true', help='只讀不動'); a.add_argument('--push', action='store_true', help='力矩校正')
-    a = a.parse_args(); link = SerialLink(a.port) if a.port else VirtualLink(a.seed, **(dict(mgl=400., q0=0.) if a.push else {}))
+    a.add_argument('--heat', type=float, help='溫升測試的力矩 N·m，最多 6'); a.add_argument('--minutes', type=float, default=30)
+    a = a.parse_args(); link = SerialLink(a.port) if a.port else VirtualLink(a.seed, **(dict(mgl=400., q0=0.) if a.push or a.heat else {}))
     if a.check or a.push: print(json.dumps((check if a.check else push)(link), ensure_ascii=False)); raise SystemExit
+    if a.heat:
+        if not 0 < a.heat <= 6: raise SystemExit('力矩要在 0 到 6 N·m 之間')
+        r = heat(link, a.heat, a.minutes); print(json.dumps({k: v for k, v in r.items() if k != 'rows'}, ensure_ascii=False))
+        if a.out: json.dump(r, open(a.out, 'w'), ensure_ascii=False)
+        raise SystemExit
     load = make_load(np.random.default_rng(a.seed))
     if a.no_load: load = dict(bias=0, amp=0, freq=1, phase=0, pulses=[(0, 0, 0.)] * 8)
     r, log = trial(link, load, a.delay / 1000, seconds=a.seconds, log=True)
