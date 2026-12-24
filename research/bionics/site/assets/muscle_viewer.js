@@ -14,6 +14,11 @@ function heat(a, out) {                         // 激活：暗褐紅 → 橙 �
   else { const t = a * 2 - 1; out[0] = .96 + .04 * t; out[1] = .34 + .52 * t; out[2] = .14 + .28 * t; }
 }
 
+function heatBlue(a, out) {                     // 嵌入信號檢視器時用：連續信號一律藍色，越亮越用力
+  a = Math.min(1, Math.max(0, a)); const t = Math.sqrt(a); out[0] = .10 + .22 * t; out[1] = .15 + .55 * t; out[2] = .24 + .76 * t;
+}
+
+// opts.embed：由外部時間軸驅動（setFrame 可帶小數），不自己播放，鏡頭跟著身體轉向
 export async function mountMuscle(root, opts = {}) {
   const base = opts.base || 'data/muscle/';
   const idx = await (await fetch(base + 'index.json')).json();
@@ -42,7 +47,7 @@ export async function mountMuscle(root, opts = {}) {
   const world = new THREE.Group(); world.rotation.x = -Math.PI / 2; scene.add(world);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.MeshStandardMaterial({ color: 0x2a3440, roughness: 1 })); ground.receiveShadow = true; world.add(ground);
   const grid = new THREE.GridHelper(30, 120, 0x5a6b7e, 0x3a4756); grid.rotation.x = Math.PI / 2; grid.position.z = .0006; world.add(grid);
-  let S = null, B = null, dyn = null, frame = 0, playing = !opts.capture && !matchMedia('(prefers-reduced-motion: reduce)').matches, speed = 1, follow = true, skin = true, sel = 0;
+  let S = null, B = null, dyn = null, frame = 0, camYaw = null, aim = [0, .2], playing = !opts.capture && !opts.embed && !matchMedia('(prefers-reduced-motion: reduce)').matches, speed = 1, follow = true, skin = true, sel = 0;
   const bone = new THREE.MeshStandardMaterial({ color: 0xe9dfc8, roughness: .55 }), cart = new THREE.MeshStandardMaterial({ color: 0xbfd4dc, roughness: .35 });
 
   function limb(L, r, headR) {                  // 有骨骺的長骨，沿 −z
@@ -116,7 +121,7 @@ export async function mountMuscle(root, opts = {}) {
     for (let i = 0; i < S.fas.length; i++) {
       const f = S.fas[i], M = S.mus[f.m], P = path(f); let L = 0; const cum = [0];
       for (let j = 1; j < P.length; j++) { L += Math.hypot(P[j][0] - P[j - 1][0], P[j][1] - P[j - 1][1], P[j][2] - P[j - 1][2]); cum.push(L); }
-      const A = P[0], Z = P[P.length - 1], a = af[i] / 255; heat(a, c3);
+      const A = P[0], Z = P[P.length - 1], a = af[i] / 255; (opts.embed ? heatBlue : heat)(a, c3); if (f.m === S.hi) { c3[0] = .75 + .25 * a; c3[1] = .5 + .35 * a; c3[2] = .12 + .2 * a; }
       const bl = Math.min(M.belly, .92) * L, b0 = M.start * (L - bl);      // 肌腹在走線上的位置
       const R = M.r0 * Math.sqrt(M.L0 / L) * (1 + .12 * a);                // 整塊肌腹半徑：縮短就變粗（等體積）
       let j = 1; const g = S.G[f.pb], ux = v.set(1, 0, 0).applyQuaternion(g.quaternion).toArray(), uy = v.set(0, 1, 0).applyQuaternion(g.quaternion).toArray();
@@ -168,8 +173,8 @@ export async function mountMuscle(root, opts = {}) {
   function setFrame(k) {
     if (!S) return; frame = Math.max(0, Math.min(S.n - 1, k)); const i = frame | 0, t = S.t[i];
     if (S.kind === 'fem') return femFrame(i);
-    const X = B.pose(i), sc = S.pscale;
-    S.G.forEach((g, b) => { g.position.set(X[7 * b] * sc, X[7 * b + 1] * sc, X[7 * b + 2] * sc); g.quaternion.set(X[7 * b + 4], X[7 * b + 5], X[7 * b + 6], X[7 * b + 3]).normalize(); });
+    const X = B.pose(i), X2 = B.pose(Math.min(S.n - 1, i + 1)), w = frame - i, sc = S.pscale;
+    S.G.forEach((g, b) => { const o = 7 * b, P = k => (X[o + k] + (X2[o + k] - X[o + k]) * w) * sc; g.position.set(P(0), P(1), P(2)); g.quaternion.set(X[o + 4], X[o + 5], X[o + 6], X[o + 3]).normalize(); if (w) g.quaternion.slerp(q.set(X2[o + 4], X2[o + 5], X2[o + 6], X2[o + 3]).normalize(), w); });
     if (S.mus.length) { S.mm.visible = skin; if (skin) drawMuscles(i); }
     const tm = B.i8('tm', i); S.rotors.forEach((r, k2) => { const a = Math.abs(tm[k2]) / 127; r.mat.emissiveIntensity = a * 1.2; });
     mind(t); S.pulse *= .93; S.chip.material.emissiveIntensity = .25 + 2.2 * S.pulse;
@@ -177,14 +182,16 @@ export async function mountMuscle(root, opts = {}) {
     if (S.slipm) S.slipm.visible = true;
     if (S.depot) { const D = S.depot, at = D.at.filter(a => a[0] <= t); S.bmesh.forEach((m, j) => { m.material.opacity = at.some(a => a[1] === 'ABCDEF'[j]) ? .85 : .4; }); }
     const ev = []; if (S.depot && t >= S.depot.radio_t && t < S.depot.radio_t + 4) ev.push(T('無線電：說謊的牌子換了', 'radio: a different sign lies now'));
-    if (S.inj && t >= S.inj.t) ev.push(T(`${S.inj.name} 失去 ${(S.inj.loss * 100).toFixed(0)}% 運動單位`, `${S.inj.name} lost ${(S.inj.loss * 100).toFixed(0)}% of its motor units`));
+    if (S.inj && t >= S.inj.t && !(opts.embed && t > S.inj.t + 6)) ev.push(T(opts.embed ? `${({ FL: '左前腿', FR: '右前腿', RL: '左後腿', RR: '右後腿' })[S.inj.name.slice(0, 2)]} ${S.inj.name.slice(3)} 肌受傷，失去 ${(S.inj.loss * 100).toFixed(0)}% 運動單位` : `${S.inj.name} 失去 ${(S.inj.loss * 100).toFixed(0)}% 運動單位`, `${S.inj.name} lost ${(S.inj.loss * 100).toFixed(0)}% of its motor units`));
     S.arrow.visible = !!(S.push && t >= S.push.t && t < S.push.t + .4); if (S.arrow.visible) { const s = Math.sign(S.push.fy); S.arrow.setDirection(v.set(0, s, 0)); S.arrow.position.set(p.x, p.y - s * .36, p.z); ev.push(T(`側推 ${Math.abs(S.push.fy).toFixed(0)} N`, `side push ${Math.abs(S.push.fy).toFixed(0)} N`)); }
     $('.tv-err').textContent = S.beacons.length ? `${nb} / ${S.beacons.length}` : `${(p.x).toFixed(2)} m`; $('.tv-errlab').textContent = (S.beacons.length ? T('到達信標', 'beacons reached') : T('前進距離', 'distance')) + (ev.length ? ' · ' + ev.join(' · ') : '');
     if (S.depot) { const D = S.depot, n = new Set(D.at.filter(a => a[0] <= t).map(a => a[1])).size, end = i >= S.n - 3; $('.tv-err').textContent = end ? T({ success: '對接成功', fell: '跌倒' }[D.end] || D.end, { success: 'docked', fell: 'fell' }[D.end] || D.end) : `${n} / 6`; $('.tv-errlab').textContent = T('去過的站', 'stations visited') + (ev.length ? ' · ' + ev.join(' · ') : ''); }
-    raster(i); $('.tv-time').textContent = `${t.toFixed(2)} s`; $('.tv-scrub').value = i;
-    if (follow) { const g = new THREE.Vector3(p.x, .2, -p.y), d = g.clone().sub(ctl.target); ctl.target.add(d); cam.position.add(d); }
+    if (!opts.embed) raster(i); $('.tv-time').textContent = `${t.toFixed(2)} s`; $('.tv-scrub').value = i;
+    if (follow) { const c = camYaw ?? 0, g = new THREE.Vector3(p.x + aim[0] * Math.cos(c), aim[1], -p.y - aim[0] * Math.sin(c)), d = g.clone().sub(ctl.target); ctl.target.add(d); cam.position.add(d);
+      if (opts.embed) { const y = bodyYaw(), e = camYaw === null ? 0 : Math.atan2(Math.sin(y - camYaw), Math.cos(y - camYaw)), s = Math.abs(e) > .6 ? e : e * .06; camYaw = camYaw === null ? y : camYaw + s; cam.position.sub(ctl.target).applyAxisAngle(UP, s).add(ctl.target); } }
     lights();
   }
+  const UP = new THREE.Vector3(0, 1, 0), bodyYaw = () => { v.set(1, 0, 0).applyQuaternion(S.G[0].quaternion); return Math.atan2(v.y, v.x); };
   function lights() { const g = ctl.target; sun.position.set(g.x + .8, g.y + 2.2, g.z + .9); sun.target.position.copy(g); rim.position.set(g.x - 1.5, g.y + .8, g.z - 1.6); rim.target.position.copy(g); }
 
   // ---- 體積有限元場景
@@ -236,7 +243,7 @@ export async function mountMuscle(root, opts = {}) {
   new ResizeObserver(resize).observe(stage); resize();
   let last = performance.now();
   function tick(now) { const dt = Math.min(.1, (now - last) / 1000); last = now; if (S && playing) { const n = frame + dt * speed / S.dt; const o = frame | 0; if (n >= S.n - 1) frame = 0; else frame = n; if ((frame | 0) !== o) { const f = frame; setFrame(f); } } ctl.update(); renderer.render(scene, cam); requestAnimationFrame(tick); }
-  if (!opts.capture) requestAnimationFrame(tick);
+  if (!opts.capture && !opts.embed) requestAnimationFrame(tick);
   $('.tv-play').onclick = e => { playing = !playing; e.target.textContent = playing ? T('暫停', 'Pause') : T('播放', 'Play'); }; if (!playing) $('.tv-play').textContent = T('播放', 'Play');
   $('.tv-scrub').oninput = e => setFrame(+e.target.value);
   const sp = [1, .5, .25, .1]; $('.tv-speed').onclick = e => { speed = sp[(sp.indexOf(speed) + 1) % sp.length]; e.target.textContent = speed + '×'; };
@@ -245,5 +252,6 @@ export async function mountMuscle(root, opts = {}) {
   $('.mv-mus').onchange = e => { sel = +e.target.value; setFrame(frame); };
   idx.scenes.forEach((s, i) => { const b = document.createElement('button'); b.type = 'button'; b.textContent = T(s.label, s.label_en); b.onclick = () => load(i); $('.tv-pick').appendChild(b); });
   await load(opts.start ?? +(new URLSearchParams(location.search).get('scene') || 0));
-  return { get n() { return S.n; }, get meta() { return S; }, cam, ctl, load, setFrame: f => { setFrame(f); ctl.update(); renderer.render(scene, cam); }, view: (dx, dy, dz) => { cam.position.copy(ctl.target).add(new THREE.Vector3(dx, dy, dz)); } };
+  const render = () => { ctl.update(); renderer.render(scene, cam); };
+  return { render, resize, highlight: m => { S.hi = m; }, bodyView: (f, l, u, ahead = 0, height = .2) => { const a = bodyYaw(), k = Math.max(1, 1.45 / cam.aspect); camYaw = a; aim = [ahead, height]; f *= k; l *= k; setFrame(frame); cam.position.copy(ctl.target).add(new THREE.Vector3(f * Math.cos(a) - l * Math.sin(a), u, -(f * Math.sin(a) + l * Math.cos(a)))); }, get n() { return S.n; }, get meta() { return S; }, cam, ctl, load, setFrame: f => { setFrame(f); ctl.update(); renderer.render(scene, cam); }, view: (dx, dy, dz) => { cam.position.copy(ctl.target).add(new THREE.Vector3(dx, dy, dz)); } };
 }
