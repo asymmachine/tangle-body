@@ -74,6 +74,11 @@ def test_board_dies():
 def test_clock_wrap():
     l, s, _ = running(t0=2 ** 32 - 3e6); x = s(3., q=.2); assert x['state'] == 1 and x['t'] < 2 ** 31 and abs(x['q'] - .2) < .06
 
+def test_one_motor_reads_but_wont_arm():
+    l = b.VirtualLink(1, q0=.4); l.fault(load_dead=1); tp = b.TeleParser(); l.wait(2.5); x = tp.feed(l.read())[-1]
+    assert abs(x['q'] - l.truth()['q']) < .01
+    l.write(b.curve_packet(1, x['t'], b.FIT @ np.full(b.NS, x['q']), np.zeros(b.K))); l.write(b.pack(b.MODE, b'\x01')); l.wait(.05); assert off(l)
+
 if __name__ == '__main__':
     bad = 0
     for k, f in list(globals().items()):

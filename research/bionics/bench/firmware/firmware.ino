@@ -78,12 +78,13 @@ void loop() {
   if (!run && core.vbus > core.lim.vmin && n % 500 == 0) {
     lookFor(can1, core.joint); lookFor(can2, core.load); core.lastTick = 0; nextTick = micros() + TICK_US;
   }
-  if (core.joint.id && core.load.id) {
-    if (run && !enabled) { send(can1, enableFrame(core.joint.id)); send(can2, enableFrame(core.load.id)); }
-    else if (run) { send(can1, torqueFrame(core.joint.id, core.cmd)); send(can2, torqueFrame(core.load.id, core.loadCmd)); }
-    else { send(can1, stopFrame(core.joint.id)); send(can2, stopFrame(core.load.id)); }   // 停止命令也會帶回狀態
-    enabled = run;
+  if (run && !enabled) { send(can1, enableFrame(core.joint.id)); send(can2, enableFrame(core.load.id)); }
+  else if (run) { send(can1, torqueFrame(core.joint.id, core.cmd)); send(can2, torqueFrame(core.load.id, core.loadCmd)); }
+  else {                                              // 停止命令也會帶回狀態，所以只接一個電機也能讀數
+    if (core.joint.id) send(can1, stopFrame(core.joint.id));
+    if (core.load.id) send(can2, stopFrame(core.load.id));
   }
+  enabled = run;
   readForce();
   if (Serial.availableForWrite() > 128) {
     Tele t = core.tele(now, force); uint8_t b[128];
