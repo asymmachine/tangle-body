@@ -1,6 +1,7 @@
 # -*- coding: utf-8 -*-
 """
 輸出 3D 回放資料：python3 export.py <輸出資料夾>
+回放裡的「分層」一律用 gains_robust.json（調參時含 20 ms 延遲）。
 geo.json：減面後的骨架外形與 48 條線的走線點；<場景>.json：每秒 50 格的骨架位姿、目標位姿、拉力。
 """
 import base64, json, os, sys
@@ -57,21 +58,21 @@ def record(P, C, ref, T, on=None, note=None):
 
 
 def main(out):
-    os.makedirs(out, exist_ok=True); s = 500; P = hand(seed=s); bodies, geo = geometry(P)
+    os.makedirs(out, exist_ok=True); s = 502; P = hand(seed=s); bodies, geo = geometry(P)
     json.dump(dict(mesh=geo, lines=lines(P, bodies), joints=P.joints, owner=P.owner), open(f"{out}/geo.json", "w"), separators=(",", ":"))
     def save(name, r): json.dump(r, open(f"{out}/{name}.json", "w"), separators=(",", ":")); print(name, os.path.getsize(f"{out}/{name}.json") // 1024, "KB", "平均誤差", np.frombuffer(base64.b64decode(r["err"]), "u1").mean() / 10)
     for cond, tag in (("std", ""), ("delay20", "-d20")):
-        for mode in ("local", "own", "qp_plus"):
-            P = hand(seed=s, **HARD.get(cond, {})); ref, T, _ = ref_all(P, s); save(f"all-{mode}{tag}", record(P, ctl(P, mode), ref, T))
-    P = hand(seed=s); ref, T, _ = ref_single(P, s); save("single-local", record(P, ctl(P, "local"), ref, T))
+        for mode in ("local_robust", "own", "qp_plus"):
+            P = hand(seed=s, **HARD.get(cond, {})); ref, T, _ = ref_all(P, s); save(f"all-{mode.split("_robust")[0]}{tag}", record(P, ctl(P, mode), ref, T))
+    P = hand(seed=s); ref, T, _ = ref_single(P, s); save("single-local", record(P, ctl(P, "local_robust"), ref, T))
     P = hand(seed=s, obj=True); hold = {}
     import tasks
     old = tasks.run
     def fake(P_, C_, ref_, T_, on_): hold["r"] = record(P_, C_, ref_, T_, on_); return None
-    tasks.run = fake; score_grasp(P, ctl(P, "local"), s); tasks.run = old; save("grasp-local", hold["r"])
+    tasks.run = fake; score_grasp(P, ctl(P, "local_robust"), s); tasks.run = old; save("grasp-local", hold["r"])
     line = 2                                                                    # 食指 J3 的彎曲線
     for w in (False, True):
-        P = hand(seed=s); C = ctl(P, "local"); C.watch = w; ref, T, _ = ref_all(P, s)
+        P = hand(seed=s); C = ctl(P, "local_robust"); C.watch = w; ref, T, _ = ref_all(P, s)
         def on(t): P.cut[line] = t >= 1.5
         r = record(P, C, ref, T, on); r["cut"] = dict(line=line, t=1.5); save("cut-" + ("watch" if w else "blind"), r)
 

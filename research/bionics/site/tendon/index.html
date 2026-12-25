@@ -28,7 +28,8 @@ table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px
 <div class="row"><button id="play" type="button">暂停</button><input id="t" type="range" min="0" max="1" value="0" aria-label="时间"><span id="time" style="min-width:4em"></span><button id="slow" type="button" aria-pressed="false">慢放</button><button id="skin" type="button" aria-pressed="false">只看线</button></div>
 <div class="row" id="scene"><span>任务</span></div><div class="row" id="opt"></div>
 <div id="bars" aria-label="48 个电机的拉力"></div><p id="barl" style="font-size:14px;margin:0">每根柱子是一个电机的拉力，满格 80 N。颜色越橙，线拉得越紧。</p>
-<!--RESULT-->
+<section><h2>难点不是数量，是延迟和校准</h2><div class="s"><div><b>8 → 48</b><p>线从一根手指的 8 条加到全手的 48 条，误差没有变大。分配一次拉力只要 0.21 毫秒。</p></div><div><b>50 毫秒</b><p>电机在本地先修正时，指令晚这么久仍然稳。集中控制晚 20 毫秒就会乱。</p></div><div><b>46 / 48</b><p>这么多条线里，任何一条断掉都会让至少一个关节失去一个方向的力。线多不等于有备份。</p></div></div></section>
+<section><h2>逐项加难后的误差</h2><div class="scroll"><table><thead><tr><th>条件</th><th>各管各的</th><th>集中控制（加强）</th><th>分层</th></tr></thead><tbody><tr><td>标准，5 毫秒延迟</td><td>1.7°</td><td>1.7°</td><td>1.6°</td></tr><tr><td>延迟 20 毫秒</td><td class=no>21.9°</td><td class=no>10.8°</td><td>1.5°</td></tr><tr><td>延迟 50 毫秒</td><td class=no>35.1°</td><td class=no>26.6°</td><td>1.6°</td></tr><tr><td>摩擦加倍</td><td class=no>3.4°</td><td class=no>4.2°</td><td class=no>2.3°</td></tr><tr><td>线的力臂误差 3 倍</td><td>2.3°</td><td>2.0°</td><td class=no>4.2°</td></tr><tr><td>线软到四分之一</td><td class=no>17.9°</td><td>1.6°</td><td>2.3°</td></tr></tbody></table></div><p>24 个关节一起动，关节误差的均方根，取 12 次测试的中位数。橙色表示误差超过 3°，或不到 10 次达标。分层在正式测试后加了 20 毫秒延迟重新调过，并换了新的测试条件；另外两种没有重调。集中控制同样重调后不会乱，但误差约 4.6°。</p><p>全部是仿真，电机、线和摩擦的参数都是假设值，还没有实测。骨架模型来自 MuJoCo Menagerie 的 Shadow Hand（Apache 2.0）；线的走法是示意。</p></section>
 </main>
 <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/OrbitControls.js":"./vendor/OrbitControls.js"}}</script>
 <script type="module" src="./hand.js"></script></body></html>
