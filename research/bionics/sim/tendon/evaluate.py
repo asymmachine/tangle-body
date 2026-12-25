@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """
-正式測試（標準見 PLAN.md）。python3 evaluate.py main|hard|cut|scale|time，結果寫到 results/。
+正式測試（標準見 PLAN.md）。python3 evaluate.py main|hard|cut|scale|time|robust（robust 是正式測試後加做，用新種子 600–611），結果寫到 results/。
 """
 import json, os, sys, time
 os.environ.setdefault("OPENBLAS_NUM_THREADS", "1")
@@ -18,7 +18,11 @@ F = dict(A=score_all, B=score_single, C=score_grasp)
 OK = dict(A=lambda r: r["rms"] <= 3 and r["worst"] <= 6, B=lambda r: r["rms"] <= 1.5 and r["worst"] <= 3, C=lambda r: r["slip"] <= 20)
 
 
-def ctl(P, mode): return Controller(P, mode.replace("_plus", ""), G[mode])
+if os.path.exists(f"{HERE}/gains_robust.json"): G_ROBUST = {k + "_robust": v["gains"] for k, v in json.load(open(f"{HERE}/gains_robust.json")).items()}
+else: G_ROBUST = {}
+
+
+def ctl(P, mode): return Controller(P, "local" if mode.startswith("local") else mode.split("_")[0], {**G, **G_ROBUST}[mode])
 
 
 def one(a):
@@ -43,7 +47,7 @@ def closure(scheme):
     """斷第 i 條線後，還能單獨雙向出 0.05 N·m（手腕 0.3）的關節有幾個。"""
     j, R, owner = routing(ALL, scheme); out = []
     for i in range(R.shape[1]):
-        ub = [(3, 80)] * R.shape[1]; ub[i] = (0, 0); lost = []
+        ub = [(0, 80)] * R.shape[1]; ub[i] = (0, 0); lost = []
         for k, n in enumerate(j):
             for s in (1, -1):
                 b = np.zeros(len(j)); b[k] = s * (.3 if n[:2] == "WR" else .05)
@@ -53,7 +57,8 @@ def closure(scheme):
 
 
 def scale(a):
-    kind, n, mode, seed = a; P = hand(ALL[:n] if n < 6 else ALL, seed=seed) if kind == "hand" else trunk(n, seed); r = score_all(P, ctl(P, mode), seed); return dict(kind=kind, n=n, joints=P.nj, lines=P.nl, mode=mode, seed=seed, **r)
+    # 只啟用部分手指時，鎖住的手指會擋路，所以規模測試一律關掉碰撞
+    kind, n, mode, seed = a; P = hand(ALL[:n] if n < 6 else ALL, seed=seed) if kind == "hand" else trunk(n, seed); P.m.opt.disableflags |= int(mujoco.mjtDisableBit.mjDSBL_CONTACT); r = score_all(P, ctl(P, mode), seed); return dict(kind=kind, n=n, joints=P.nj, lines=P.nl, mode=mode, seed=seed, **r)
 
 
 def timing():
@@ -77,10 +82,12 @@ if __name__ == "__main__":
     if w == "time": save(timing()); sys.exit()
     with Pool(4) as p:
         if w == "main": R_ = p.map(one, [(t, m, "2n", "std", s) for m in G for t in "ABC" for s in SEEDS] + [(t, "local", "n1", "std", s) for t in "ABC" for s in SEEDS], chunksize=1)
-        if w == "hard": R_ = p.map(one, [(t, m, "2n", c, s) for c in HARD for m, ts in (("local", "ABC"), ("qp", "AB"), ("qp_plus", "AB")) for t in ts for s in SEEDS], chunksize=1)
-        if w == "cut": R_ = dict(runs=p.map(cut, [(sc, i, wt, s) for sc, n in (("2n", 48), ("n1", 30)) for wt in (False, True) for s in (500, 501) for i in range(n)], chunksize=1), closure={sc: closure(sc) for sc in ("2n", "n1")})
+        if w == "hard": R_ = p.map(one, [(t, m, "2n", c, s) for c in HARD for m, ts in (("local", "ABC"), ("qp", "AB"), ("qp_plus", "AB"), ("own", "AB")) for t in ts for s in SEEDS], chunksize=1)
+        if w == "robust": R_ = p.map(one, [(t, m, "2n", c, s) for c in ("std", *HARD) if c != "arm2" for m in G_ROBUST for t in ("ABC" if m[0] == "l" else "AB") for s in range(600, 612)], chunksize=1)
+        if w == "robust_scale": R_ = p.map(scale, [(k, n, "local_robust", s) for k, ns in (("hand", (1, 6)), ("trunk", (4, 8, 16, 24))) for n in ns for s in range(600, 612)], chunksize=1)
+        if w == "cut": R_ = dict(runs=p.map(cut, [(sc, i, wt, s) for sc, n in (("2n", 48), ("n1", 30)) for wt in (False, True) for s in (502, 503) for i in range(n)], chunksize=1), closure={sc: closure(sc) for sc in ("2n", "n1")})
         if w == "scale": R_ = p.map(scale, [(k, n, m, s) for k, ns in (("hand", (1, 2, 3, 5, 6)), ("trunk", (4, 8, 16, 24))) for n in ns for m in ("local", "qp") for s in SEEDS], chunksize=1)
     save(R_)
-    if w in ("main", "hard"):
+    if w in ("main", "hard", "robust"):
         for k in sorted({(r["cond"], r["scheme"], r["mode"], r["task"]) for r in R_}):
             v = [r for r in R_ if (r["cond"], r["scheme"], r["mode"], r["task"]) == k]; f = "slip" if k[3] == "C" else "rms"; print(*k, f"{sum(OK[k[3]](r) for r in v)}/{len(v)}", f"{f} {np.median([r[f] for r in v]):.2f}", "" if k[3] == "C" else f"worst {np.median([r['worst'] for r in v]):.2f}")

@@ -58,10 +58,12 @@ class Controller:
         while s.queue and s.queue[0][0] <= s.i: _, s.t0, s.cmd = s.queue.pop(0)
         if s.cmd is not None and s.i % s.nloc == 0:
             T, x, vl = s.cmd; Tm = P.read_T(); age = min((s.i - s.t0) * P.dt, .05) if g["kl"] else 0
-            want = np.clip(T + g["kl"] * (x + vl * age - P.x), 1., P.p["Tmax"])
-            if s.watch:                                             # 斷線偵測：要求有拉力，讀數卻連續 30 ms 接近零
-                s.lost = np.where((want > 2.5) & (Tm < .8), s.lost + 1, 0); new = (s.lost > 30) & ~s.found
-                if new.any(): s.found |= new; s.Tcap[new] = 1e-6; s.Tlow[new] = 0; s.act = None
+            want = np.clip(T + g["kl"] * (x + vl * age - P.x), np.minimum(1., s.Tlow), P.p["Tmax"])
+            if s.watch:                                             # 斷線偵測：中央要求有拉力，讀數卻連續 60 ms 接近零
+                s.lost = np.where((T > 2.5) & (Tm < .8), s.lost + 1, 0); new = (s.lost > 60) & ~s.found
+                if new.any():
+                    s.found |= new; s.Tcap[new] = 1e-6; s.act = None
+                    s.Tlow[[P.owner[i] in {P.owner[k] for k in np.where(s.found)[0]} for i in range(P.nl)]] = 0     # 對側的線不再預緊，免得把關節拉到底
             u = want + g["kt"] * (want - Tm) - g["kv"] * (P.v - vl)
             u += P.p["gear"] * np.tanh(vl / .004); u[s.found] = 0
             P.ucmd = u
