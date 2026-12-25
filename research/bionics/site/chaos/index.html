@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>416 个电机，乱排成一个人</title>
+<meta name="claude:search" content="3D 回放：人体全身 416 块肌肉换成 416 个电机和 416 根线，比较人体原样、全乱、试错重长几种排布能不能控制 31 个身体关节，也能看身体从乱动到学会控制的过程。画面是蓝底上的人体骨架和按拉力变色的线。Whole-body musculoskeletal motor simulation, random tendon routing, motor babbling.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Noto+Sans+SC:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--sky:light-dark(#4fb3e8,#123c5a);--on:light-dark(#0a1c30,#e8f1fa);--hot:#ff7a1a;--line:light-dark(#c9d8e6,#294058)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:600 clamp(28px,4.6vw,44px)/1.15 Outfit,"Noto Sans SC",sans-serif;margin:0;text-wrap:balance}h2{font-size:26px;margin:0 0 14px}
+.w{max-width:1240px;margin:auto;padding:0 20px}
+header{background:var(--sky);color:var(--on)}header .w{padding-top:24px}header p{margin:8px 0 12px;max-width:62ch;min-height:3.2em}
+#stage{position:relative;height:min(72vh,760px);min-height:420px;background:var(--sky)}#stage canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--on)}
+#hud{position:absolute;left:20px;bottom:12px;color:var(--on);pointer-events:none}#hud b{font:600 34px/1.1 Outfit,"Noto Sans SC";display:block;font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+button{font:inherit;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:8px;background:none;color:inherit;cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input[type=range]{flex:1;min-width:140px;height:44px;accent-color:var(--hot)}
+#bars{display:grid;grid-template-columns:2.1fr 1fr 1fr 1fr 1fr;gap:14px;margin:18px 0 6px}.g>div{display:flex;align-items:flex-end;height:90px;border-bottom:1.5px solid var(--ink)}.g i{flex:1;background:var(--sky);min-height:1px}.g span{font-size:14px}
+section{padding:30px 0}.s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.s b{font:600 38px/1.1 Outfit,"Noto Sans SC";display:block}.s p{margin:6px 0 0}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.no{color:light-dark(#b34700,#ff9a52);font-weight:600}.scroll{overflow-x:auto}
+@media(max-width:700px){#bars{grid-template-columns:repeat(2,minmax(0,1fr))}.s{grid-template-columns:1fr}table{font-size:14px}#stage{height:62vh}}
+</style></head><body>
+<header><div class="w"><h1>__H1__</h1><p id="desc"></p></div>
+<div id="stage"><div id="load">正在载入 3D 模型…</div><div id="hud"><b id="err"></b><span id="errl"></span></div></div></header>
+<main class="w">
+<div class="row"><button id="play" type="button">暂停</button><input id="t" type="range" min="0" max="1" value="0" aria-label="时间"><span id="time" style="min-width:4.6em"></span><button id="slow" type="button" aria-pressed="false">慢放</button><button id="skin" type="button" aria-pressed="false">只看线</button></div>
+<div class="row" id="scene"></div>
+<div id="bars" aria-label="416 个电机的拉力"></div><p style="font-size:14px;margin:0">每根细柱是一个电机的拉力，满格是它的最大力。越橙表示拉得越紧。浅色虚影是目标姿势。</p>
+__BODY__
+</main>
+<script>window.AIM=[0,0,.98];window.EYE=[2.9,-2.1,1.3];window.SCENES=__SCENES__;</script>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/OrbitControls.js":"./vendor/OrbitControls.js"}}</script>
+<script type="module" src="./body.js"></script></body></html>
