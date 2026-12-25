@@ -49,7 +49,7 @@ class Tape:
         P.step = pstep; control.Controller.step = cstep; s.undo = lambda: setattr(control.Controller, "step", cs)
 
     def snap(s):
-        d = s.P.d; pose = lambda x: np.c_[x.xpos * 4, x.xquat]; s.F.append(pose(d)); s.T.append(s.P.Tin / s.P.F); q = s.P.q if s.goal is None else s.goal; s.gh.qpos[:] = s.P.sk.full(q)[0]; mujoco.mj_kinematics(s.P.m, s.gh); s.H.append(pose(s.gh)); s.E.append(np.degrees(np.abs(s.P.q - q))[~s.P.sk.hand] if s.goal is not None else np.full((~s.P.sk.hand).sum(), 25.5))
+        d = s.P.d; pose = lambda x: np.c_[x.xpos, x.xquat]; s.F.append(pose(d)); s.T.append(s.P.Tin / s.P.F); q = s.P.q if s.goal is None else s.goal; s.gh.qpos[:] = s.P.sk.full(q)[0]; mujoco.mj_kinematics(s.P.m, s.gh); s.H.append(pose(s.gh)); s.E.append(np.degrees(np.abs(s.P.q - q))[~s.P.sk.hand] if s.goal is not None else np.full((~s.P.sk.hand).sum(), 25.5))
 
     def data(s, **kw):
         s.undo(); c = lambda a: b64(np.round(np.clip(np.array(a), -1.9, 1.9) * 17000), "<i2"); return dict(n=len(s.F), dt=s.dt, bodies=s.P.m.nbody, pose=c(s.F), ghost=c(s.H), ten=b64(np.clip(np.array(s.T) * 255, 0, 255), "u1"), err=b64(np.clip(np.array(s.E) * 10, 0, 255), "u1"), lines=routes(s.P), F=s.P.F.round().astype(int).tolist(), limb=limbs(s.P), **kw)

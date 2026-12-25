@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/OrbitControls.js';
 const $ = i => document.getElementById(i), raw = s => Uint8Array.from(atob(s), c => c.charCodeAt(0)), i16 = s => new Int16Array(raw(s).buffer), u16 = s => new Uint16Array(raw(s).buffer), get = f => fetch(`./data/${f}.json`).then(r => { if (!r.ok) throw Error(f); return r.json(); });
 const SCENES = window.SCENES, LIMBS = ['躯干', '右臂', '左臂', '右腿', '左腿'], CROWD = 24;
-let sc = 'full', D, G, t = 0, on = !matchMedia('(prefers-reduced-motion: reduce)').matches, slow = false, bones = true, cache = {}, group, tubes, motors, bars = [], bodies = [], ghosts = [];
+let sc = 'regrow', D, G, t = 0, on = !matchMedia('(prefers-reduced-motion: reduce)').matches, slow = false, bones = true, cache = {}, group, tubes, motors, bars = [], bodies = [], ghosts = [];
 const stage = $('stage'), R = new THREE.WebGLRenderer({ antialias: true, alpha: true }); R.setPixelRatio(Math.min(devicePixelRatio, 2)); stage.prepend(R.domElement);
 const S = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 1, .05, 20); cam.up.set(0, 0, 1);
 S.add(new THREE.HemisphereLight(0xffffff, 0x6b8aa5, 2.1)); const sun = new THREE.DirectionalLight(0xffffff, 2.3); sun.position.set(1.5, -2, 3); S.add(sun);
@@ -19,7 +19,7 @@ function wires() {                                              // 換場景時�
   tubes = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 1, 6), new THREE.MeshBasicMaterial(), D.lines.reduce((s, l) => s + l.length - 1, 0)); motors = new THREE.InstancedMesh(new THREE.CylinderGeometry(1, 1, 1, 14), new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .45, metalness: .25 }), D.lines.length); for (const o of [tubes, motors]) { o.frustumCulled = false; S.add(o); }
   $('bars').replaceChildren(...LIMBS.map((n, g) => { const w = document.createElement('div'), d = document.createElement('div'), s = document.createElement('span'), ids = D.limb.map((x, i) => x === g ? i : -1).filter(i => i >= 0); w.className = 'g'; d.style.setProperty('--n', ids.length); ids.forEach(i => { bars[i] = document.createElement('i'); d.append(bars[i]); }); s.textContent = `${n} ${ids.length} 个`; w.append(d, s); return w; }));
 }
-const place = (o, A, k) => { const s = 1 / 68000; o.position.set(A[k] * s, A[k + 1] * s, A[k + 2] * s).multiplyScalar(1); o.quaternion.set(A[k + 4], A[k + 5], A[k + 6], A[k + 3]).normalize(); };
+const place = (o, A, k) => { const s = 1 / 17000; o.position.set(A[k] * s, A[k + 1] * s, A[k + 2] * s); o.quaternion.set(A[k + 4], A[k + 5], A[k + 6], A[k + 3]).normalize(); };
 function draw() {
   if (!D) return; const f = Math.min(Math.floor(t / D.dt), D.n - 1), nb = D.bodies, nl = D.lines.length; let n = 0;
   for (let i = 0; i < nb; i++) { place(bodies[i], D.P, (f * nb + i) * 7); place(ghosts[i], D.H, (f * nb + i) * 7); bodies[i].updateMatrixWorld(); ghosts[i].visible = bones && !(D.learn && t < 25); }
