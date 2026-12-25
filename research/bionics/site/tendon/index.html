@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>几十个电机拉线的手</title>
+<meta name="claude:search" content="3D 回放：24 个关节的机器人手，由 48 个电机拉 48 条线驱动。可以切换任务、控制方式和通信延迟，看每条线的拉力和关节误差，也能看断一条线之后的反应。画面是蓝底上的机械手和按拉力变色的线。Tendon-driven dexterous hand simulation replay.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@600&family=Noto+Sans+SC:wght@400;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1726);--ink:light-dark(#10223a,#e8f1fa);--sky:light-dark(#4fb3e8,#123c5a);--on:light-dark(#0a1c30,#e8f1fa);--hot:#ff7a1a;--line:light-dark(#c9d8e6,#294058)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans SC",system-ui,sans-serif;overflow-x:clip}
+h1,h2{font:600 clamp(30px,5vw,46px)/1.12 Outfit,"Noto Sans SC",sans-serif;margin:0;text-wrap:balance}h2{font-size:26px;margin:0 0 14px}
+.w{max-width:1240px;margin:auto;padding:0 20px}
+header{background:var(--sky);color:var(--on)}header .w{padding-top:26px}header p{margin:8px 0 14px;max-width:62ch}
+#stage{position:relative;height:min(56vh,560px);min-height:320px;background:var(--sky)}#stage canvas{display:block;width:100%;height:100%;touch-action:pan-y}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--on)}
+#hud{position:absolute;left:20px;bottom:12px;color:var(--on);pointer-events:none}#hud b{font:600 34px/1 Outfit;display:block;font-variant-numeric:tabular-nums}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}.row>span{min-width:4.5em}
+button{font:inherit;min-height:44px;padding:6px 14px;border:1.5px solid var(--line);border-radius:8px;background:none;color:inherit;cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}button:focus-visible,input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+input[type=range]{flex:1;min-width:140px;height:44px;accent-color:var(--hot)}
+#bars{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px;margin:18px 0 6px}.g>div{display:flex;align-items:flex-end;height:90px;gap:2px;border-bottom:1.5px solid var(--ink)}.g i{flex:1;background:var(--sky);min-height:1px}.g i.c{outline:1.5px dashed var(--hot)}.g span{font-size:14px}
+section{padding:34px 0}.s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}.s b{font:600 38px/1.1 Outfit,"Noto Sans SC";display:block}.s p{margin:6px 0 0}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:9px 10px 9px 0;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.no{color:light-dark(#b34700,#ff9a52);font-weight:600}.scroll{overflow-x:auto}
+@media(max-width:700px){#bars{grid-template-columns:repeat(3,minmax(0,1fr))}.s{grid-template-columns:1fr}table{font-size:13px}}
+</style></head><body>
+<header><div class="w"><h1>48 个电机、48 条线，这只手控制得住</h1><p id="desc"></p></div>
+<div id="stage"><div id="load">正在载入 3D 模型…</div><div id="hud"><b id="err"></b><span id="errl"></span></div></div></header>
+<main class="w">
+<div class="row"><button id="play" type="button">暂停</button><input id="t" type="range" min="0" max="1" value="0" aria-label="时间"><span id="time" style="min-width:4em"></span><button id="slow" type="button" aria-pressed="false">慢放</button><button id="skin" type="button" aria-pressed="false">只看线</button></div>
+<div class="row" id="scene"><span>任务</span></div><div class="row" id="opt"></div>
+<div id="bars" aria-label="48 个电机的拉力"></div><p id="barl" style="font-size:14px;margin:0">每根柱子是一个电机的拉力，满格 80 N。颜色越橙，线拉得越紧。</p>
+<section><h2>难点不是数量，是延迟和校准</h2><div class="s"><div><b>8 → 48</b><p>线从一根手指的 8 条加到全手的 48 条，误差没有变大。分配一次拉力只要 0.21 毫秒。</p></div><div><b>50 毫秒</b><p>电机在本地先修正时，指令晚这么久仍然稳。集中控制晚 20 毫秒就会乱。</p></div><div><b>46 / 48</b><p>这么多条线里，任何一条断掉都会让至少一个关节失去一个方向的力。线多不等于有备份。</p></div></div></section>
+<section><h2>逐项加难后的误差</h2><div class="scroll"><table><thead><tr><th>条件</th><th>各管各的</th><th>集中控制（加强）</th><th>分层</th></tr></thead><tbody><tr><td>标准，5 毫秒延迟</td><td>1.7°</td><td>1.7°</td><td>1.6°</td></tr><tr><td>延迟 20 毫秒</td><td class=no>21.9°</td><td class=no>10.8°</td><td>1.5°</td></tr><tr><td>延迟 50 毫秒</td><td class=no>35.1°</td><td class=no>26.6°</td><td>1.6°</td></tr><tr><td>摩擦加倍</td><td class=no>3.4°</td><td class=no>4.2°</td><td class=no>2.3°</td></tr><tr><td>线的力臂误差 3 倍</td><td>2.3°</td><td>2.0°</td><td class=no>4.2°</td></tr><tr><td>线软到四分之一</td><td class=no>17.9°</td><td>1.6°</td><td>2.3°</td></tr></tbody></table></div><p>24 个关节一起动，关节误差的均方根，取 12 次测试的中位数。橙色表示误差超过 3°，或不到 10 次达标。分层在正式测试后加了 20 毫秒延迟重新调过，并换了新的测试条件；另外两种没有重调。集中控制同样重调后不会乱，但误差约 4.6°。</p><p>全部是仿真，电机、线和摩擦的参数都是假设值，还没有实测。骨架模型来自 MuJoCo Menagerie 的 Shadow Hand（Apache 2.0）；线的走法是示意。</p></section>
+</main>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js","three/addons/OrbitControls.js":"./vendor/OrbitControls.js"}}</script>
+<script type="module" src="./hand.js"></script></body></html>
