@@ -37,6 +37,7 @@ This repository is the long-term home of the *New-era Bionics* (纏繞體) resea
 | Path | What |
 |---|---|
 | `research/bionics/2026-12-10_新时代仿生学可行性研究.md` | feasibility report (ch. 1–13: theory, scaling walls, MAI layering, GPU sim plan, T4 measurements, LLM cerebellum) |
+| `research/bionics/scaling/` | size-scaling analysis: do smaller drive units give finer control, force and sensitivity? (desk study, no hardware) |
 | `research/bionics/sim/` | all simulators and experiments: `tangle_sim.py` / `tangle_sim2.py` (JAX multi-rate body), `tangle_loop.py` + `loop_plan.py` + `analyze_loop.py` (ch. 14 closed loop), `tangle_fiber.py` (14.6 physical fibres), `llm_cerebellum*.py` (ch. 13), `dog.py` / `dog_fine.py` (ch. 15), `tangle_viz.py` |
 | `research/bionics/sim/results/` | run summaries and logs (T4 benchmarks, loop run, dog, renormalisation, Qwen3-4B thinking run) |
 | `research/bionics/site/` | page templates, viewer, `build_site.py <repo_root>` (ch. 14 pages from `data/summary.json`), `build_dog.py <repo_root> <dog_out>`, `render_video.js` |
